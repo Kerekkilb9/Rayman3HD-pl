@@ -1,6 +1,8 @@
 # Rayman 3 HD Recompiled – polska wersja
 
-<!-- ODZNAKA -->![Tłumaczenie 30.0%](postep/odznaka.svg)<!-- /ODZNAKA -->
+<!-- ODZNAKA -->
+![Tłumaczenie 30.0%](postep/odznaka.svg)
+<!-- /ODZNAKA -->
 
 Nieoficjalne spolszczenie do [Rayman 3 HD Recompiled](https://github.com/MysteriousAeon/rayman3-hd-recompiled)
 w formie moda (Settings → Mods). Łączy oficjalne polskie tłumaczenie z wersji PC (2003) z nowymi tłumaczeniami

@@ -147,7 +147,9 @@ def aktualizuj_readme(wyniki, razem):
         s = s[:m.start()] + nowa + '\n\n' + s[m.start():] if m else s.rstrip() + '\n\n' + nowa + '\n'
     pr = proc(razem[3], razem[4])
     p = zapisz_svg('odznaka', svg_odznaka('Tłumaczenie', pr))
-    oz = f'<!-- ODZNAKA -->![Tłumaczenie {pr:.1f}%]({p})<!-- /ODZNAKA -->'
+    # znaczniki w osobnych liniach: linia zaczynająca się od <!-- to dla GitHuba blok HTML, w którym
+    # składnia obrazka ![...](...) nie jest przetwarzana
+    oz = f'<!-- ODZNAKA -->\n![Tłumaczenie {pr:.1f}%]({p})\n<!-- /ODZNAKA -->'
     if '<!-- ODZNAKA -->' in s:
         s = re.sub(r'<!-- ODZNAKA -->.*?<!-- /ODZNAKA -->', lambda m: oz, s, flags=re.S)
     else:                              # pod tytułem
