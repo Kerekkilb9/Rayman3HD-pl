@@ -176,9 +176,8 @@ w wersji PC nie było).
 
 ## Podziękowania
 
-- **MysteriousAeon** – Rayman 3 HD Recompiled i system modów,
-- **PINHATT** – tłumaczenie PT-BR, które pokazało drogę,
-- **Claude** (asystent AI firmy Anthropic) – pomoc przy narzędziach: dopasowanie tekstów PC → HD, składanie polskich liter w czcionce gry, builder moda i liczenie postępu,
-- Ubisoft – Rayman 3 i oryginalne polskie tłumaczenie wersji PC.
+- **[MysteriousAeon](https://github.com/MysteriousAeon)** – [Rayman 3 HD Recompiled](https://github.com/MysteriousAeon/rayman3-hd-recompiled) i system modów,
+- **[PINHATT](https://github.com/crispinhatt)** – [tłumaczenie PT-BR](https://github.com/crispinhatt/Rayman3HD-Traducao-PTBR), które pokazało drogę,
+- [Ubisoft](https://www.ubisoft.com) – Rayman 3 i oryginalne polskie tłumaczenie wersji PC.
 
 Rayman jest znakiem towarowym Ubisoft Entertainment. Projekt nie jest związany z Ubisoftem.
