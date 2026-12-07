@@ -174,6 +174,16 @@ w wersji PC nie było).
 | left stick | lewa gałka (analogowa) | PC |
 | right trigger | prawy spust | nowe |
 
+## Licencja
+
+| co | licencja |
+|---|---|
+| skrypty i narzędzia (`*.py`, `zbuduj.cmd`, `poprawki_dopasowania.txt`, `notepadpp/`, `postep/`) | [GPL-3.0](LICENSE) |
+| nowe tłumaczenia (`tlumaczenie_wlasne.csv`) | [CC BY 4.0](LICENSE-tlumaczenia.md) |
+
+Licencje nie obejmują tekstów i plików pochodzących z gier (teksty z polskiej wersji PC i z wersji HD, czcionka
+gry, pliki w `robocze/` i `wersje/`) – prawa do nich należą do ich właścicieli.
+
 ## Podziękowania
 
 - **[MysteriousAeon](https://github.com/MysteriousAeon)** – [Rayman 3 HD Recompiled](https://github.com/MysteriousAeon/rayman3-hd-recompiled) i system modów,
