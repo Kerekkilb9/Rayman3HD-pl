@@ -25,6 +25,44 @@ Grę uruchamiaj przez launcher albo `Play.cmd`, nigdy przez `bin\r3hd.exe`.
 Polskie litery: port pozwala dodać do czcionki tylko 9 znaków, więc polskie litery są rysowane w komórkach
 nieużywanych znaków Latin-1 (np. ą w ÿ, ł w î), złożone z elementów tej samej czcionki gry.
 
+## Budowanie moda ze źródeł
+
+Do zbudowania moda potrzebujesz:
+
+1. **Rayman 3 HD Recompiled** 1.5.0 z zaimportowanym pakietem gry,
+2. **polskiej wersji Rayman 3 PC** (oficjalne wydanie z polskimi tekstami) – folder z `Gamedatabin`,
+3. **Pythona 3** (np. `winget install Python.Python.3.12`) – bez dodatkowych bibliotek.
+
+Uruchom **`zbuduj.cmd`** i podaj folder Rayman 3 HD Recompiled (ten z `app` i `data`) oraz folder polskiej
+wersji PC (ścieżki zostaną zapamiętane w `sciezki.cmd`). Powstanie **`rayman3-pl.zip`** – w grze:
+**Rayman Settings → Mods → Install .zip**, a potem **Game language = English** (mod podmienia angielskie teksty).
+
+## Jak to działa
+
+| plik | co robi |
+|---|---|
+| `zbuduj.cmd` | uruchamia po kolei trzy poniższe skrypty |
+| `dopasuj_pl.py` | dopasowuje polskie teksty z `fix.lvl` wersji PC do slotów angielskich w HD (wyrównanie sekwencji + `poprawki_dopasowania.txt`) |
+| `przygotuj_do_tlumaczenia.py` | tworzy arkusze robocze `do_przetlumaczenia.csv` i `tlumaczenia_z_PC.csv` |
+| `zbuduj_mod_pl.py` | składa polskie litery w atlasie czcionki, tworzy `mod.json` i pakuje moda narzędziem portu (`r3hd_modkit pack`), które sprawdza wszystko względem plików gry |
+| `zapisz_tlumaczenia.py` | zapisuje nowe tłumaczenia do `tlumaczenie_wlasne.csv` |
+| `tlumaczenie_wlasne.csv` | nowe tłumaczenia tekstów z HD (klucz, polski tekst, hash slotu) |
+| `poprawki_dopasowania.txt` | ręczne poprawki dopasowania PC → HD |
+| `notepadpp/` | kolorowanie składni arkuszy dla Notepad++ (Język → Zdefiniuj własny język → Importuj) |
+
+## Tłumaczenie
+
+1. Uruchom `zbuduj.cmd` – powstanie `do_przetlumaczenia.csv` (teksty bez odpowiednika w wersji PC: dialogi,
+   napisy do filmików, teksty dodane w HD).
+2. Uzupełniaj kolumnę **`polski`** (Notepad++, LibreOffice Calc; separator `;`, kodowanie UTF-8):
+   - kody sterujące przepisuj jak w angielskim: `\l` nowa linia (bez spacji po nim), `\jc` wyśrodkowanie,
+     `\f1:c\f0:` ikona przycisku, `\z…:`, `\c…:`, `$…$`;
+   - `limit_bajtow` – jeśli wypełniony, tekst musi się zmieścić w tylu bajtach;
+   - nie używaj `; < > { }`; litery Ą czcionka nie ma (zamienia się w A);
+   - `DO ZROBIENIA` w tekście = builder go pominie (zostanie angielski).
+3. Zbuduj (`zbuduj.cmd`) i sprawdź w grze.
+4. Przed commitem uruchom **`py zapisz_tlumaczenia.py`** – dopiero to przenosi tłumaczenia do `tlumaczenie_wlasne.csv`.
+
 ## Słowniczek
 
 Źródło: **PC** – oficjalne polskie tłumaczenie wersji PC, **nowe** – ustalone w tym projekcie (nazwy, których
