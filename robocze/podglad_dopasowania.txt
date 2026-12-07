@@ -1,0 +1,911 @@
+A PC  92  -> (brak w HD)      | '\\jc\\lREŻYSER SEKWENCJI FILMOWYCH\\lAlexandre de Broca\\l\\lILUSTRACJE\\lÉric Pelatan'
+A PC  97  -> (brak w HD)      | '\\jc\\lGŁÓWNY MENEDŻER DS. OBSŁUGI DANYCH\\lNary-Tiana Andriamampandry\\l\\lMENEDŻER DS. 
+A PC  98  -> (brak w HD)      | '\\jc\\lGRĘ RAYMAN STWORZYLI\\lMichel Ancel\\lFrédéric Houde'
+A PC 108  -> (brak w HD)      | '\\jc\\lDODATKOWE ZARZĄDZANIE DANYMI\\lThomas Omer-Decugis\\lFabrice Machecler\\lVincent C
+A PC 109  -> (brak w HD)      | '\\jc\\lDYREKTOR ZARZĄDZAJĄCY - MONTREUIL STUDIOS\\lNicolas Metro\\l\\lKIEROWNIK STUDIA OP
+A PC 110  -> (brak w HD)      | '\\jc\\lSEKWENCJE RENDEROWANE\\l\\lREŻYSERIA\\lAlexandre de Broca\\l\\lREŻYSER TECHNICZNY 
+A PC 111  -> (brak w HD)      | '\\jc\\lSEKWENCJE RENDEROWANE\\l\\lANIMACJE\\lMichel Guillemain\\lThomas J. Anderson\\lGil
+A PC 116  -> (brak w HD)      | '\\jc\\lKIEROWNIK DS. LOKALIZACJI\\lCoralie Martin\\l\\lKIEROWNIK PROJEKTU LOKALIZACJI\\lL
+A PC 117  -> (brak w HD)      | '\\jc\\lADAPTACJA SCENARIUSZA DLA USA\\lNathan Wolf\\lEddie Crew\\lVanessa Flynn\\lAdrian 
+A PC 118  -> (brak w HD)      | '\\jc\\lNAGRANIA DŹWIĘKU - USA\\lUbi Sound Studio\\lBlindlight Studio, Usa\\l\\lPOSTPRODUK
+A PC 119  -> (brak w HD)      | '\\jc\\lBLINDLIGHT STUDIO, USA\\l\\lCASTING\\lDawn Hershey, C.s.a.\\l\\lKOORDYNACJA CASTIN
+A PC 120  -> (brak w HD)      | '\\jc\\lZESPÓŁ OPRACOWUJĄCY ZWIASTUN FILMOWY\\l\\lPRODUKCJA\\lKaren Vernimmen\\l\\lREŻYSER
+A PC 122  -> (brak w HD)      | '\\jc\\lDMIS\\lGuénaëlle Mendroux\\lDavid Picco'
+A PC 125  -> (brak w HD)      | '\\jc\\lKOORDYNACJA KONTROLI JAKOŚCI\\lNikola Milisavljevic\\lDave Costello'
+A PC 127  -> (brak w HD)      | '\\jc\\lLOKALNI MENEDŻEROWIE MARKI\\lAmanda Butt (Wielka Brytania)\\lThorsten Kapp (Niemcy
+A PC 128  -> (brak w HD)      | '\\jc\\lMARKETING - USA\\l\\lMENEDŻER GRUPY DS. MARKI\\lMona Hamilton\\l\\lMENEDŻER MARKI\
+A PC 129  -> (brak w HD)      | '\\jc\\lSZCZEGÓLNE PODZIĘKOWANIA DLA\\lArnaud Koltelnikoff\\lAlexandra Ancel\\lMichel Ance
+A PC 130  -> (brak w HD)      | '\\jc\\lORAZ\\lGustave’a Flauberta'
+A PC 131  -> (brak w HD)      | '\\jc$Wszystkie znaki handlowe są własnością\\lodpowiednich osób i firm.\\lUbi Soft Entert
+A PC 297  -> (brak w HD)      | '\\jcError while formatting...\\l\\lPlease check the\\lmemory card (8MB) (for PlayStation®
+A PC 303  -> (brak w HD)      | '\\jcNo memory card (8MB) (for PlayStation®2)\\linserted in MEMORY CARD slot 1\\l\\lA Raym
+A PC 316  -> (brak w HD)      | '\\jcError while Loading...\\l\\lThe memory card (8MB) (for PlayStation®2)\\lin MEMORY CAR
+A PC 354  -> (brak w HD)      | '08'
+A PC 356  -> (brak w HD)      | '\\jc\\z102:(c) 2003 Ubi Soft Entertainment. Wszelkie prawa zastrzeżone.\\lLogo Rayman 3 H
+A PC 362  -> (brak w HD)      | '19'
+A PC 363  -> (brak w HD)      | '20'
+A PC 367  -> (brak w HD)      | '24'
+A PC 370  -> (brak w HD)      | '27'
+A PC 371  -> (brak w HD)      | '28'
+A PC 374  -> (brak w HD)      | '31'
+A PC 381  -> (brak w HD)      | '38'
+A PC   0 ~ HD   0 [  2.4] 'Wykrywanie błędów'  ||  'Antibug'
+A PC   1 ~ HD   1 [  2.7] 'Naciśnij Enter, aby rozpocząć grę.'  ||  'To play, press \\f1:c\\f0:.'
+A PC   2 ~ HD   2 [  7.6] 'Xowar to bardzo miłe stworzonko. Sądząc,\\lże Rayman bardzo  ||  'The Xowar is the kindest of creatures. Convinced\\lthat Ray
+A PC   3 ~ HD   3 [  2.5] 'Do poruszania się służy lewa gałka analogowa. \\lAby wykona  ||  'To move, use the left stick. \\lTo jump, press \\f1:c\\f0:.
+A PC   4 ~ HD   4 [  3.4] 'W niedzielę Mroklumy ogarnia nuda. \\lTo dlatego wymyślają   ||  'The hoodlums get bored on Sundays. \\lSo they dream up stup
+A PC   5 ~ HD   5 [  2.6] 'Do poruszania się służy lewa gałka analogowa. \\lAby uderzy  ||  'To move, use the left stick. \\lTo strike the ball, press \
+A PC   6 ~ HD   6 [  3.2] 'Pocisk jest zakochany w swoim celu, ale nie może\\lgo odnal  ||  "The missile is in love with its target,\\lbut it can't find
+A PC   7 ~ HD   7 [  2.5] 'Aby wystrzelić pocisk, naciśnij klawisz strzału. \\lDo napr  ||  'To fire the missile, press\\f1: b\\f0:. \\lTo guide the mis
+A PC   8 ~ HD   8 [  5.8] 'Razoff nie od razu stał się mistrzem w strzelaniu. \\lTreno  ||  "Razoff didn't become a crack shot overnight. \\lHe was in t
+A PC   9 ~ HD   9 [  2.9] 'Do poruszania się służy lewa gałka analogowa. \\lAby wycelo  ||  'To move, use the left stick. \\lTo aim, use the right stick
+A PC  10 ~ HD  10 [  8.2] 'Bégoniaksa rzuciła na jaskinię Razoffa zły czar.\\lOd tamte  ||  "Begoniax cast a spell on Razoff's cave.\\lEver since, the t
+A PC  11 ~ HD  11 [  3.2] 'Do poruszania kulą na łańcuchu służy lewa gałka \\lanalogow  ||  'To move the ball and chain, use the left \\lstick. \\lTo sq
+A PC  12 ~ HD  12 [  2.2] 'Mroklum ma problemy z tubylcami.\\lAby odeprzeć atak, rzuca  ||  'A pioneer Hoodlum is having a few problems\\lwith the local
+A PC  13 ~ HD  13 [  2.6] 'Aby zwrócić się w kierunku wroga, użyj lewej \\lgałki analo  ||  'To turn towards the enemy, use the left \\lstick. Press \\f
+A PC  14 ~ HD  14 [  3.2] 'Mroklumy uwielbiają loty balonem. \\lTakie podróże są egzot  ||  "The Hoodlums love traveling by balloon. \\lIt's exotic, it'
+A PC  15 ~ HD  15 [  2.3] 'Aby wykonać skok, naciśnij klawisz skoku.'  ||  'To jump, press\\f1: c\\f0:.'
+A PC  16 ~ HD  16 [  5.9] 'Razoff nie lubi nieproszonych gości - on ich\\lpo prostu uw  ||  "Razoff doesn't like intruders - he loves them! \\lThere's n
+A PC  17 ~ HD  17 [  2.6] 'Do poruszania się służy lewa gałka analogowa. \\lAby oddać   ||  'To move, use the left stick. \\lTo fire, press\\f1: b\\f0:.
+A PC  18 ~ HD  18 [  3.3] 'Samochodem można jeździć i bez prawa jazdy, \\lale nie jest  ||  "Driving without a driver's license is possible, \\lbut it's
+A PC  19 ~ HD  19 [  2.8] 'Do poruszania się służy lewa gałka analogowa. \\lAby przysp  ||  'To move, use the left stick. \\lTo accelerate, press \\f1:c
+A            HD  20 (tylko_HD) | 'Just like playing chess, except you throw plums\\lto zap Hoodlums instead of moving pawns
+A            HD  21 (tylko_HD) | 'To move, use the left stick.\\lTo kick the plum, press \\f1:b\\f0:.'
+A PC  20 ~ HD  22 [  2.8] 'Aby wyjść, naciśnij klawisz Esc. '  ||  'To quit, press \\f1:a\\f0:.'
+A PC  21 ~ HD  23 [  2.9] 'Do poruszania się służy lewa gałka analogowa. \\lAby wykona  ||  'To move, use the left stick. \\lTo jump, press the\\f1: c\\
+A PC  22 ~ HD  24 [  3.7] 'Od czasu do czasu Rayman przypomina sobie\\lokres, gdy był   ||  'Sometimes Rayman remembers being a kid, \\lwhen everything 
+A            HD  25 (tylko_HD) | 'To move, use the left stick. \\lTo jump, press \\f1:c\\f0:. \\lTo shoot, press\\f1: b\\f0
+A            HD  26 (tylko_HD) | 'You discovered a secret passage!'
+A PC  23 ~ HD  27 [  2.7] '\\jcSzturmak'  ||  '\\jcHoodstormer'
+A PC  24 ~ HD  28 [  3.2] 'Szczególnie denerwujący latający Mroklum.\\lNa szczęście ni  ||  'A particularly irritating airborne Hoodlum.\\lFortunately, 
+A PC  25 ~ HD  29 [  6.0] '\\jcBégoniaksa'  ||  '\\jcBegoniax'
+A PC  26 ~ HD  30 [  3.0] 'Zamienia wszystkich samców, którzy ją odrzucają, \\lw ropuc  ||  'She transforms all the males who reject her\\linto toads. T
+A PC  27 ~ HD  31 [  3.5] '\\jcWybuchniak'  ||  '\\jcHoodboom'
+A PC  28 ~ HD  32 [  1.6] 'Wybuchniak miota granatami. \\lTo jedyny Mroklum, który umi  ||  "The Hoodboom is a grenade launcher. \\lHe's the only Hoodlu
+A            HD  33 (reczna_bez_PL) | '\\jcSnowman'
+A            HD  34 (tylko_HD) | 'Not to be confused with a Hoodlum, even if \\lsome of the latter have lots of dandruff.'
+A PC  29 ~ HD  35 [reczna] '\\jcBagniak'  ||  '\\jcMuddibog'
+A PC  30 ~ HD  36 [  3.2] 'Wbrew swojej nazwie, Bagniak wcale nie ocieka \\lbłotem. Le  ||  "Despite what his name suggests, the Muddibog \\lisn't cover
+A PC  31 ~ HD  37 [  3.4] '\\jcAbradak'  ||  '\\jcHoodoo'
+A PC  32 ~ HD  38 [  3.1] 'Jedyny Mroklum, który potrafi znikać, \\lchoć nie jest poli  ||  'The only Hoodlums capable of disappearing \\lwithout having
+A PC  33 ~ HD  39 [  3.4] '\\jcKlatka'  ||  '\\jcCage'
+A PC  34 ~ HD  40 [  3.2] 'Małaki to dżentelmeni w każdym calu. \\lSami zamykają się w  ||  "The Teensies are perfect gentlemen. \\lThey shut themselves
+A PC  35 ~ HD  41 [  2.3] '\\jcElitarny szeregowiec '  ||  '\\jcHoodmonger Private First Class'
+A PC  36 ~ HD  42 [  2.9] 'Doskonały snajper.\\lNikt lepiej od niego nie prezentuje br  ||  "An exceptional marksman. \\lThere's no-one better to displa
+A PC  37 ~ HD  43 [  2.8] '\\jcTawuła szerokolistna'  ||  '\\jcMeadowscrew'
+A PC  38 ~ HD  44 [  2.7] 'Stara tawuła szerokolistna o pomarszczonej \\lłodydze.'  ||  'An old Meadowscrew with a wrinkly stalk.'
+A PC  39 ~ HD  45 [  5.7] '\\jcKrab Ninja'  ||  '\\jcNinja Crab'
+A PC  40 ~ HD  46 [  5.9] 'Krab Ninja marzy o tym, aby stać się żółwiem. \\lSam się pr  ||  'The Ninja Crab dreams of being a tortoise.\\lGo and find ou
+A PC  41 ~ HD  47 [ 10.0] '\\jcGong'  ||  '\\jcGong'
+A PC  42 ~ HD  48 [  8.3] 'Gong wydaje z siebie dźwięk naśladujący \\lprzerażony pisk   ||  "The Gong emits a sound like the frightened scream \\lof a h
+A PC  43 ~ HD  49 [  2.8] '\\jcOsiłek'  ||  '\\jcSlapdash'
+A PC  44 ~ HD  50 [  3.2] 'Nawet jak na Mrokluma, głupota Osiłka \\lwprost poraża. Nig  ||  'The Slapdash is dumb beyond belief, even for \\la Hoodlum. 
+A PC  45 ~ HD  51 [  3.0] '\\jcPrzełącznik'  ||  '\\jcSwitch'
+A PC  46 ~ HD  52 [  2.8] 'Bardzo przydatne urządzenie binarne. Można \\lje wykorzysty  ||  "A very handy binary tool. It can be used to do \\ljust abou
+A PC  47 ~ HD  53 [  2.5] '\\jcBombiak '  ||  '\\jcStumbleboom'
+A PC  48 ~ HD  54 [  3.4] 'Podobny do Wybuchniaka, ale przewyższa \\lgo o głowę i rami  ||  'Rather like a Hoodboom, but \\lhead and shoulders above.'
+A PC  49 ~ HD  55 [ 10.0] '\\jcLavomatrix'  ||  '\\jcLavomatrix'
+A PC  50 ~ HD  56 [  4.5] 'Mroklumy zrobią wszystko, żeby powiększyć swoje \\lszeregi.  ||  "The Hoodlums will do anything to swell their ranks, \\land 
+A            HD  57 (reczna_bez_PL) | '\\jcMaster Kaag'
+A            HD  58 (tylko_HD) | "An exceptionally gifted baby Hoodlum who\\ltransforms his toys into combat weapons. \\lHe
+A PC  51 ~ HD  59 [reczna] '\\jcPosępniaki'  ||  '\\jcGrims'
+A PC  52 ~ HD  60 [  3.3] 'Kąsek Posępnego Powiernika.'  ||  "Grim Keeper's titbit."
+A PC  53 ~ HD  61 [  2.7] '\\jcOficer Mroklum'  ||  '\\jcHoodmonger Officer'
+A PC  54 ~ HD  62 [  3.5] 'Oficer wysokiej rangi, który w pełni na nią \\lzasługuje: n  ||  'A high-ranking officer who well deserves his status: \\lver
+A PC  55 ~ HD  63 [  3.3] '\\jcPokrzywy'  ||  '\\jcNettles'
+A            HD  64 (tylko_HD) | 'Your best friends if you need to grasp the nettle \\land be stung into action!'
+A PC  56 ~ HD  65 [  3.1] '\\jcPosępny Powiernik'  ||  '\\jcGrim Keeper'
+A PC  57 ~ HD  66 [  2.9] 'Były prywatny nauczyciel, którego wylali \\lza nadgorliwość  ||  'A former private tutor who was sacked for being\\lover-zeal
+A PC  58 ~ HD  67 [  5.7] '\\jcPirania'  ||  '\\jcPiranha'
+A PC  59 ~ HD  68 [  5.5] 'Pirania składa się ze szczęk otoczonych tkanką \\lmięsną. T  ||  "The Piranha is basically a pair of jaws with a bit \\lof fl
+A PC  60 ~ HD  69 [  3.0] '\\jcSporołak'  ||  '\\jcPodocrock'
+A PC  61 ~ HD  70 [  2.6] 'Myślący grzyb. Pewnie dlatego jest tak głupi \\li złośliwy,  ||  'A thinking mushroom. Stupid and nasty, therefore, \\lwhen i
+A PC  62 ~ HD  71 [  3.2] '\\jcSkarbonka'  ||  '\\jcPorkibank'
+A PC  63 ~ HD  72 [  3.1] 'Skarbonka to wyrozumiała towarzyszka, gotowa \\ldo wszystki  ||  'The Porkibank is a considerate companion and is \\lalways t
+A PC  64 ~ HD  73 [  3.4] '\\jcDrzwi'  ||  '\\jcDoor'
+A PC  65 ~ HD  74 [  3.2] 'Bardzo przydatne, jeśli ktoś nie wie, co powinno \\lsię zna  ||  "Very useful if you don't know what to put \\laround a lock.
+A PC  66 ~ HD  75 [  5.9] '\\jcEliksir Begoniaksy'  ||  "\\jcBegoniax' Potion"
+A PC  67 ~ HD  76 [  5.6] 'Eliksir miłosny Begoniaksy. Każdego księcia z bajki \\lpotr  ||  "Begoniax' love potion. It can transform horrid \\lprince ch
+A            HD  77 (tylko_HD) | '\\jcZombie Chicken'
+A            HD  78 (tylko_HD) | 'Terrorized by the wars against the robot pirates, \\lthe hens laid dead eggs from which t
+A PC  68 ~ HD  79 [  3.4] '\\jcŚliwka'  ||  '\\jcPlum'
+A PC  69 ~ HD  80 [  2.7] 'Uwaga! Śliwka to owoc o silnych właściwościach \\lhalucynog  ||  "Beware! The Plum is an extremely hallucinogenic \\lfruit. D
+A PC  70 ~ HD  81 [  3.1] '\\jcSzczur'  ||  '\\jcRat'
+A PC  71 ~ HD  82 [  5.5] 'Szczur od małego był torturowany przez \\lKnaarenów. Jest m  ||  "From infancy, the Rat was tortured by the \\lKnaarens. He's
+A PC  72 ~ HD  83 [  5.5] '\\jcOgród Raygnome'  ||  '\\jcGarden Raygnome'
+A PC  73 ~ HD  84 [  5.5] 'Raygnome to gipsowe dzieło sztuki. Dostępne \\lteż jako tar  ||  'The Raygnome is a plaster art object. It is also\\lavailabl
+A PC  74 ~ HD  85 [ 10.0] '\\jcRazoff'  ||  '\\jcRazoff'
+A PC  75 ~ HD  86 [ 19.8] 'Największy drapieżca, syn hrabiego Zaroffa\\l- najgroźniejs  ||  "A master predator, the son of Count Zaroff\\l- a most dange
+A PC  76 ~ HD  87 [ 10.0] '\\jcReflux'  ||  '\\jcReflux'
+A PC  77 ~ HD  88 [  8.4] 'Reflux razem z André są głównymi czarnymi \\lcharakterami w  ||  'Along with André, Reflux is the big baddy in the \\lgame. S
+A PC  78 ~ HD  89 [  3.3] '\\jcDrażniak'  ||  '\\jcHeckler'
+A PC  79 ~ HD  90 [  3.0] 'Mroklumy mają dar przerabiania zwykłych \\lsprzętów w przer  ||  'The Hoodlums have a gift for transforming \\lobjects into t
+A PC  80 ~ HD  91 [  2.3] '\\jcŻółw'  ||  '\\jcTortoise'
+A PC  81 ~ HD  92 [  2.9] 'Żółw to dostojny podróżnik. Śmierć czeka \\lgo jedynie wówc  ||  'The tortoise is a venerable traveler and only dies\\lif it 
+A PC  82 ~ HD  93 [  2.6] '\\jcŚwirus'  ||  '\\jcSpinneroo'
+A PC  83 ~ HD  94 [  3.4] 'Świrus to paranoidalny strażnik więzienny, który \\lkręci s  ||  "Spinneroo is a paranoid prison guard who spins \\lround at 
+A PC  84 ~ HD  95 [  2.9] '\\jcŻołnierz Mroklum'  ||  '\\jcHoodmonger Soldier'
+A PC  85 ~ HD  96 [  2.5] 'Żołnierz to Mroklum spędzający cały wolny \\lczas na spacer  ||  'The Soldier is a ground-based Hoodlum who spends \\lall his
+A PC  86 ~ HD  97 [  2.6] '\\jcŚluzonica '  ||  '\\jcSlobberpillar'
+A PC  87 ~ HD  98 [  3.3] 'Oślizgła, ociekająca tłuszczem gąsienica. \\lJeśli ktoś nar  ||  'A slimy gooey caterpillar, covered in grease and \\lspittle
+A            HD  99 (reczna_bez_PL) | '\\hm30:\\jc\\lUBISOFT SHANGHAI  DEVELOPMENT TEAM\\l\\lPRODUCER\\lWang Ge Ge\\l\\lLEAD ENG
+A            HD 100 (reczna_bez_PL) | '\\jc\\lPROGRAMMERS\\lChen Li\\lDang Wan Li\\lJin Jing\\lLu Chi\\lQian Tian\\lWang Wei\\lX
+A            HD 101 (reczna_bez_PL) | '\\jc\\lGRAPHIC ARTISTS\\lChen Jing\\lFan Yin Jia\\lJi Liang\\lJin Xing\\lQiu Chen Qi\\lZh
+A            HD 102 (reczna_bez_PL) | '\\jc\\lAUDIO\\lZhang Lin\\l\\lQA LEAD\\lRen Bo\\l\\lBUSINESS HR\\lLv Jun\\l'
+A            HD 103 (reczna_bez_PL) | '\\hm30:\\jc\\lQUALITY CONTROL\\l\\lWW QC DIRECTOR\\lRazvan Rotunjanu\\l\\lUBISOFT SHANGHA
+A            HD 104 (reczna_bez_PL) | '\\hm30:\\jc\\lUBISOFT PUNE QC TEAM\\l\\lPUNE QC COOEDINATOR\\lRahul Khatal\\lQC LEAD\\lSa
+A            HD 105 (reczna_bez_PL) | '\\hm30:\\jc\\lUBISOFT ROMANIA QC TEAM\\l\\lTEST STUDIO MANAGER\\lGeorge Enescu\\l\\lCOMPL
+A            HD 106 (reczna_bez_PL) | '\\hm30:\\jc\\lINTERNATIONAL LOCALIZATION\\l\\lLOCALIZATION GROUP MANAGER\\lYann Dang\\l\\
+A            HD 107 (reczna_bez_PL) | '\\hm30:\\jc\\lQC LOCALIZATION TESTERS\\l\\lFRENCH\\lJoseph-Laurentiu Bourdette\\lFlorenti
+A            HD 108 (reczna_bez_PL) | '\\hm30:\\jc\\lFRENCH VERSION\\l\\lTRANSLATION AND TESTS\\lExequo\\lNicolas Cassini\\lCami
+A            HD 109 (reczna_bez_PL) | '\\hm30:\\jc\\lSPANISH VERSION\\lAgua MassMedia\\l\\lPROJECT MANAGER\\lEsperanza Hernandez
+A            HD 110 (reczna_bez_PL) | '\\hm30:\\jcUBISOFT SHANGHAI STUDIO\\l\\lMANAGING DIRECTOR\\lCorinne Le Roy\\l\\lSTUDIO PR
+A            HD 111 (reczna_bez_PL) | '\\jc\\lPLAYTEST\\l\\lGAME LAB MANAGER\\lIvan Marguin\\l\\lQC COORDINATOR\\lJacques Chaten
+A            HD 112 (reczna_bez_PL) | '\\hm30:\\jc\\lRAYMAN 3 - ORIGINAL TEAM\\l\\lPRODUCERS\\lAhmed Boukhelifa\\lPauline Jacque
+A            HD 113 (reczna_bez_PL) | '\\hm30:\\jc\\lLEAD PROGRAMMERS\\lChristophe Garrigues\\lOlivier Didelot\\l\\lPROGRAMMERS\
+A            HD 114 (reczna_bez_PL) | '\\jc\\lLEAD GAME DESIGNER\\lMichaël Janod\\l\\lGAME DESIGNERS\\lOlivier Palmieri\\lBenjam
+A            HD 115 (reczna_bez_PL) | '\\hm30:\\jc\\lART DIRECTOR\\lCéline Tellier\\l\\lLEAD CHARACTER DESIGNER\\lStéphane Zinet
+A            HD 116 (reczna_bez_PL) | '\\jc\\lGRAPHIC ARTISTS\\lFabrice Holbé\\lLina Lu\\lFlorence Charpentier\\lChristophe Mess
+A            HD 117 (reczna_bez_PL) | '\\jc\\lLEAD GAMEPLAY PROGRAMMER\\lOlivier Dauba\\l\\lGAMEPLAY PROGRAMMERS\\lYann Masson\\
+A            HD 118 (reczna_bez_PL) | '\\jc\\lLEAD ANIMATOR\\lStanislas Mettra\\l\\lANIMATORS\\lHélène Oger\\lHélène Pierre\\lIs
+A            HD 119 (reczna_bez_PL) | '\\hm30:\\jc\\lLEAD SOUND DESIGNER\\lIda Yebra\\l\\lSOUND DESIGNERS\\lEmmanuel Gouvernaire
+A            HD 120 (reczna_bez_PL) | '\\jc\\lRAYMAN CREATED BY\\lMichel Ancel\\lFrédéric Houde\\l\\lADDITIONAL GAME DESIGN\\lYa
+A            HD 121 (reczna_bez_PL) | '\\jc\\lADDITIONAL GRAPHIC ARTISTS\\lVincent Colombel\\lBertrand Israel\\lPierre Truong\\l
+A            HD 122 (reczna_bez_PL) | '\\jc\\lADDITIONAL GAMEPLAY PROGRAMMERS\\lMatthieu Crépeau\\lÉric Berkani\\lMichel Momcilo
+A            HD 123 (reczna_bez_PL) | '\\jc\\lADDITIONAL PROGRAMMERS\\lPatrice Desarnaud\\lMichael Ryssen\\lFrédéric Balint\\lJe
+A            HD 124 (reczna_bez_PL) | '\\hm30:\\jc\\lBONUS LEVELS\\l\\lGAMEPLAY PROGRAMMERS\\lNicolas Normandon\\lArnaud Guyon\\
+A            HD 125 (reczna_bez_PL) | '\\hm30:\\jc\\lBONUS LEVELS\\l\\lGAME DESIGNERS\\lShui Xiu Yi\\lYang Jin\\lXiong Jie\\lBen
+A            HD 126 (reczna_bez_PL) | '\\hm30:\\jc\\lTEST STUDIO MANAGER (PARIS)\\lVictor Douangamath\\l\\lLEAD TESTER (PARIS)\\
+A            HD 127 (reczna_bez_PL) | '\\jc\\lLEAD TESTER (MONTREAL)\\lYanick Beaudet\\l\\lTESTERS (MONTREAL)\\lAlain Chenier\\l
+A            HD 128 (reczna_bez_PL) | '\\hm30:\\jc\\lTESTERS (MONTREAL)\\lStephan Leary\\lPascal Gauthier\\lPatrick Melanson\\lY
+A            HD 129 (reczna_bez_PL) | '\\hm30:\\jc\\lAUDIO PRODUCTION MANAGER\\lSylvain Brunet\\l\\lCREATIVE MANAGER\\lManu Bach
+A            HD 130 (reczna_bez_PL) | '\\jc\\lMIXED BY\\lChristophe Marais\\lClaire Schwab\\lGwen Hervochon\\l(Tex Avril Studio 
+A            HD 131 (reczna_bez_PL) | '\\hm30:\\jc\\lVOICE DIRECTOR\\lEddie Crew\\l\\lVOICES\\l\\lRAYMAN\\lDavid Gasman\\l\\lGLO
+A            HD 132 (reczna_bez_PL) | '\\jc\\lAND\\lDavid Gasman\\lJohn Leguizamo\\lBilly West\\lLee Delong\\lJodie Forest\\lKen
+A            HD 133 (reczna_bez_PL) | '\\hm30:\\jc\\l$MADDER$\\lPerformed By Groove Armada. Courtesy Of Jive Electro.\\l\\lWRITT
+A            HD 134 (reczna_bez_PL) | '\\hm30:\\jc\\lDMIS\\lGuénaëlle Mendroux\\lDavid Picco\\l\\lUBI SOFT INTERNATIONAL\\l\\lPR
+A            HD 135 (reczna_bez_PL) | '\\hm30:\\jc\\lINTERNATIONAL CONTENT TEAM\\l\\lGAME-DESIGN\\lGunther Galipot\\l\\lPLAY-TES
+A            HD 136 (reczna_bez_PL) | '\\hm30:\\jc\\lAPPROVAL COORDINATORS\\lNikola Milisavljevic\\lDave Costello\\l\\lEMEA MARK
+A            HD 137 (reczna_bez_PL) | '\\jc\\l$all Trademarks Are Owned By The Respective\\lRights Holders.  Ubi Soft Entertainm
+A            HD 138 (reczna_bez_PL) | '\\hm30:\\jc\\lPUBLISHER\\lUbisoft Entertainment\\l\\lPRESIDENT AND CEO    \\lYves Guillem
+A            HD 139 (reczna_bez_PL) | '\\hm30:\\jc\\lPRE-PRODUCTION DIRECTOR\\lYann Masson\\l\\lCONCEPTION & GD DIRECTOR\\lEric 
+A            HD 140 (reczna_bez_PL) | '\\hm30:\\jc\\lTECHNICAL AND DATA MANAGER ASSISTANT\\lAdrien Anger\\l\\lUBI IP DIRECTOR\\l
+A            HD 141 (reczna_bez_PL) | '\\hm30:\\jc\\lUSER RESEARCH ENGINEER\\lFranck Sacchi\\l\\lFSO & GD EXPERT\\lPatrick Plour
+A            HD 142 (reczna_bez_PL) | '\\hm30:\\jc\\lBRAND EXPERT\\lJason Vanderbergh\\l\\lWORLDWIDE STUDIOS CASUAL GAMES - ONLI
+A            HD 143 (reczna_bez_PL) | "\\hm30:\\jc\\lONLINE TECHNICAL COORDINATION MANAGER\\lFabrice Pierre Elien\\l\\lWEB SERVI
+A            HD 144 (reczna_bez_PL) | '\\hm30:\\jc\\lWEB PRODUCER ASSISTANT\\lSimon Robichon\\l\\lWEB APPLICATIONS MANAGER\\lEmm
+A            HD 145 (reczna_bez_PL) | '\\hm30:\\jc\\lPRODUCTION COORDINATION MANAGER(S)\\lBenjamin Haddad\\lGuillaume Gad\\l\\lC
+A            HD 146 (reczna_bez_PL) | '\\hm30:\\jc\\lCERTIFICATIONS MANAGER\\lCorentin Francois\\l\\lCERTIFICATION COORDINATOR -
+A            HD 147 (reczna_bez_PL) | '\\hm30:\\jc\\lUS DIRECTOR, PRODUCTION PLANNING & CUSTOMER SUPPORT\\lBrent Wilkinson\\l\\l
+A            HD 148 (reczna_bez_PL) | '\\hm30:\\jc\\lGAMES LAB MANAGER\\lSébastien Odasso\\l\\lGLOBAL BRAND STRATEGY DIRECTOR\\l
+A            HD 149 (reczna_bez_PL) | '\\jc\\lSTUDIOS OPERATIONS DIRECTOR\\lPierre Escaich\\l\\llCMK MANAGERS\\lSophie Stumpf\\l
+A            HD 150 (reczna_bez_PL) | '\\jc\\lCMK ANALYSTS\\lAnnelise Bourelle\\lAimeric Hauet\\lNicolas Hoestlandt\\lGrégoire L
+A            HD 151 (reczna_bez_PL) | "\\jc\\lCopyright (C) 2010 Jorge Jimenez (jorge@iryoku.com)\\lCopyright (C) 2010 Belen Mas
+A PC 133 ~ HD 152 [ 10.0] 'Start'  ||  'Start'
+A PC 134 ~ HD 153 [ 10.0] 'Mudsters'  ||  'Mudsters'
+A PC 135 ~ HD 154 [ 10.0] 'Avant Muddies'  ||  'Avant Muddies'
+A PC 136 ~ HD 155 [ 10.0] 'Avant SnowBall'  ||  'Avant SnowBall'
+A PC 137 ~ HD 156 [ 10.0] 'Touniquet'  ||  'Touniquet'
+A PC 138 ~ HD 157 [ 10.0] 'Avant Crevasse'  ||  'Avant Crevasse'
+A PC 139 ~ HD 158 [ 10.0] 'Hrolk avant Bout du Monde'  ||  'Hrolk avant Bout du Monde'
+A PC 140 ~ HD 159 [ 10.0] 'Crevasse Debut'  ||  'Crevasse Debut'
+A PC 141 ~ HD 160 [ 10.0] 'Crevasse Grappin'  ||  'Crevasse Grappin'
+A PC 142 ~ HD 161 [ 10.0] 'Crevasse Fin'  ||  'Crevasse Fin'
+A PC 143 ~ HD 162 [ 10.0] 'Croisee de routes'  ||  'Croisee de routes'
+A PC 144 ~ HD 163 [ 10.0] 'Sommet de la coulee de glace'  ||  'Sommet de la coulee de glace'
+A PC 145 ~ HD 164 [ 10.0] 'Nid des aigles'  ||  'Nid des aigles'
+A PC 146 ~ HD 165 [  3.2] 'pełny zapis'  ||  'global save'
+A            HD 166 (reczna_bez_PL) | 'achievement save'
+A PC 147 ~ HD 167 [reczna] 'zapisz obecne życie'  ||  'save current life'
+A PC 148 ~ HD 168 [  3.3] 'zapisz maks. życie'  ||  'save max life'
+A            HD 169 (tylko_HD) | '\\jcSave the picture?'
+A            HD 170 (tylko_HD) | '\\jcYes'
+A            HD 171 (tylko_HD) | '\\jcNo'
+A            HD 172 (reczna_bez_PL) | '\\jc\\z145:Press \\f1:c\\f0: to take picture.\\lPress \\f1:a\\f0: to go back to the game.
+A            HD 173 (tylko_HD) | '\\jc\\z145:Press \\f1:d\\f0: for more info.'
+A PC 150 ~ HD 174 [  2.7] 'Rada \\lRusałek'  ||  'The Fairy\\lCouncil'
+A PC 151 ~ HD 175 [  2.9] 'Las Czystoliść'  ||  'Clearleaf Forest'
+A PC 152 ~ HD 176 [  2.8] 'Bagna \\lMroku'  ||  'The Bog\\lof Murk'
+A PC 153 ~ HD 177 [  3.0] 'Ziemia \\lŻywych Umarlaków'  ||  'The Land of\\lthe Livid Dead'
+A PC 154 ~ HD 178 [  5.1] 'Pustynia \\lKnaarenów'  ||  'The Desert\\lof the Knaaren'
+A PC 155 ~ HD 179 [  2.8] 'Najdłuższy \\lSkrót'  ||  'The Longest\\lShortcut'
+A PC 156 ~ HD 180 [  2.4] 'Szczyt za \\lChmurami'  ||  'The Summit Beyond\\lthe Clouds'
+A PC 157 ~ HD 181 [  2.9] 'Kwatera \\lMroklumów'  ||  'Hoodlum \\lHeadquarters'
+A PC 158 ~ HD 182 [  4.7] 'Wieża \\lLeptysa'  ||  'The Tower of\\lthe Leptys'
+A PC 159 ~ HD 183 [  3.4] 'Wynik poziomu'  ||  'Level score'
+A PC 160 ~ HD 184 [reczna] 'Liczba klatek'  ||  'Number of Cages'
+A            HD 185 (reczna_bez_PL) | 'Resume Game'
+A PC 161 ~ HD 186 [  1.7] 'Opcje'  ||  'Help & Options'
+A            HD 187 (tylko_HD) | 'Return to Arcade'
+A PC 162 ~ HD 188 [  3.4] 'Zapisz'  ||  'Save'
+A PC 163 ~ HD 189 [  3.4] 'Kontynuacja'  ||  'Continue'
+A PC 164 ~ HD 190 [  2.8] 'Powtórz poziom'  ||  'Revisit'
+A PC 165 ~ HD 191 [  3.2] 'Anuluj'  ||  'Cancel'
+A PC 166 ~ HD 192 [  3.2] 'Wczytaj'  ||  'Load'
+A PC 167 ~ HD 193 [  3.1] 'Wczytaj-Zapisz'  ||  'Load-Save'
+A            HD 194 (reczna_bez_PL) | 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789²'
+A PC 169 ~ HD 195 [  3.2] 'Imię : '  ||  'Name : '
+A            HD 196 (reczna_bez_PL) | '²'
+A PC 171 ~ HD 197 [ 10.0] '#'  ||  '#'
+A PC 172 ~ HD 198 [  3.4] 'Premie'  ||  'Bonus'
+A PC 173 ~ HD 199 [  2.7] 'Zręcznościowe'  ||  'Arcade'
+A PC 174 ~ HD 200 [  2.4] 'Filmy'  ||  'Cinematic'
+A PC 175 ~ HD 201 [ 10.0] 'Album'  ||  'Album'
+A PC 176 ~ HD 202 [  3.0] 'Powrót \\ldo gry'  ||  'Return \\lto Game'
+A PC 177 ~ HD 203 [  3.4] 'Wstecz'  ||  'Back'
+A PC 178 ~ HD 204 [  2.7] 'Opcje sterowania'  ||  'Controls'
+A PC 179 ~ HD 205 [  3.4] 'Dźwięk'  ||  'Audio'
+A PC 180 ~ HD 206 [  2.6] 'Wyświetlanie'  ||  'Video'
+A PC 181 ~ HD 207 [  2.9] 'Gra'  ||  'Game'
+A PC 182 ~ HD 208 [  2.8] 'Wyjście'  ||  'Exit Game'
+A PC 183 ~ HD 209 [ 10.0] 'OK'  ||  'OK'
+A PC 184 ~ HD 210 [  3.2] 'Wynik'  ||  'Score'
+A PC 185 ~ HD 211 [  3.4] 'Klatki'  ||  'Cages'
+A PC 186 ~ HD 212 [  5.3] 'André wyrusza na podbój świata'  ||  'André sets out to conquer the world'
+A PC 187 ~ HD 213 [  5.9] 'Otto sięga po drastyczne środki'  ||  'Otto takes drastic measures'
+A PC 188 ~ HD 214 [  7.8] 'Idylla Bégoniaksy i Razoffa'  ||  'The idyll of Begoniax and Razoff'
+A PC 189 ~ HD 215 [  5.9] 'Roméo wyrusza naprzód'  ||  'Roméo gets moving'
+A PC 190 ~ HD 216 [  5.8] 'Splendor Gumsiego'  ||  "Gumsi's grandeur"
+A PC 191 ~ HD 217 [  8.0] 'André kusi Refluxa'  ||  'André tempts Reflux'
+A PC 192 ~ HD 218 [  3.3] 'Mroklumy zaczynają się organizować'  ||  'The Hoodlums get organized'
+A PC 193 ~ HD 219 [  4.7] 'Potęga Leptysa'  ||  'The power of the Leptys'
+A PC 194 ~ HD 220 [  3.0] 'Wędrujące ręce'  ||  'Wandering hands'
+A PC 195 ~ HD 221 [  2.1] 'Wynik'  ||  'Total score'
+A PC 196 ~ HD 222 [  5.2] 'Szaleństwo w 2D'  ||  '2D madness'
+A PC 197 ~ HD 223 [  3.2] 'Skaczące rakiety'  ||  'Racket jump'
+A PC 198 ~ HD 224 [  3.2] 'Zgniotka'  ||  'Crush'
+A PC 199 ~ HD 225 [  5.5] 'Cyrk Razoffa'  ||  'Razoff Circus'
+A PC 200 ~ HD 226 [  3.2] 'Strażnik'  ||  'Sentinel'
+A PC 201 ~ HD 227 [  3.4] 'Pociski sterowane'  ||  'Missile command'
+A PC 202 ~ HD 228 [  2.8] 'Balony'  ||  'Balloons'
+A PC 203 ~ HD 229 [  3.5] 'Niezwykli najeźdźcy'  ||  'Special invaders'
+A PC 204 ~ HD 230 [  3.2] 'Komandos'  ||  'Commando'
+A PC 205 ~ HD 231 [  5.2] 'Koszmar w 2D'  ||  '2D nightmare'
+A PC 206 ~ HD 232 [ 10.0] 'Xowar'  ||  'Xowar'
+A PC 207 ~ HD 233 [  3.4] 'Muzyka'  ||  'Music'
+A PC 208 ~ HD 234 [  2.4] 'Efekty'  ||  'Special FX'
+A PC 209 ~ HD 235 [  5.9] 'Dialogi'  ||  'Dialog'
+A            HD 236 (tylko_HD) | 'Subtitles'
+A PC 210 ~ HD 237 [  3.4] 'Odwrócenie \\lw pionie'  ||  'Vertical\\linversion'
+A PC 211 ~ HD 238 [  3.0] 'Wibracje'  ||  'Vibration'
+A PC 212 ~ HD 239 [  3.4] 'Wł.'  ||  'On'
+A PC 213 ~ HD 240 [  3.4] 'Wył.'  ||  'Off'
+A PC 214 ~ HD 241 [ 10.0] 'Stereo'  ||  'Stereo'
+A PC 215 ~ HD 242 [  7.2] 'Tryb 16/9'  ||  'Mode 16/9'
+A PC 216 ~ HD 243 [  3.4] 'Wyśrodkuj ekran'  ||  'Center Screen'
+A PC 217 ~ HD 244 [  3.3] 'Potwierdź'  ||  'Validate'
+A PC 218 ~ HD 245 [  7.7] 'Progresywny tryb 60 Hz'  ||  'Progressive 60Hz Mode'
+A PC 219 ~ HD 246 [  2.7] 'Nowa gra'  ||  'New'
+A PC 220 ~ HD 247 [  1.7] '\\jcAby wykonać zdjęcie, użyj \\lprzycisku WYBÓR, ustaw kam  ||  '\\jcTo take a picture, press \\f1:3\\f0:,\\lmove the camera
+A PC 221 ~ HD 248 [  3.2] '\\jcJesteś pewien?'  ||  '\\jcAre you sure ?'
+A PC 222 ~ HD 249 [  3.2] 'Tak'  ||  'Yes'
+A PC 223 ~ HD 250 [  3.4] 'Nie'  ||  'No'
+A PC 224 ~ HD 251 [  3.0] 'Zrzut ekranu '  ||  'Picture'
+A PC 225 ~ HD 252 [  2.0] '\\jcBłąd \\lzrzutu ekranu'  ||  '\\jcCorrupted'
+A PC 226 ~ HD 253 [  1.9] 'Wyśrodkuj ekran \\lza pomocą klawiszy \\lkursora. Naciśnij   ||  'Please center the screen using\\lthe directional buttons.\\
+A PC 227 ~ HD 254 [  5.4] 'Tryb 60 Hz z przeplotem'  ||  'Interlaced 60Hz Mode'
+A PC 228 ~ HD 255 [  5.3] 'Aby sprawdzić monitor, \\lobraz na ekranie będzie przez kil  ||  'In order to test your TV,\\lthe display will now switch\\lt
+A PC 229 ~ HD 256 [  3.4] 'Proszę czekać...'  ||  'Please wait...'
+A PC 230 ~ HD 257 [  3.0] 'Czy obraz był wyświetlany poprawnie?'  ||  'Was the display correct?'
+A PC 231 ~ HD 258 [  3.3] 'Aby sprawdzić monitor, \\lekran przełączy się teraz \\lna k  ||  'In order to test your TV,\\lthe display will now switch\\lt
+A PC 232 ~ HD 259 [  3.3] 'Odwrócenie \\lw poziomie'  ||  'Horizontal\\linversion'
+A PC 233 ~ HD 260 [  5.4] 'Tryb 50 Hz z przeplotem'  ||  'Interlaced 50Hz Mode'
+A PC 234 ~ HD 261 [  5.4] 'Tryb 50 Hz z przeplotem'  ||  'Interlaced 50Hz Mode'
+A PC 235 ~ HD 262 [  3.2] 'Tryb odchylania progresywnego'  ||  'Progressive Scan Mode'
+A PC 236 ~ HD 263 [  3.4] 'Tryb z przeplotem'  ||  'Interlaced Mode'
+A PC 237 ~ HD 264 [  3.4] 'Wyścig Lumek'  ||  'Lums Race'
+A PC 238 ~ HD 265 [  3.4] 'Dodatki'  ||  'Extra'
+A PC 239 ~ HD 266 [  3.4] '\\jcOto klucz, który umożliwi ci wzięcie \\ludziału w wyści  ||  '\\jcHere is the key to take part\\lin the lums race on the 
+A PC 240 ~ HD 267 [  2.9] 'Niedostępne'  ||  'Not available'
+A PC 241 ~ HD 268 [  3.2] 'Lekcja nr'  ||  'Lesson n°'
+A PC 242 ~ HD 269 [  2.9] '\\jcCzy na pewno chcesz zakończyć \\ltę grę i wczytać \\lpo  ||  '\\jcAre you sure you want to\\lquit the current game and\\l
+A PC 243 ~ HD 270 [  2.6] '\\jcCzy na pewno chcesz zakończyć \\ltę grę i wczytać \\lfi  ||  '\\jcAre you sure you want to quit\\lthe current game and lo
+A PC 244 ~ HD 271 [  2.9] '\\jcCzy na pewno chcesz zakończyć \\ltę grę i wczytać \\lfi  ||  '\\jcAre you sure you want to\\lquit the current game and\\l
+A PC 245 ~ HD 272 [  2.8] '\\jcCzy na pewno chcesz zakończyć \\ltę grę i wczytać \\lno  ||  '\\jcAre you sure you want to\\lquit the current game and\\l
+A PC 246 ~ HD 273 [reczna] '\\jcChcesz zakończyć tę grę \\li wrócić do poprzedniego poz  ||  '\\jcAre you sure you want to\\lquit the current game and\\l
+A            HD 274 (reczna_bez_PL) | '\\jcCurrent game will be lost. \\lContinue anyway?'
+A            HD 275 (reczna_bez_PL) | '\\jcYour current progress will be lost. \\lContinue anyway?'
+A PC 277 ~ HD 276 [reczna] '\\jcCzy na pewno \\lchcesz wyjść \\lz gry Rayman 3?'  ||  '\\jcAre you sure you want to\\lquit Rayman 3?'
+A PC 248 ~ HD 277 [  2.8] '\\jcDo poruszania się \\lpo panelu wyświetlania \\lsłużą kl  ||  '\\jcUse the directional pad \\lto move through the \\ldispl
+A PC 249 ~ HD 278 [  3.2] 'Wczytywanie'  ||  'Loading'
+A            HD 279 (reczna_bez_PL) | 'Press \\f1:\\c255:255:255:T\\f0:\\c0:0:0: to go back to the game.'
+A PC 251 ~ HD 280 [  3.3] '\\jcCzy na pewno chcesz zakończyć wizytę \\lna poprzednim p  ||  '\\jcAre you sure you want to\\lquit the return visit and\\l
+A PC 252 ~ HD 281 [reczna] 'Zapisz opcje'  ||  'Save Options'
+A            HD 282 (reczna_bez_PL) | 'How to Play'
+A            HD 283 (reczna_bez_PL) | 'Credits'
+A PC 254 ~ HD 284 [reczna] '\\jcPrzywrócono \\ldomyślne ustawienia \\lwszystkich klawis  ||  '\\jcAll options have been \\lreturned to their \\ldefault v
+A            HD 285 (reczna_bez_PL) | '\\jcDo you want to cancel \\lall modifications \\lin your settings?'
+A PC 255 ~ HD 286 [  2.8] '\\jcOpcje zostały zapisane!'  ||  '\\jcAll options have been saved!'
+A PC 274 ~ HD 287 [reczna] 'Ustawienia domyślne'  ||  'Default Options'
+A PC 273 ~ HD 288 [reczna] 'Opcje zaawansowane'  ||  'Advanced Options'
+A            HD 289 (reczna_bez_PL) | 'Reset to Default'
+A PC 278 ~ HD 290 [reczna] 'Wyjście z gry Rayman 3'  ||  'Quit Rayman 3'
+A            HD 291 (reczna_bez_PL) | 'Leaderboards'
+A            HD 292 (reczna_bez_PL) | 'Achievements'
+A            HD 293 (reczna_bez_PL) | 'Leader Boards'
+A            HD 294 (reczna_bez_PL) | 'World'
+A            HD 295 (reczna_bez_PL) | 'Friend'
+A            HD 296 (reczna_bez_PL) | 'Rank'
+A            HD 297 (reczna_bez_PL) | 'Gamertag'
+A PC 184 ~ HD 298 [reczna] 'Wynik'  ||  'Score'
+A            HD 299 (reczna_bez_PL) | 'Your Rank'
+A            HD 300 (reczna_bez_PL) | 'Top'
+A            HD 301 (reczna_bez_PL) | 'Gamer Card'
+A PC 249 ~ HD 302 [reczna] 'Wczytywanie'  ||  'Loading'
+A            HD 303 (reczna_bez_PL) | 'Load Leader Boards Failed!'
+A            HD 304 (reczna_bez_PL) | 'Unlock Full Game'
+A            HD 305 (reczna_bez_PL) | 'Red lums replenish small amounts of health.'
+A            HD 306 (reczna_bez_PL) | 'Rayman gains Points for every Jewel he collects. '
+A            HD 307 (reczna_bez_PL) | 'Rayman can bust these Piggy Banks open with loaded punches.'
+A            HD 308 (reczna_bez_PL) | 'Rayman earns a Medallion for every Cage he breaks. '
+A            HD 309 (reczna_bez_PL) | 'Rayman can touch Superpower Cans to gain abilities.'
+A            HD 310 (reczna_bez_PL) | 'Plums can be stuck onto wooden spikes to form platforms.'
+A            HD 311 (reczna_bez_PL) | 'Every time Rayman focuses on a Matuvu in Look Mode for \\labout two seconds, he gains 250
+A            HD 312 (reczna_bez_PL) | 'If Rayman slowly approaches a Tribelle and touches it, \\lhe gains 250 points.'
+A            HD 313 (reczna_bez_PL) | 'This is the end of the trial game, but fun of the game continues'
+A            HD 314 (reczna_bez_PL) | 'A must-play cult classic by visionary designer Michel Ancel, now with all \\lthe bells an
+A            HD 315 (reczna_bez_PL) | '20 hours of gameplay  with  shooting, boss fights, running and jumping, \\lflying, swimmi
+A            HD 316 (reczna_bez_PL) | 'Tons of extra content to unlock including 9  mini games, 12 achievements \\land tons of p
+A PC 182 ~ HD 317 [reczna] 'Wyjście'  ||  'Exit Game'
+A            HD 318 (reczna_bez_PL) | 'Back to Main Menu'
+A            HD 319 (reczna_bez_PL) | 'Unlock the Full Game Now!'
+A PC 272 ~ HD 320 [reczna] 'Konfiguracja'  ||  'Controller Mapping'
+A            HD 321 (reczna_bez_PL) | 'Photo Mode\\lZoom Out\\l(Look Mode)'
+A            HD 322 (reczna_bez_PL) | 'Zoom Out'
+A            HD 323 (reczna_bez_PL) | '(Look Mode)'
+A            HD 324 (reczna_bez_PL) | 'Status\\lDisplay Data\\l(Photo Mode)'
+A            HD 325 (reczna_bez_PL) | 'Display Data'
+A            HD 326 (reczna_bez_PL) | '(Freeze Mode)'
+A            HD 327 (reczna_bez_PL) | 'Move Character\\lLook Around\\l(Look Mode)\\lRotate Camera\\l(Photo Mode)'
+A            HD 328 (reczna_bez_PL) | 'Look Around'
+A            HD 329 (reczna_bez_PL) | 'Rotate Camera'
+A            HD 330 (reczna_bez_PL) | 'Lock on Target\\lZoom In\\l(Look Mode)'
+A            HD 331 (reczna_bez_PL) | 'Zoom In'
+A PC 261 ~ HD 332 [reczna] 'Grymas'  ||  'Grimace'
+A PC 260 ~ HD 333 [reczna] 'Tryb obserwacji'  ||  'Look Mode'
+A PC 257 ~ HD 334 [reczna] 'Fikołek'  ||  'Roll'
+A            HD 335 (reczna_bez_PL) | 'Jump/Helicopter'
+A            HD 336 (reczna_bez_PL) | 'Helicopter'
+A            HD 337 (reczna_bez_PL) | 'Attack/Charge Attack'
+A            HD 338 (reczna_bez_PL) | 'Charge Attack'
+A            HD 339 (reczna_bez_PL) | 'Pause Menu'
+A            HD 340 (reczna_bez_PL) | 'Rotate Camera'
+A            HD 341 (reczna_bez_PL) | 'Rayman® Origins Art Gallery'
+A            HD 342 (reczna_bez_PL) | 'trophies'
+A            HD 343 (reczna_bez_PL) | 'Online ID'
+A            HD 344 (reczna_bez_PL) | 'Profile'
+A            HD 345 (reczna_bez_PL) | '1p'
+A            HD 346 (reczna_bez_PL) | '2p'
+A            HD 347 (reczna_bez_PL) | 'Choose storage device'
+A            HD 348 (reczna_bez_PL) | 'No Storage Device Selected'
+A            HD 349 (reczna_bez_PL) | 'A storage device must be selected in order to save game progress.'
+A            HD 350 (reczna_bez_PL) | 'Select'
+A            HD 351 (reczna_bez_PL) | 'Select Storage Device'
+A            HD 352 (reczna_bez_PL) | 'Continue without saving ?'
+A            HD 353 (reczna_bez_PL) | 'You have not selected a storage device. Saving will not be available.'
+A            HD 354 (reczna_bez_PL) | 'Storage Device Removed'
+A            HD 355 (reczna_bez_PL) | 'The storage device was removed. Please select a new storage device or continue without sa
+A            HD 356 (reczna_bez_PL) | 'Not enough space'
+A            HD 357 (reczna_bez_PL) | 'There is not enough space available. Please select a new storage device or continue witho
+A            HD 358 (reczna_bez_PL) | 'Data Corrupted'
+A            HD 359 (reczna_bez_PL) | 'The save data is corrupted. Overwrite the save data or select a new storage device.'
+A            HD 360 (reczna_bez_PL) | 'Overwrite the save data'
+A            HD 361 (reczna_bez_PL) | 'Checking for Save Data. Please do not remove the storage device. '
+A            HD 362 (reczna_bez_PL) | 'Checking Storage Device...'
+A            HD 363 (reczna_bez_PL) | 'Some save data is corrupted, and it is not displayed here. Please use the Xbox Dashboard 
+A            HD 364 (reczna_bez_PL) | 'OK'
+A            HD 365 (reczna_bez_PL) | 'Continue'
+A            HD 366 (reczna_bez_PL) | 'A saved game already exists.'
+A            HD 367 (tylko_HD) | 'The current save file was created by a different user and cannot be loaded. Continuing wi
+A            HD 368 (reczna_bez_PL) | "\\jcInsufficient space on the\\lmemory card (8MB) (for PlayStation®2)\\linserted in MEMOR
+A            HD 369 (reczna_bez_PL) | "\\jcInsufficient space on the\\lmemory card (8MB) (for PlayStation®2)\\linserted in MEMOR
+A            HD 370 (reczna_bez_PL) | '\\jcInsufficient space on the\\lmemory card (8MB) (for PlayStation®2)\\linserted in MEMOR
+A            HD 371 (reczna_bez_PL) | "\\jcThere is insufficient space on the\\lmemory card (8MB) (for PlayStation®2)\\linserted
+A            HD 372 (reczna_bez_PL) | '\\jcThere is insufficient space on the\\lmemory card (8MB) (for PlayStation®2)\\linserted
+A            HD 373 (reczna_bez_PL) | '\\jcInsufficient space on the\\lmemory card (8MB) (for PlayStation®2)\\linserted in MEMOR
+A            HD 374 (reczna_bez_PL) | '\\jcNo memory card (8MB) (for PlayStation®2)\\linserted in MEMORY CARD slot 1\\l\\lRayman
+A            HD 375 (reczna_bez_PL) | '\\jcPlease insert a memory card (8MB) (for PlayStation®2)\\lin MEMORY CARD slot 1 that co
+A            HD 376 (reczna_bez_PL) | '\\jcThe memory card (8MB) (for PlayStation®2)\\lin MEMORY CARD slot 1 is unformatted\\l\\
+A            HD 377 (reczna_bez_PL) | '\\jcFormatting...\\l\\l\\lPlease do not remove the\\lmemory card (8MB) (for PlayStation®2
+A            HD 378 (reczna_bez_PL) | '\\jcError while formatting...\\l\\lPlease check the\\lmemory card (8MB) (for PlayStation®
+A            HD 379 (reczna_bez_PL) | '\\jcSaving Data...\\l\\l\\l\\b¼\\c255:255:255:\\lPlease do not remove the\\lmemory card (
+A            HD 380 (reczna_bez_PL) | '\\jcAuto-Save Failed !\\l\\lThe memory card (8MB) (for PlayStation®2)\\lin MEMORY CARD sl
+A            HD 381 (reczna_bez_PL) | '\\jcAuto-Saving Data...\\l\\l\\l\\b¼\\c255:255:255:\\lPlease do not remove the\\lmemory c
+A            HD 382 (reczna_bez_PL) | '\\jcNo memory card (8MB) (for PlayStation®2)\\linserted in MEMORY CARD slot 1\\l\\lA Raym
+A            HD 383 (reczna_bez_PL) | '\\jcNo memory card (8MB) (for PlayStation®2)\\linserted in MEMORY CARD slot 1\\l\\lA Raym
+A            HD 384 (reczna_bez_PL) | '\\jcNo memory card (8MB) (for PlayStation®2)\\linserted in MEMORY CARD slot 1\\l\\lA Raym
+A            HD 385 (reczna_bez_PL) | '\\jcCancel Save...\\l\\l\\lAre you sure ?'
+A            HD 386 (reczna_bez_PL) | '\\jcSave Failed !\\l\\lPlease check the\\lmemory card (8MB) (for PlayStation®2)\\lin MEMO
+A            HD 387 (reczna_bez_PL) | '\\jcSave Failed !\\l\\lMemory card (8MB) (for PlayStation®2)\\lwas removed from MEMORY CA
+A            HD 388 (reczna_bez_PL) | '\\jcWhen the following icon appears\\lyour progress is being saved :\\l\\l\\l\\l\\b¼\\c25
+A            HD 389 (reczna_bez_PL) | '\\jcThe memory card (8MB) (for PlayStation®2)\\lin MEMORY CARD slot 1 was removed\\l\\lAu
+A            HD 390 (reczna_bez_PL) | '\\jcThe memory card (8MB) (for PlayStation®2)\\lin MEMORY CARD slot 1 was changed\\l\\lAu
+A            HD 391 (reczna_bez_PL) | '\\jcThis Rayman3 saved game already exists\\lin the memory card (8MB) (for PlayStation®2)
+A            HD 392 (reczna_bez_PL) | '\\jcThis Rayman3 screenshot already exists\\lin the memory card (8MB) (for PlayStation®2)
+A            HD 393 (reczna_bez_PL) | '\\jcLoad failed !\\l\\lData on the memory card (8M) (for PlayStation®2)\\lin MEMORY CARD 
+A            HD 394 (reczna_bez_PL) | '\\jcLoading Data...\\l\\l\\lPlease do not remove the\\lmemory card (8MB) (for PlayStation
+A            HD 395 (reczna_bez_PL) | '\\jcError while Loading...\\l\\lPlease check the\\lmemory card (8MB) (for PlayStation®2)\
+A            HD 396 (reczna_bez_PL) | '\\jcError while Loading...\\l\\lThe memory card (8MB) (for PlayStation®2)\\lin MEMORY CAR
+A            HD 397 (reczna_bez_PL) | '\\jcError while Loading...\\l\\lThe memory card (8MB) (for PlayStation®2)\\lin MEMORY CAR
+A            HD 398 (reczna_bez_PL) | '\\jcAre you sure you want to load that game ?\\l'
+A            HD 399 (reczna_bez_PL) | '\\jc\\b¼\\c255:255:255:\\l'
+A            HD 400 (reczna_bez_PL) | '\\jcAccessing memory card (8MB) (for PlayStation®2)\\l\\l\\lPlease do not remove the\\lme
+A            HD 401 (reczna_bez_PL) | '\\jcAre you sure you want to format the\\lmemory card (8MB) (for PlayStation®2)\\lin MEMO
+A PC 321 ~ HD 402 [ 10.0] 'OK'  ||  'OK'
+A PC 322 ~ HD 403 [ 10.0] 'YES'  ||  'YES'
+A PC 323 ~ HD 404 [ 10.0] 'NO'  ||  'NO'
+A PC 324 ~ HD 405 [ 10.0] 'Retry'  ||  'Retry'
+A PC 325 ~ HD 406 [ 10.0] 'Continue without saving'  ||  'Continue without saving'
+A PC 326 ~ HD 407 [ 10.0] 'Go back to name selection'  ||  'Go back to name selection'
+A            HD 408 (reczna_bez_PL) | '\\f1:3'
+A            HD 409 (reczna_bez_PL) | '\\f1:4'
+A PC 329 ~ HD 410 [ 10.0] 'Ranking : Jacques Mesrine'  ||  'Ranking : Jacques Mesrine'
+A PC 330 ~ HD 411 [ 10.0] 'Ranking : Tony Soprano'  ||  'Ranking : Tony Soprano'
+A PC 331 ~ HD 412 [ 10.0] 'Ranking : Pablo Escobar'  ||  'Ranking : Pablo Escobar'
+A PC 332 ~ HD 413 [  3.0] 'Wynik: '  ||  'Score : '
+A PC 333 ~ HD 414 [  2.2] '\\jcWynik poziomu = %i °/.'  ||  '\\jcLevel score = %i °/\\f1:5 \\f0:'
+A PC 334 ~ HD 415 [  2.2] '\\jcWynik poziomu = %ii °/.'  ||  '\\jcLevel score = %ii °/\\f1:5 \\f0:'
+A PC 335 ~ HD 416 [ 10.0] 'Temps : '  ||  'Temps : '
+A PC 336 ~ HD 417 [ 10.0] 'Touché : '  ||  'Touché : '
+A            HD 418 (reczna_bez_PL) | 'cacacaca1'
+A            HD 419 (reczna_bez_PL) | 'cacacaca2'
+A            HD 420 (reczna_bez_PL) | 'cacacaca3'
+A            HD 421 (reczna_bez_PL) | 'cacacaca4'
+A            HD 422 (reczna_bez_PL) | 'cacacaca5'
+A PC 342 ~ HD 423 [  3.3] '\\jcUdostępniono nowy poziom premiowy!'  ||  '\\jcNew Bonus Level Unlocked !'
+A PC 343 ~ HD 424 [  3.2] '\\jcNastępny poziom premiowy za'  ||  '\\jcNext bonus level in'
+A            HD 425 (reczna_bez_PL) | '\\jccacacaca6'
+A PC 345 ~ HD 426 [  3.2] '\\jcpunktów'  ||  '\\jcpoints.'
+A PC 346 ~ HD 427 [reczna] 'Aby pozostać zwróconym w stronę przeciwnika,\\lprzytrzymaj   ||  'Pull and hold the right trigger to remain \\ldirectly in fr
+A PC 347 ~ HD 428 [reczna] 'Do poruszania kamerą służy prawa gałka\\lanalogowa.'  ||  'Use the right stick to move the camera.'
+A PC 348 ~ HD 429 [reczna] 'Czy spróbowałeś już grzybków?'  ||  'Have you tried the mushrooms yet?'
+A PC 349 ~ HD 430 [reczna] 'Jeśli chcesz się rozejrzeć po otoczeniu, naciśnij\\lklawisz  ||  'To observe the scene, press\\f1: d\\f0: and\\lmove the left
+A PC 350 ~ HD 431 [reczna] 'Spróbuj uderzyć w drzwi.'  ||  'You should try hammering on the doors.'
+A PC 351 ~ HD 432 [reczna] 'Aby zwiększyć siłę ataku, przytrzymaj klawisz \\lstrzału, i  ||  'To increase your firepower, pull and hold \\f1:b\\f0: \\lan
+A PC 352 ~ HD 433 [reczna] 'Spójrz w górę i spróbuj się chwycić!'  ||  'Look up and get a grip!'
+A PC 353 ~ HD 434 [reczna] 'Aby wspiąć się po wodospadzie, jak najszybciej\\lnaciskaj k  ||  'To ascent the waterfall, press \\f1:c\\f0: or \\f1:b\\f0: \
+A            HD 435 (reczna_bez_PL) | 'Watch out for the piranhas!'
+A            HD 436 (reczna_bez_PL) | 'To get your shoe back, catch hold of it and put it \\lon.'
+A            HD 437 (reczna_bez_PL) | 'When you receive a blow, you lose the red lums. \\lThe red lums then go back to the place
+A            HD 438 (reczna_bez_PL) | '  '
+A PC 401 ~ HD 439 [reczna] 'Przytrzymaj naciśnięty klawisz ruchu w bok \\li ruszaj się   ||  'Pull and hold the right trigger and move: \\lyour fists wil
+A PC 357 ~ HD 440 [reczna] 'Naciskaj klawisz ruchu w bok i strzelaj, \\lnie przestając   ||  'Pull and hold the right trigger \\land shoot while moving.'
+A PC 358 ~ HD 441 [reczna] 'Możesz razić przeciwników prądem. Aby tego \\ldokonać, strz  ||  'You can electrocute your enemies by firing at them and repe
+A            HD 442 (reczna_bez_PL) | "Find the outfit that'll make their heads turn!"
+A PC 359 ~ HD 443 [reczna] 'Złap i załóż szalony but, \\laby go znokautować. Naciśnij k  ||  'Catch hold of your crazy shoe and put it on to \\lknock it 
+A            HD 444 (reczna_bez_PL) | 'Pull and hold the right trigger\\lMove on the side\\lFire'
+A            HD 445 (reczna_bez_PL) | "Well played! You've saved the world and its \\limmediate surroundings! But did you get on
+A            HD 446 (reczna_bez_PL) | 'Try to improve your score by replaying levels \\lin Rayman 3. The secret code correspondi
+A            HD 447 (reczna_bez_PL) | "Here's the key you need to take part in the lums \\lrace on the  http://www.raymanzone.co
+A PC 364 ~ HD 448 [reczna] '(PODRĘCZNIK) Hej, Murfy! Nie przeklinaj, \\ldobra?! Jakieś   ||  '(MANUAL) Hey Murfy - watch your language, \\lwill you?! The
+A PC 365 ~ HD 449 [reczna] '(PODRĘCZNIK) Tego już za wiele! Chcesz, \\lżeby cię wyrzuci  ||  '(MANUAL) This is getting a bit too much! Do you \\lwant to 
+A PC 366 ~ HD 450 [reczna] '(PODRĘCZNIK) André! Masz powiedzieć, że ten drań \\lnazywa   ||  "(MANUAL) André! - You're supposed to say that the \\lbad gu
+A            HD 451 (reczna_bez_PL) | '(MANUAL) Yeah, yeah - the greenbottle...\\lCarry on acting like a fool!'
+A PC 368 ~ HD 452 [reczna] '(PODRĘCZNIK) Tym razem przesadziłeś, Murfy! \\lKariera właś  ||  "(MANUAL) This time, Murfy, you've gone too far! \\lYou can 
+A PC 369 ~ HD 453 [reczna] '(PODRĘCZNIK) Jeśli wciąż chcesz wystąpić w TV, to \\lzostał  ||  "(MANUAL) If you still want to be on TV, it'll have \\lto be
+A PC 389 ~ HD 454 [reczna] 'Aby wykonać skok, naciśnij klawisz skoku. \\lChcąc wykonać   ||  'To jump, press \\f1:c\\f0:. \\lTo hit, press \\f1:b\\f0:.'
+A PC 399 ~ HD 455 [reczna] '(RUSAŁKA) Jestem sprzątaczką. \\lCzy mam coś przekazać?'  ||  "(FAIRY) I'm the cleaning lady. \\lCan I take a message?"
+A            HD 456 (reczna_bez_PL) | 'Move the camera with\\lthe left and right sticks.\\lTo take a picture, press \\f1:c\\f0:.
+A PC 373 ~ HD 457 [reczna] 'Spróbuj zrobić tak, aby jego szczudła zaczęły\\lsię kręcić.  ||  'Try to make his stilts whirl round.'
+A            HD 458 (reczna_bez_PL) | 'Do you want to save the picture?\\lYes\\lNo'
+A            HD 459 (reczna_bez_PL) | 'Use the directional pad to move \\lthrough the display panel.'
+A            HD 460 (reczna_bez_PL) | 'Use the up and down directional buttons to select \\lan entry. Then use the left and righ
+A PC 377 ~ HD 461 [reczna] 'Zmuś ją do wypicia swojego eliksiru.'  ||  'Make her taste her elixir.'
+A            HD 462 (reczna_bez_PL) | 'Hit him on both cheeks!'
+A            HD 463 (reczna_bez_PL) | 'Attack him from both sides!'
+A            HD 464 (reczna_bez_PL) | 'Attack him from both sides while pulling and holding\\lthe right trigger.'
+A            HD 465 (reczna_bez_PL) | 'There is a rumor that some of these mirrors \\lare magical passageways.'
+A PCB  70 ~ HD 466 [reczna] '\\jcUżyj przycisku START, aby rozpocząć grę'  ||  '\\jcPlease press START to begin'
+A PC 383 ~ HD 467 [reczna] 'Reflux i André połączyli siły i wykradli berło \\lmałemu kr  ||  "Reflux and Andre have joined forces and stolen the\\lsceptr
+A PC 384 ~ HD 468 [reczna] 'Aby zdobyć jak największą władzę, \\lchcą przywołać potęgę   ||  'They going to call upon the power Leptys, man, \\lto gain a
+A PC 385 ~ HD 469 [reczna] 'Ten magiczny skrót pozwoli ci ich dogonić.  \\lMusisz się p  ||  'This magic shortcut allow you catch up with them.  \\lYou m
+A PC 386 ~ HD 470 [reczna] 'Drzwi otworzą się tylko przed tym, \\lkto zbierze wszystkie  ||  'The door will open for he who collects all of the crowns.'
+A PC 387 ~ HD 471 [reczna] 'Skieruj się w stronę czerwonych Lumek, \\lużywając lewej ga  ||  'Steer towards the red lums using the left stick.'
+A PC 388 ~ HD 472 [reczna] 'Aby wykonać skok, naciśnij klawisz skoku.'  ||  'To jump, press \\f1:c\\f0:.'
+A PC 389 ~ HD 473 [reczna] 'Aby wykonać skok, naciśnij klawisz skoku. \\lChcąc wykonać   ||  'To jump, press \\f1:c\\f0:. \\lTo hit, press \\f1:b\\f0:.'
+A PC 390 ~ HD 474 [reczna] 'Aby zrobić helikopter, wykonaj skok, \\la następnie ponowni  ||  'For the helicopter, press \\f1:c\\f0: to jump, \\lthen pres
+A PC 391 ~ HD 475 [reczna] 'Aby wykonać kopnięcie, zbliż się do beczki\\li naciśnij kla  ||  'To kick, go up to the barrel and press \\f1:b\\f0:.'
+A PC 392 ~ HD 476 [reczna] '(PODRĘCZNIK) Domyśl się, jakie zdanie ma o tobie \\lpodręcz  ||  '(MANUAL) Well, guess what the manual thinks of \\lyou!'
+A PC 393 ~ HD 477 [reczna] '(PODRĘCZNIK) Murfy: ZIELONA MUCHA.'  ||  '(MANUAL) Murfy: GREEN FLY.'
+A PC 394 ~ HD 478 [reczna] '(PODRĘCZNIK) Murfy: TŁUSTA zielona mucha.'  ||  '(MANUAL) Murfy: FAT green fly.'
+A PC 395 ~ HD 479 [reczna] '(PODRĘCZNIK) Murfy: tłusta zielona mucha,\\ljedząca RÓŻNE O  ||  '(MANUAL) Murfy: fat green fly THAT EATS \\lBOOGERS.'
+A PC 396 ~ HD 480 [reczna] '(PODRĘCZNIK) Murfy: tłusta zielona mucha,\\ljedząca RÓŻNE P  ||  '(MANUAL) Murfy: fat green fly that eats BIG \\lGOOEY booger
+A PC 397 ~ HD 481 [reczna] '(PODRĘCZNIK) Murfy: tłusta zielona mucha, która \\luwielbia  ||  '(MANUAL) Murfy: fat green fly that eats big gooey\\lboogers
+A PC 398 ~ HD 482 [reczna] 'Aby wykonać uderzenie pięścią, naciśnij\\lklawisz strzału.'  ||  'To throw a punch, press \\f1:b\\f0:.'
+A PC 399 ~ HD 483 [reczna] '(RUSAŁKA) Jestem sprzątaczką. \\lCzy mam coś przekazać?'  ||  "(FAIRY) I'm the cleaning lady. \\lCan I take a message?"
+A PC 400 ~ HD 484 [reczna] 'Naciskaj klawisz skoku do momentu, \\laż dotrzesz na szczyt  ||  'Press\\f1: c\\f0: repeatedly until you have \\lreached the 
+A PC 401 ~ HD 485 [reczna] 'Przytrzymaj naciśnięty klawisz ruchu w bok \\li ruszaj się   ||  'Pull and hold the right trigger and move: \\lyour fists wil
+A PC 402 ~ HD 489 [reczna] 'Aby odkryć wielką moc, jaką obdarzył cię Leptys,\\lużyj prz  ||  'To discover the mighty power that the Leptys has\\lbestowed
+A PC 403 ~ HD 490 [reczna] 'Aby przyspieszyć, naciśnij klawisz skoku \\llub strzału.'  ||  'Press \\f1:c\\f0: or \\f1:b\\f0: to accelerate.'
+A PC 404 ~ HD 491 [reczna] 'Aby oddać strzał, naciśnij klawisz skoku \\llub strzału.'  ||  'Press \\f1:c\\f0: or \\f1:b\\f0: to shoot.'
+A PC 405 ~ HD 492 [reczna] 'Naciśnij klawisz strzału, aby uzbroić rakietę, \\lwyceluj z  ||  'Release your rocket by pressing \\f1:b\\f0:, aim with the l
+A PC 406 ~ HD 493 [reczna] 'Aby zwiększyć moc uderzenia, przytrzymaj\\lnaciśnięty klawi  ||  'To increase the power, press and hold \\f1:b \\f0:and \\lre
+A PC 407 ~ HD 494 [reczna] '      Przytrzymaj naciśnięty klawisz ruchu w bok'  ||  '                                Pull and hold the right tri
+A PC 408 ~ HD 495 [reczna] '      Przytrzymaj naciśnięty klawisz ruchu w bok\\l          ||  '                                Pull and hold the right tri
+A PC 409 ~ HD 496 [reczna] '      Przytrzymaj naciśnięty klawisz ruchu w bok\\l          ||  '                                Pull and hold the right tri
+A PC 410 ~ HD 497 [reczna] 'Przytrzymaj naciśnięty klawisz ruchu w bok.'  ||  '                                Pull and hold the right tri
+A PC 411 ~ HD 498 [reczna] 'Poruszaj się w bok.'  ||  '                                         Move sideways.'
+A PC 412 ~ HD 499 [reczna] 'Strzelaj.'  ||  '                                                  Shoot.'
+A PC 414 ~ HD 501 [ 10.0] '\\f1:\\z367:k'  ||  '\\f1:\\z367:k'
+A PC 415 ~ HD 502 [ 10.0] '\\f1:\\z367:m'  ||  '\\f1:\\z367:m'
+A PC 416 ~ HD 503 [ 10.0] '\\f1:\\z367:l'  ||  '\\f1:\\z367:l'
+A PC 417 ~ HD 504 [ 10.0] '\\f1:\\z367:j'  ||  '\\f1:\\z367:j'
+A PC 418 ~ HD 505 [ 10.0] '\\f1:\\z367:a'  ||  '\\f1:\\z367:a'
+A PC 419 ~ HD 506 [ 10.0] '\\f1:\\z367:b'  ||  '\\f1:\\z367:b'
+A            HD 507 (tylko_HD) | "Careful!  Don't drink more than you can handle!"
+A            HD 508 (tylko_HD) | "Looks like you're at the end of your rope!"
+A            HD 509 (tylko_HD) | 'Do not let him get through!'
+A            HD 510 (tylko_HD) | 'Stop him!  Rayman must not reach the Leptys!'
+A            HD 511 (tylko_HD) | "He's finally alone!  Stop him!"
+A            HD 512 (tylko_HD) | 'You are currently in the Hall of the Horrible Machine.   This is where...'
+A            HD 513 (tylko_HD) | 'Hey, toots!  Gimme that mike!'
+A            HD 514 (tylko_HD) | "Call for reinforcements!  Block all exits!  Don't let Rayman get his grimy mitts on the H
+A            HD 515 (tylko_HD) | 'Stop him!  If Rayman destroys the horrible machine the entire factory will explode!'
+A            HD 516 (tylko_HD) | 'Nooooooo!'
+A            HD 517 (tylko_HD) | "Rayman!  You ain't gettin' off that easily!  If the factory goes, you go with it!"
+A            HD 518 (tylko_HD) | "Ha ha ha!  Careful!  Wouldn't want to get your pretty shoes dirty!  Ha ha ha!"
+A            HD 519 (tylko_HD) | 'That little guy was starting to grow on me.'
+A            HD 520 (tylko_HD) | "Oh!  That lady's got a lovely voice!  I'd sure like to meet her."
+A            HD 521 (tylko_HD) | "Stay calm, miss, we're on our way! Gaseous Glute, Rayman! Get a move on!"
+A            HD 522 (tylko_HD) | "Quick Rayman! It's rude to keep a lady waiting!"
+A            HD 523 (tylko_HD) | "Looks like both switches have to be activated to open this door. I'll take the left one!"
+A            HD 524 (tylko_HD) | 'What did I tell ya!?'
+A            HD 525 (tylko_HD) | 'Gaseous Glute! Not much of a welcome, is it!'
+A            HD 526 (tylko_HD) | "Hey no fair! He's protected by a sorcerer!"
+A            HD 527 (tylko_HD) | 'Cool! We get to meet the lady!'
+A            HD 528 (tylko_HD) | 'Coming, Miss! Coming!'
+A            HD 529 (tylko_HD) | 'Good day. You are entering the headquarters of the Black Lumsa. (Variant - of the Dark Lu
+A            HD 530 (tylko_HD) | 'Exterior temperature: -61 degrees.  \\lInterior Temperature: 98.6 degrees...and rising.'
+A            HD 531 (tylko_HD) | 'Please present yourself at the welcome desk.'
+A            HD 532 (tylko_HD) | 'You are now entering the warehouse.'
+A            HD 533 (tylko_HD) | 'It is here that our elite troops test their weapons with rigor and patience.'
+A            HD 534 (tylko_HD) | 'Air Traffic Control has reported that the Leptys is now in view.'
+A            HD 535 (tylko_HD) | 'Warning!  A moth invasion has been detected in the ventilation system.'
+A            HD 536 (tylko_HD) | 'Would the Incredible Glute please report to the welcome desk.  Would the Incredible Glute
+A            HD 537 (tylko_HD) | 'The visit is about to begin.'
+A            HD 538 (tylko_HD) | 'Ha ha! Rayman! Your friend has fallen into my trap. And soon it will be your turn!'
+A            HD 539 (tylko_HD) | 'Rayman! Over here! Quick! Untie me!!'
+A            HD 540 (tylko_HD) | 'All the blood is rushing to my head! Feels pretty weird!'
+A            HD 541 (tylko_HD) | "I'm starting to feel more intelligent! Help!"
+A            HD 542 (tylko_HD) | 'Dear player, it might surprise you to learn that yours truly is composed of 816 polygons.
+A            HD 543 (tylko_HD) | 'Given that the garden variety glute only contains 318 polygons, \\lyou can plainly see wh
+A            HD 544 (tylko_HD) | 'Please note that I am also endowed with 20 deformation bones and 68 animations,\\lresulti
+A            HD 545 (tylko_HD) | 'My friends Lara, Snake, Mario, Freemen or Jak may be jealous of my heavenly body, but my 
+A            HD 546 (tylko_HD) | 'So if you still believe that Rayman is more sophisticated than me, answer the following q
+A            HD 547 (tylko_HD) | "More than me, that's for sure, given that I have never known defeat. Need I say more?"
+A            HD 548 (tylko_HD) | 'Attention Hoodlums!  Andre, our beloved master, is not pleased.  Rayman is still alive!'
+A            HD 549 (tylko_HD) | "As long as you don't know how to shoot you will remain locked in the firing range. Now, p
+A            HD 550 (tylko_HD) | 'Excellent!  You are now ready!  Find Rayman, and finish him!'
+A            HD 551 (tylko_HD) | "Air traffic control has announced that the Leptys is about to land on the tower's summit!
+A            HD 552 (tylko_HD) | 'Due to the extreme sensitivity of the god, we kindly ask you not to drink in his presence
+A            HD 553 (tylko_HD) | 'and to avoid  verifying the room temperature.'
+A            HD 554 (tylko_HD) | "Hey Rayman, good thing I was here to open those doors for ya', huh? No, no, no need to th
+A            HD 555 (tylko_HD) | "Oh! What? What? What? What? What? Oh dear! You're too late! \\lReflux und Andre are alrea
+A            HD 556 (tylko_HD) | 'Oh like eh, if they succeed in like, evoking the Leptys like, \\lthe whole world will lik
+A            HD 557 (tylko_HD) | 'Ahh, you take this boat and go after them. '
+A            HD 558 (tylko_HD) | 'These doctors are cool but if they want us to hurry, they could at least give us a hand!'
+A            HD 559 (tylko_HD) | "I mean come on! Every time the world needs saving, nobody's around. Good thing we are!"
+A            HD 560 (tylko_HD) | 'As if we had time for this!'
+A            HD 561 (tylko_HD) | 'Hmmm...  this looks like a magic door. If I find the right formula, it might open.'
+B            HD   0 (tylko_HD) | 'Antibug'
+B            HD   1 (tylko_HD) | '                              '
+B            HD   2 (tylko_HD) | '                              '
+B PC   0 ~ HD   3 [  4.0] '                              '  ||  '                              '
+B PC   1 ~ HD   4 [  4.0] '                                                             ||  '                                                           
+B PC   2 ~ HD   5 [  4.0] '  '  ||  '  '
+B PC   3 ~ HD   6 [ 10.0] 'INCONNU'  ||  'INCONNU'
+B PC   4 ~ HD   7 [ 10.0] 'Alcool Prune'  ||  'Alcool Prune'
+B PC   5 ~ HD   8 [ 10.0] 'Balloon'  ||  'Balloon'
+B PC   6 ~ HD   9 [ 10.0] 'Begoniax'  ||  'Begoniax'
+B PC   7 ~ HD  10 [ 10.0] 'BossFly'  ||  'BossFly'
+B PC   8 ~ HD  11 [ 10.0] 'BossFlyBomb'  ||  'BossFlyBomb'
+B PC   9 ~ HD  12 [ 10.0] 'Bouclius'  ||  'Bouclius'
+B PC  10 ~ HD  13 [ 10.0] 'CagAlpha'  ||  'CagAlpha'
+B PC  11 ~ HD  14 [ 10.0] 'CagArtilleur'  ||  'CagArtilleur'
+B PC  12 ~ HD  15 [ 10.0] 'artilleur echasses'  ||  'artilleur echasses'
+B PC  13 ~ HD  16 [ 10.0] 'CagouBaffe'  ||  'CagouBaffe'
+B PC  14 ~ HD  17 [ 10.0] 'CagouBinome'  ||  'CagouBinome'
+B PC  15 ~ HD  18 [ 10.0] 'Cagoufiole'  ||  'Cagoufiole'
+B PC  16 ~ HD  19 [ 10.0] 'Cagouflaps'  ||  'Cagouflaps'
+B PC  17 ~ HD  20 [ 10.0] 'CagouSnipe'  ||  'CagouSnipe'
+B PC  18 ~ HD  21 [ 10.0] 'CagouSorcier'  ||  'CagouSorcier'
+B PC  19 ~ HD  22 [ 10.0] 'CagouStic'  ||  'CagouStic'
+B PC  20 ~ HD  23 [ 10.0] 'Chameleon'  ||  'Chameleon'
+B PC  21 ~ HD  24 [ 10.0] 'EvilShadow'  ||  'EvilShadow'
+B PC  22 ~ HD  25 [ 10.0] 'Flabar'  ||  'Flabar'
+B PC  23 ~ HD  26 [ 10.0] 'globox'  ||  'globox'
+B PC  24 ~ HD  27 [ 10.0] 'GloutonGlace'  ||  'GloutonGlace'
+B PC  25 ~ HD  28 [ 10.0] 'Golem'  ||  'Golem'
+B PC  26 ~ HD  29 [ 10.0] 'Hoover'  ||  'Hoover'
+B PC  27 ~ HD  30 [ 10.0] 'Hrolk'  ||  'Hrolk'
+B PC  28 ~ HD  31 [ 10.0] 'Jarre'  ||  'Jarre'
+B PC  29 ~ HD  32 [ 10.0] 'Knaaren'  ||  'Knaaren'
+B PC  30 ~ HD  33 [ 10.0] 'lums vie'  ||  'lums vie'
+B PC  31 ~ HD  34 [ 10.0] 'lums air'  ||  'lums air'
+B PC  32 ~ HD  35 [ 10.0] 'lums energie'  ||  'lums energie'
+B PC  33 ~ HD  36 [ 10.0] 'lums hélico'  ||  'lums hélico'
+B PC  34 ~ HD  37 [ 10.0] 'lums grappin'  ||  'lums grappin'
+B PC  35 ~ HD  38 [ 10.0] 'anneau'  ||  'anneau'
+B PC  36 ~ HD  39 [ 10.0] 'lums checkpoint'  ||  'lums checkpoint'
+B PC  37 ~ HD  40 [ 10.0] "lums d'argent"  ||  "lums d'argent"
+B PC  38 ~ HD  41 [ 10.0] 'lums snipe'  ||  'lums snipe'
+B PC  39 ~ HD  42 [ 10.0] 'Moskito'  ||  'Moskito'
+B PC  40 ~ HD  43 [ 10.0] 'Muddy'  ||  'Muddy'
+B PC  41 ~ HD  44 [ 10.0] 'Mudster'  ||  'Mudster'
+B PC  42 ~ HD  45 [ 10.0] 'NinjaCrab'  ||  'NinjaCrab'
+B PC  43 ~ HD  46 [ 10.0] 'Nuke'  ||  'Nuke'
+B PC  44 ~ HD  47 [ 10.0] 'Ombre'  ||  'Ombre'
+B PC  45 ~ HD  48 [ 10.0] 'Pickup'  ||  'Pickup'
+B PC  46 ~ HD  49 [ 10.0] 'piranha'  ||  'piranha'
+B PC  47 ~ HD  50 [ 10.0] 'Plum'  ||  'Plum'
+B PC  48 ~ HD  51 [ 10.0] 'ptizetre'  ||  'ptizetre'
+B PC  49 ~ HD  52 [ 10.0] 'Razoff'  ||  'Razoff'
+B PC  50 ~ HD  53 [ 10.0] 'Reflux'  ||  'Reflux'
+B PC  51 ~ HD  54 [ 10.0] 'Salamander'  ||  'Salamander'
+B PC  52 ~ HD  55 [ 10.0] 'Snail'  ||  'Snail'
+B PC  53 ~ HD  56 [ 10.0] 'Snake_Ski'  ||  'Snake_Ski'
+B PC  54 ~ HD  57 [ 10.0] 'Swarm'  ||  'Swarm'
+B PC  55 ~ HD  58 [ 10.0] 'Toad'  ||  'Toad'
+B PC  56 ~ HD  59 [ 10.0] 'bego toad'  ||  'bego toad'
+B PC  57 ~ HD  60 [ 10.0] 'Tortue'  ||  'Tortue'
+B PC  58 ~ HD  61 [ 10.0] 'Toxicbubble'  ||  'Toxicbubble'
+B PC  59 ~ HD  62 [ 10.0] 'Warny'  ||  'Warny'
+B PC  60 ~ HD  63 [ 10.0] 'WBug'  ||  'WBug'
+B PC  61 ~ HD  64 [ 10.0] 'wmelon'  ||  'wmelon'
+B PC  62 ~ HD  65 [ 10.0] 'Woogla'  ||  'Woogla'
+B PC  63 ~ HD  66 [ 10.0] 'Xowar'  ||  'Xowar'
+B PC  64 ~ HD  67 [  5.5] '\\jcTenis \\lCagoularda'  ||  "\\jcCagoulard's\\lTennis"
+B PC  65 ~ HD  68 [  4.7] '\\jcTurniej (1 gracz)'  ||  '\\jcTournament (1 player)'
+B PC  66 ~ HD  69 [  4.9] '\\jcMecz (2 graczy)'  ||  '\\jcMatch (2 players)'
+B PC  67 ~ HD  70 [  2.2] '\\jcWYJŚCIE'  ||  '\\jcQuit'
+B            HD  71 (tylko_HD) | '\\jcPlayer 1'
+B            HD  72 (tylko_HD) | '\\jcPlayer 2'
+B            HD  73 (tylko_HD) | '\\jcComputer'
+B PC  68 ~ HD  74 [ 10.0] '\\jcLEA'  ||  '\\jcLEA'
+B PC  69 ~ HD  75 [ 10.0] '\\jcCIGALE'  ||  '\\jcCIGALE'
+B            HD  76 (tylko_HD) | '\\jcCAGOULE'
+B            HD  77 (tylko_HD) | '\\jcMIMIC'
+B            HD  78 (tylko_HD) | '\\jcCOACH'
+B            HD  79 (tylko_HD) | '\\jc\\z286:VS'
+B            HD  80 (tylko_HD) | '\\jcSpeed'
+B            HD  81 (tylko_HD) | '\\jcPrecision'
+B            HD  82 (tylko_HD) | '\\jcStrenght'
+B PC  70 ~ HD  83 [  2.4] '\\jcUżyj przycisku START, aby rozpocząć grę'  ||  '\\jcPress START to Play'
+B PC  71 ~ HD  84 [  4.2] '\\jc\\z286:WYBÓR'  ||  '\\jc\\z286:SELECTIONS'
+B PC  72 ~ HD  85 [  4.9] '\\jc\\z286:1/8 FINAŁU'  ||  '\\jc\\z286:8e DE FINALE'
+B PC  73 ~ HD  86 [  2.5] '\\jc\\z286:1/4 FINAŁU'  ||  '\\jc\\z286:QUART DE FINALE'
+B PC  74 ~ HD  87 [  4.7] '\\jc\\z286:PÓŁFINAŁ'  ||  '\\jc\\z286:DEMI FINALE'
+B PC  75 ~ HD  88 [  4.9] '\\jc\\z286:FINAŁ'  ||  '\\jc\\z286:FINALE'
+B PC  76 ~ HD  89 [  5.3] '\\jc\\z286:ZWYCIĘSTWO'  ||  '\\jc\\z286:YOU WIN'
+B PC  77 ~ HD  90 [  4.8] '\\jc\\z286:PORAŻKA'  ||  '\\jc\\z286:YOU LOOSE'
+B PC  78 ~ HD  91 [  5.2] '\\jc\\z286:Naciśnij X, aby kontynuować'  ||  '\\jc\\z286:Press X to Continue'
+B PC  79 ~ HD  92 [  4.5] '\\jc\\z286:GRATULACJE! \\lWygrałeś zawody'  ||  '\\jc\\z286:CONGRATULATIONS\\lYou won the competiton'
+B PC  80 ~ HD  93 [  7.4] '\\jc\\z286:Gracz 1 wygrywa'  ||  '\\jc\\z286:Player 1 Wins'
+B PC  81 ~ HD  94 [  7.4] '\\jc\\z286:Gracz 2 wygrywa'  ||  '\\jc\\z286:Player 2 Wins'
+B PC  82 ~ HD  95 [ 10.0] 'cine_fact40_01a'  ||  'cine_fact40_01a'
+B PC  83 ~ HD  96 [ 10.0] 'cine_fact40_01b'  ||  'cine_fact40_01b'
+B PC  84 ~ HD  97 [ 10.0] 'cine_fact40_01c'  ||  'cine_fact40_01c'
+B PC  85 ~ HD  98 [ 10.0] 'cine_flash10_01_01'  ||  'cine_flash10_01_01'
+B PC  86 ~ HD  99 [ 10.0] 'cine_flash10_01_02'  ||  'cine_flash10_01_02'
+B PC  87 ~ HD 100 [ 10.0] 'cine_flash20_01_01'  ||  'cine_flash20_01_01'
+B PC  88 ~ HD 101 [ 10.0] 'cine_intro10_01'  ||  'cine_intro10_01'
+B PC  89 ~ HD 102 [ 10.0] 'cine_intro10_02'  ||  'cine_intro10_02'
+B PC  90 ~ HD 103 [ 10.0] 'cine_intro15_01a'  ||  'cine_intro15_01a'
+B PC  91 ~ HD 104 [ 10.0] 'cine_intro15_01b'  ||  'cine_intro15_01b'
+B PC  92 ~ HD 105 [ 10.0] 'cine_intro15_01c'  ||  'cine_intro15_01c'
+B PC  93 ~ HD 106 [ 10.0] 'cine_intro15_01d'  ||  'cine_intro15_01d'
+B PC  94 ~ HD 107 [ 10.0] 'cine_intro15_02'  ||  'cine_intro15_02'
+B PC  95 ~ HD 108 [ 10.0] 'cine_intro15_03a'  ||  'cine_intro15_03a'
+B PC  96 ~ HD 109 [ 10.0] 'cine_intro15_03b'  ||  'cine_intro15_03b'
+B PC  97 ~ HD 110 [ 10.0] 'cine_intro15_03c'  ||  'cine_intro15_03c'
+B PC  98 ~ HD 111 [ 10.0] 'cine_intro15_03d'  ||  'cine_intro15_03d'
+B PC  99 ~ HD 112 [ 10.0] 'cine_intro15_04'  ||  'cine_intro15_04'
+B PC 100 ~ HD 113 [ 10.0] 'cine_intro17_01'  ||  'cine_intro17_01'
+B PC 101 ~ HD 114 [ 10.0] 'cine_intro17_02a'  ||  'cine_intro17_02a'
+B PC 102 ~ HD 115 [ 10.0] 'cine_intro17_02b'  ||  'cine_intro17_02b'
+B PC 103 ~ HD 116 [ 10.0] 'cine_intro17_02c'  ||  'cine_intro17_02c'
+B PC 104 ~ HD 117 [ 10.0] 'cine_intro17_02d'  ||  'cine_intro17_02d'
+B PC 105 ~ HD 118 [ 10.0] 'cine_intro17_03'  ||  'cine_intro17_03'
+B PC 106 ~ HD 119 [ 10.0] 'cine_intro20_01'  ||  'cine_intro20_01'
+B PC 107 ~ HD 120 [ 10.0] 'cine_intro20_02a'  ||  'cine_intro20_02a'
+B PC 108 ~ HD 121 [ 10.0] 'cine_intro20_02b'  ||  'cine_intro20_02b'
+B PC 109 ~ HD 122 [ 10.0] 'cine_intro20_03a'  ||  'cine_intro20_03a'
+B PC 110 ~ HD 123 [ 10.0] 'cine_intro20_03b'  ||  'cine_intro20_03b'
+B PC 111 ~ HD 124 [ 10.0] 'cine_intro20_03c'  ||  'cine_intro20_03c'
+B PC 112 ~ HD 125 [ 10.0] 'cine_kna10_01'  ||  'cine_kna10_01'
+B PC 113 ~ HD 126 [ 10.0] 'cine_kna10_02'  ||  'cine_kna10_02'
+B PC 114 ~ HD 127 [ 10.0] 'cine_kna10_03'  ||  'cine_kna10_03'
+B PC 115 ~ HD 128 [ 10.0] 'cine_kna10_04'  ||  'cine_kna10_04'
+B PC 116 ~ HD 129 [ 10.0] 'cine_kna10teensy_01'  ||  'cine_kna10teensy_01'
+B PC 117 ~ HD 130 [ 10.0] 'cine_kna10teensy_02'  ||  'cine_kna10teensy_02'
+B PC 118 ~ HD 131 [ 10.0] 'cine_kna10teensy_03'  ||  'cine_kna10teensy_03'
+B PC 119 ~ HD 132 [ 10.0] 'cine_kna10teensy_04'  ||  'cine_kna10teensy_04'
+B PC 120 ~ HD 133 [ 10.0] 'cine_kna10teensy_05'  ||  'cine_kna10teensy_05'
+B PC 121 ~ HD 134 [ 10.0] 'cine_kna10teensy_06'  ||  'cine_kna10teensy_06'
+B PC 122 ~ HD 135 [ 10.0] 'cine_kna10teensy_07'  ||  'cine_kna10teensy_07'
+B PC 123 ~ HD 136 [ 10.0] 'cine_kna20_deb'  ||  'cine_kna20_deb'
+B PC 124 ~ HD 137 [ 10.0] 'cine_kna50_01'  ||  'cine_kna50_01'
+B PC 125 ~ HD 138 [ 10.0] 'cine_kna50_02'  ||  'cine_kna50_02'
+B PC 126 ~ HD 139 [ 10.0] 'cine_kna50_03'  ||  'cine_kna50_03'
+B PC 127 ~ HD 140 [ 10.0] 'cine_kna50_04'  ||  'cine_kna50_04'
+B PC 128 ~ HD 141 [ 10.0] 'cine_kna50_05'  ||  'cine_kna50_05'
+B PC 129 ~ HD 142 [ 10.0] 'cine_Kna60_01_intro'  ||  'cine_Kna60_01_intro'
+B PC 130 ~ HD 143 [ 10.0] 'cine_kna60_01_00'  ||  'cine_kna60_01_00'
+B PC 131 ~ HD 144 [ 10.0] 'cine_kna60_01_01'  ||  'cine_kna60_01_01'
+B PC 132 ~ HD 145 [ 10.0] 'cine_kna60_01_02'  ||  'cine_kna60_01_02'
+B PC 133 ~ HD 146 [ 10.0] 'cine_kna60_01_03'  ||  'cine_kna60_01_03'
+B PC 134 ~ HD 147 [ 10.0] 'cine_kna60_01_04'  ||  'cine_kna60_01_04'
+B PC 135 ~ HD 148 [ 10.0] 'cine_kna60_01_05'  ||  'cine_kna60_01_05'
+B PC 136 ~ HD 149 [ 10.0] 'cine_kna60_01_06'  ||  'cine_kna60_01_06'
+B PC 137 ~ HD 150 [ 10.0] 'cine_kna60_01_07'  ||  'cine_kna60_01_07'
+B PC 138 ~ HD 151 [ 10.0] 'cine_kna60_02'  ||  'cine_kna60_02'
+B PC 139 ~ HD 152 [ 10.0] 'cine_kna60_03'  ||  'cine_kna60_03'
+B PC 140 ~ HD 153 [ 10.0] 'cine_kna69_01'  ||  'cine_kna69_01'
+B PC 141 ~ HD 154 [ 10.0] 'Cinematique_swamp30_01'  ||  'Cinematique_swamp30_01'
+B PC 142 ~ HD 155 [ 10.0] 'Cinematique_swamp30_02'  ||  'Cinematique_swamp30_02'
+B PC 143 ~ HD 156 [ 10.0] 'Cinematique_swamp50_01'  ||  'Cinematique_swamp50_01'
+B PC 144 ~ HD 157 [ 10.0] 'Cinematique_swamp50_02'  ||  'Cinematique_swamp50_02'
+B PC 145 ~ HD 158 [ 10.0] 'Cinematique_swamp51_01'  ||  'Cinematique_swamp51_01'
+B PC 146 ~ HD 159 [ 10.0] 'Cinematique_swamp51_02'  ||  'Cinematique_swamp51_02'
+B PC 147 ~ HD 160 [ 10.0] 'Cinematique_swamp81_01'  ||  'Cinematique_swamp81_01'
+B PC 148 ~ HD 161 [ 10.0] 'Cinematique_Swamp90_01'  ||  'Cinematique_Swamp90_01'
+B PC 149 ~ HD 162 [ 10.0] 'Cinematique_woogla01'  ||  'Cinematique_woogla01'
+B PC 150 ~ HD 163 [ 10.0] 'Cinematique_woogla02'  ||  'Cinematique_woogla02'
+B PC 151 ~ HD 164 [ 10.0] 'CineIntro_Swamp60'  ||  'CineIntro_Swamp60'
+B PC 152 ~ HD 165 [ 10.0] 'CineFin_Swamp60'  ||  'CineFin_Swamp60'
+B PC 153 ~ HD 166 [ 10.0] 'cine_swamp60_01_01'  ||  'cine_swamp60_01_01'
+B PC 154 ~ HD 167 [ 10.0] 'cine_swamp60_01_02'  ||  'cine_swamp60_01_02'
+B PC 155 ~ HD 168 [ 10.0] 'cine_swamp60_01_03'  ||  'cine_swamp60_01_03'
+B PC 156 ~ HD 169 [ 10.0] 'cine_wood10_02'  ||  'cine_wood10_02'
+B PC 157 ~ HD 170 [ 10.0] 'cine_wood11_00a'  ||  'cine_wood11_00a'
+B PC 158 ~ HD 171 [ 10.0] 'cine_wood11_00b'  ||  'cine_wood11_00b'
+B PC 159 ~ HD 172 [ 10.0] 'cine_wood11_01'  ||  'cine_wood11_01'
+B PC 160 ~ HD 173 [ 10.0] 'cine_wood11_02'  ||  'cine_wood11_02'
+B PC 161 ~ HD 174 [ 10.0] 'cine_wood15_01'  ||  'cine_wood15_01'
+B PC 162 ~ HD 175 [ 10.0] 'cine_wood15_02'  ||  'cine_wood15_02'
+B PC 163 ~ HD 176 [ 10.0] 'cine_wood15_03'  ||  'cine_wood15_03'
+B PC 164 ~ HD 177 [ 10.0] 'cine_wood15_04'  ||  'cine_wood15_04'
+B PC 165 ~ HD 178 [ 10.0] 'cine_wood20_01'  ||  'cine_wood20_01'
+B PC 166 ~ HD 179 [ 10.0] 'cine_wood30_01'  ||  'cine_wood30_01'
+B PC 167 ~ HD 180 [ 10.0] 'cine_wood30_04'  ||  'cine_wood30_04'
+B PC 168 ~ HD 181 [ 10.0] 'cine_wood50_01'  ||  'cine_wood50_01'
+B PC 169 ~ HD 182 [ 10.0] 'cine_wood50_02'  ||  'cine_wood50_02'
+B PC 170 ~ HD 183 [ 10.0] 'Cinematique_Moor00_01'  ||  'Cinematique_Moor00_01'
+B PC 171 ~ HD 184 [ 10.0] 'Cinematique_Moor30_01'  ||  'Cinematique_Moor30_01'
+B PC 172 ~ HD 185 [ 10.0] 'Cinematique_IntroSorcier'  ||  'Cinematique_IntroSorcier'
+B PC 173 ~ HD 186 [ 10.0] 'CINE_moor_19_00'  ||  'CINE_moor_19_00'
+B PC 174 ~ HD 187 [ 10.0] 'cine_tower30_01a'  ||  'cine_tower30_01a'
+B PC 175 ~ HD 188 [ 10.0] 'cine_tower30_01b'  ||  'cine_tower30_01b'
+B PC 176 ~ HD 189 [ 10.0] 'cine_tower30_01c'  ||  'cine_tower30_01c'
+B PC 177 ~ HD 190 [ 10.0] 'cine_tower30_02'  ||  'cine_tower30_02'
+B PC 178 ~ HD 191 [ 10.0] 'cine_lept15_01'  ||  'cine_lept15_01'
+B PC 179 ~ HD 192 [ 10.0] 'cine_lept15_02a'  ||  'cine_lept15_02a'
+B PC 180 ~ HD 193 [ 10.0] 'cine_lept15_02b'  ||  'cine_lept15_02b'
+B PC 181 ~ HD 194 [ 10.0] 'cine_lept15_02c'  ||  'cine_lept15_02c'
+B PC 182 ~ HD 195 [ 10.0] 'cine_menu00_01'  ||  'cine_menu00_01'
+B PC 183 ~ HD 196 [ 10.0] 'cine_menu00_02'  ||  'cine_menu00_02'
+B PC 184 ~ HD 197 [ 10.0] 'cine_menu00_03'  ||  'cine_menu00_03'
+B PC 185 ~ HD 198 [ 10.0] 'cine_menu00_04'  ||  'cine_menu00_04'
+B PC 186 ~ HD 199 [ 10.0] 'cine_menu00_05'  ||  'cine_menu00_05'
+B PC 187 ~ HD 200 [ 10.0] 'cine_menu00_06'  ||  'cine_menu00_06'
+B PC 188 ~ HD 201 [ 10.0] 'cine_menu00_07a'  ||  'cine_menu00_07a'
+B PC 189 ~ HD 202 [ 10.0] 'cine_menu00_07b'  ||  'cine_menu00_07b'
+B PC 190 ~ HD 203 [ 10.0] 'cine_menu00_08'  ||  'cine_menu00_08'
+B PC 191 ~ HD 204 [ 10.0] 'cine_menu00_09'  ||  'cine_menu00_09'
+B PC 192 ~ HD 205 [ 10.0] 'cine_menu00_10'  ||  'cine_menu00_10'
+B PC 193 ~ HD 206 [ 10.0] 'cine_menu30_01'  ||  'cine_menu30_01'
+B PC 194 ~ HD 207 [  4.0] '                                                             ||  '                                                           
+B PC 195 ~ HD 208 [  4.0] '                                                             ||  '                                                           
+B PC 196 ~ HD 209 [  4.0] '                                                             ||  '                                                           
+B PC 197 ~ HD 210 [  4.0] '                                                             ||  '                                                           
+B PC 198 ~ HD 211 [  4.0] '                                                             ||  '                                                           
+B PC 199 ~ HD 212 [  4.0] '                                                             ||  '                                                           
+B PC 200 ~ HD 213 [  4.0] '                                                             ||  '                                                           
+B PC 201 ~ HD 214 [  4.0] '                                                             ||  '                                                           
+B            HD 215 (tylko_HD) | 'Intro_10'
+B PC 202 ~ HD 216 [ 10.0] 'Intro_15'  ||  'Intro_15'
+B PC 203 ~ HD 217 [ 10.0] 'Intro_17'  ||  'Intro_17'
+B PC 204 ~ HD 218 [ 10.0] 'Intro_20'  ||  'Intro_20'
+B PC 205 ~ HD 219 [ 10.0] 'Sk8_00'  ||  'Sk8_00'
+B            HD 220 (tylko_HD) | 'Sk8_10'
+B            HD 221 (tylko_HD) | 'Sk8_20'
+B PC 206 ~ HD 222 [ 10.0] 'Menu_00'  ||  'Menu_00'
+B PC 207 ~ HD 223 [ 10.0] 'Menu_10'  ||  'Menu_10'
+B PC 208 ~ HD 224 [ 10.0] 'Menu_20'  ||  'Menu_20'
+B PC 209 ~ HD 225 [ 10.0] 'Menu_30'  ||  'Menu_30'
+B PC 210 ~ HD 226 [ 10.0] 'Wood_11'  ||  'Wood_11'
+B PC 211 ~ HD 227 [ 10.0] 'Wood_10'  ||  'Wood_10'
+B PC 212 ~ HD 228 [ 10.0] 'Wood_19'  ||  'Wood_19'
+B PC 213 ~ HD 229 [ 10.0] 'Wood_50'  ||  'Wood_50'
+B PC 214 ~ HD 230 [ 10.0] 'Swamp_60'  ||  'Swamp_60'
+B PC 215 ~ HD 231 [ 10.0] 'Swamp_82'  ||  'Swamp_82'
+B PC 216 ~ HD 232 [ 10.0] 'Swamp_81'  ||  'Swamp_81'
+B PC 217 ~ HD 233 [ 10.0] 'Swamp_83'  ||  'Swamp_83'
+B PC 218 ~ HD 234 [ 10.0] 'Swamp_50'  ||  'Swamp_50'
+B PC 219 ~ HD 235 [ 10.0] 'Swamp_51'  ||  'Swamp_51'
+B            HD 236 (tylko_HD) | 'Moor_00'
+B PC 220 ~ HD 237 [ 10.0] 'Moor_30'  ||  'Moor_30'
+B PC 221 ~ HD 238 [ 10.0] 'Moor_60'  ||  'Moor_60'
+B PC 222 ~ HD 239 [ 10.0] 'Moor_19'  ||  'Moor_19'
+B PC 223 ~ HD 240 [ 10.0] 'Knaar_10'  ||  'Knaar_10'
+B PC 224 ~ HD 241 [ 10.0] 'Knaar_20'  ||  'Knaar_20'
+B PC 225 ~ HD 242 [ 10.0] 'Knaar_30'  ||  'Knaar_30'
+B PC 226 ~ HD 243 [ 10.0] 'Knaar_45'  ||  'Knaar_45'
+B            HD 244 (tylko_HD) | 'Knaar_60'
+B PC 227 ~ HD 245 [ 10.0] 'Knaar_69'  ||  'Knaar_69'
+B PC 228 ~ HD 246 [ 10.0] 'Knaar_70'  ||  'Knaar_70'
+B            HD 247 (tylko_HD) | 'Flash_20'
+B PC 229 ~ HD 248 [ 10.0] 'Flash_30'  ||  'Flash_30'
+B PC 230 ~ HD 249 [ 10.0] 'Flash_10'  ||  'Flash_10'
+B PC 231 ~ HD 250 [ 10.0] 'Sea_10'  ||  'Sea_10'
+B PC 232 ~ HD 251 [ 10.0] 'Mount_50'  ||  'Mount_50'
+B PC 233 ~ HD 252 [ 10.0] 'Mount_4x'  ||  'Mount_4x'
+B            HD 253 (tylko_HD) | 'Mount_20'
+B            HD 254 (tylko_HD) | 'Fact_40'
+B PC 234 ~ HD 255 [ 10.0] 'Fact_50'  ||  'Fact_50'
+B PC 235 ~ HD 256 [ 10.0] 'Fact_55'  ||  'Fact_55'
+B PC 236 ~ HD 257 [ 10.0] 'Fact_34'  ||  'Fact_34'
+B PC 237 ~ HD 258 [ 10.0] 'Fact_22'  ||  'Fact_22'
+B PC 238 ~ HD 259 [ 10.0] 'Tower_10'  ||  'Tower_10'
+B PC 239 ~ HD 260 [ 10.0] 'Tower_20'  ||  'Tower_20'
+B PC 240 ~ HD 261 [ 10.0] 'Tower_30'  ||  'Tower_30'
+B PC 241 ~ HD 262 [ 10.0] 'Tower_40'  ||  'Tower_40'
+B            HD 263 (tylko_HD) | 'Lept_10'
+B            HD 264 (tylko_HD) | 'Menu_40'
+B            HD 265 (tylko_HD) | 'Menumap'
+B PC 242 ~ HD 266 [ 10.0] 'Salle_01'  ||  'Salle_01'
+B PC 243 ~ HD 267 [ 10.0] 'Salle_02'  ||  'Salle_02'
+B PC 244 ~ HD 268 [ 10.0] 'Salle_03'  ||  'Salle_03'
+B PC 245 ~ HD 269 [ 10.0] 'Salle_04'  ||  'Salle_04'
+B PC 246 ~ HD 270 [ 10.0] 'Salle_05'  ||  'Salle_05'
+B            HD 271 (tylko_HD) | 'Salle_06'
+B            HD 272 (tylko_HD) | 'Salle_07'
+B            HD 273 (tylko_HD) | 'Salle_08'
+B            HD 274 (tylko_HD) | 'Salle_09'
+B            HD 275 (tylko_HD) | 'Salle_10'
+B            HD 276 (tylko_HD) | 'Salle_11'
+B            HD 277 (tylko_HD) | 'Salle_12'
+B            HD 278 (tylko_HD) | 'Salle_13'
+B            HD 279 (tylko_HD) | 'Salle_14'
+B            HD 280 (tylko_HD) | 'Salle_15'
+B            HD 281 (tylko_HD) | 'transition_01'
+B            HD 282 (tylko_HD) | 'transition_02'
+B            HD 283 (tylko_HD) | 'transition_03'
+B            HD 284 (tylko_HD) | 'transition_04'
+B            HD 285 (tylko_HD) | 'transition_05'
+B PC 247 ~ HD 286 [  3.2] 'WSTĘP'  ||  'INTRO'
+B PC 248 ~ HD 287 [  2.9] 'LAS'  ||  'WOOD'
+B PC 249 ~ HD 288 [  3.2] 'BAGNO'  ||  'SWAMP'
+B PC 250 ~ HD 289 [  2.5] 'WRZOSOWISKO'  ||  'MOOR'
+B PC 251 ~ HD 290 [  3.2] 'KNAARENOWIE'  ||  'KNAAREN'
+B PC 252 ~ HD 291 [  2.9] 'BŁYSKAWICA'  ||  'FLASH'
+B PC 253 ~ HD 292 [  3.3] 'MORZE'  ||  'SEA'
+B PC 254 ~ HD 293 [  2.9] 'GÓRA'  ||  'MOUNT'
+B PC 255 ~ HD 294 [  3.2] 'FAKT'  ||  'FACT'
+B PC 256 ~ HD 295 [  3.2] 'WIEŻA'  ||  'TOWER'
+B PC 257 ~ HD 296 [  3.1] 'KONIEC'  ||  'END'
+B            HD 297 (tylko_HD) | '                                                                                         
+B            HD 298 (tylko_HD) | '                                                                                         
+B            HD 299 (tylko_HD) | '                                                                                         
+B            HD 300 (tylko_HD) | '                                                                                         
+B PC 258 ~ HD 301 [  4.0] '                                                             ||  '                                                           
+B PC 259 ~ HD 302 [  4.0] '                                                             ||  '                                                           
+B PC 260 ~ HD 303 [  4.0] '                                                             ||  '                                                           
+B PC 261 ~ HD 304 [  4.0] '                                                             ||  '                                                           
+B PC 262 ~ HD 305 [  5.1] 'Posłuchaj uważnie, grubasie! Nigdy nie pozwól, \\lżeby Knaa  ||  'Listen carefully, Fat Fuck. Never let the Knaaren \\lget cl
+B PC 263 ~ HD 306 [  1.5] 'Koniku polny! Biorąc pod uwagę, że pokój cenimy \\lwyżej ni  ||  'Grasshopper, as we price peace above victory,\\lthere is a 
+B PC 264 ~ HD 307 [  2.6] 'Jesteś tak pojętny, że trzeba ci wszystko \\lwyjaśniać dwa   ||  "Seems like you're a quick learner who needs a lot \\lof exp
+B PC 265 ~ HD 308 [  3.3] 'O rany, to już czwarty raz! \\lCzyżbyś miał coś wspólnego z  ||  "Jeeez, the fourth time! \\lYou're a producer aren't you ?"
+B            HD 309 (tylko_HD) | '\\jcMISS\\lUNIVERSE'
+B            HD 310 (tylko_HD) | 'TRAILER'
+B PC 266 ~ HD 311 [  5.1] 'Urządzenie sterujące zostało odłączone. \\lProszę włączyć j  ||  'Controller disconnected.\\lPlease reconnect the controller 
+B PC 267 ~ HD 312 [  2.2] '\\jcOD NOWA'  ||  '\\jcRESTART LEVEL'
+B PC 268 ~ HD 313 [  2.2] '\\jcWYJŚCIE'  ||  '\\jcQUIT THE GAME'
+B PC 269 ~ HD 314 [  3.4] '\\jcPOWRÓT DO GRY'  ||  '\\jcRESUME PLAY'
+B            HD 315 (reczna_bez_PL) | '\\jcCONTROLS'
+B            HD 316 (reczna_bez_PL) | '\\jcVIBRATION FUNCTION'
+B PC 270 ~ HD 317 [reczna] '\\jcCHCESZ ZAKOŃCZYĆ GRĘ?'  ||  '\\jcQUIT THE GAME ?'
+B PC 271 ~ HD 318 [reczna] '\\jcTAK'  ||  '\\jcYES'
+B PC 272 ~ HD 319 [reczna] '\\jcNIE'  ||  '\\jcNO'
+B            HD 320 (reczna_bez_PL) | '\\jcON'
+B            HD 321 (reczna_bez_PL) | '\\jcOFF'
