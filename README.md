@@ -67,9 +67,89 @@ nieużywanych znaków Latin-1 (np. ą w ÿ, ł w î), złożone z elementów tej
 3. Zbuduj (`zbuduj.cmd`) i sprawdź w grze.
 4. Przed commitem uruchom **`py zapisz_tlumaczenia.py`** – dopiero to przenosi tłumaczenia do repozytorium.
 
-Słowniczek nazw z polskiej wersji PC: Hoodlum = Mroklum, Lums = Lumki, Teensies = Małaki, Fairy = Rusałka,
-Glute = Żarłak, Plum = Śliwka, Cage = Klatka, Begoniax = Bégoniaksa, Knaaren = Knaarenowie, Grim Keeper =
-Posępny Powiernik, Clearleaf Forest = Las Czystoliść, The Bog of Murk = Bagna Mroku.
+## Słowniczek
+
+Źródło: **PC** – oficjalne polskie tłumaczenie wersji PC, **nowe** – ustalone w tym projekcie (nazwy, których
+w wersji PC nie było).
+
+### Postacie i stworzenia
+
+| Angielski (HD) | Polski | Źródło |
+|---|---|---|
+| Hoodlum / Hoodlums | Mroklum / Mroklumy | PC |
+| Hoodlum Headquarters | Kwatera Mroklumów | PC |
+| Hoodmonger Soldier | Żołnierz Mroklum | PC |
+| Hoodmonger Officer | Oficer Mroklum | PC |
+| Hoodmonger Private First Class | Elitarny szeregowiec | PC |
+| Hoodstormer | Szturmak | PC |
+| Hoodboom | Wybuchniak | PC |
+| Stumbleboom | Bombiak | PC |
+| Hoodoo | Abradak | PC |
+| Muddibog | Bagniak | PC |
+| Slapdash | Osiłek | PC |
+| Grims | Posępniaki | PC |
+| Grim Keeper | Posępny Powiernik | PC |
+| Heckler | Drażniak | PC |
+| Spinneroo | Świrus | PC |
+| Slobberpillar | Śluzonica | PC |
+| Podocrock | Sporołak | PC |
+| Meadowscrew | Tawuła szerokolistna | PC |
+| Ninja Crab | Krab Ninja | PC |
+| Piranha | Pirania | PC |
+| Rat | Szczur | PC |
+| Tortoise | Żółw | PC |
+| Teensies | Małaki | PC |
+| Fairy / Fairy Council | Rusałka / Rada Rusałek | PC |
+| Glute | Żarłak | PC |
+| Knaaren | Knaarenowie (Knaarenów) | PC |
+| Begoniax | Bégoniaksa | PC |
+| André, Reflux, Razoff, Leptys, Gumsi, Murfy, Otto, Roméo, Globox, Xowar | bez zmian (odmiana: Refluxa, Razoffa, Leptysa, Gumsiego) | PC |
+| Snowman | Bałwan | nowe |
+| Master Kaag | Mistrz Kaag | nowe |
+| Zombie Chicken | Kurczak Zombie | nowe |
+| Matuvu | Makuku | nowe |
+| Tribelle | Płochliwka | nowe |
+
+### Przedmioty i obiekty
+
+| Angielski (HD) | Polski | Źródło |
+|---|---|---|
+| Lums / red lums | Lumki / czerwone Lumki | PC |
+| Plum | Śliwka | PC |
+| Cage | Klatka | PC |
+| Switch | Przełącznik | PC |
+| Door | Drzwi | PC |
+| Nettles | Pokrzywy | PC |
+| Porkibank | Skarbonka | PC |
+| Begoniax' Potion | Eliksir Begoniaksy | PC |
+| Lavomatrix | Lawomatrix | nowe |
+| Superpower Cans | Puszki Supermocy | nowe |
+| Jewel | Klejnot | nowe |
+| Medallion | Medalion | nowe |
+
+### Krainy
+
+| Angielski (HD) | Polski | Źródło |
+|---|---|---|
+| The Fairy Council | Rada Rusałek | PC |
+| Clearleaf Forest | Las Czystoliść | PC |
+| The Bog of Murk | Bagna Mroku | PC |
+| The Land of the Livid Dead | Ziemia Żywych Umarlaków | PC |
+| The Desert of the Knaaren | Pustynia Knaarenów | PC |
+| The Longest Shortcut | Najdłuższy Skrót | PC |
+| The Summit Beyond the Clouds | Szczyt za Chmurami | PC |
+| Hoodlum Headquarters | Kwatera Mroklumów | PC |
+| The Tower of the Leptys | Wieża Leptysa | PC |
+
+### Sterowanie i tryby gry
+
+| Angielski (HD) | Polski | Źródło |
+|---|---|---|
+| Look Mode | Tryb obserwacji | PC |
+| Grimace | Grymas | PC |
+| Roll | Fikołek | PC |
+| left stick | lewa gałka (analogowa) | PC |
+| right trigger | prawy spust | nowe |
 
 ## Podziękowania
 
