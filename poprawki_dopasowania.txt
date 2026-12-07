@@ -1,0 +1,124 @@
+# Ręczne poprawki dopasowania PL (PC) -> EN (HD).
+# Format:  HD;PC   gdzie HD/PC = tabela + indeks (A = główna tablica tekstów, B = tablica interfejsu).
+#   A184;A160   -> slot HD A184 dostaje polski tekst z PC A160
+#   A466;B70    -> można brać tekst z drugiej tabeli
+#   A99-151;    -> pusty PC = zostaw bez polskiego (do przetłumaczenia ręcznie)
+# Indeksy widać w pliku podglad_dopasowania.txt i w kolumnach hd/pc arkusza.
+
+# --- Napisy końcowe: w HD mają inny układ i więcej nazwisk niż w PC -> tłumaczyć ręcznie
+A99-151;
+
+# --- Zapis / zdjęcia / menu
+A166;               # achievement save (tylko HD)
+A167;A147           # save current life
+A172;               # \z145: Press c to take picture (inne kody niż w PC)
+A184;A160           # Number of Cages
+A194;               # alfabet do wpisywania imienia - zostaje oryginalny (znak ² to symbol gry)
+A196;               # ²
+A185;               # Resume Game
+A273;A246           # ...revisit a previous level?
+A274;               # Current game will be lost
+A275;               # Your current progress will be lost
+A276;A277           # Are you sure you want to quit Rayman 3?
+A279;               # Press T to go back
+A281;A252           # Save Options
+A282;               # How to Play
+A283;               # Credits
+A284;A254           # All options have been returned to their default values (PC: "klawiszy" - sprawdzić)
+A285;               # Do you want to cancel all modifications
+A287;A274           # Default Options
+A288;A273           # Advanced Options
+A289;               # Reset to Default
+A290;A278           # Quit Rayman 3
+A291-297;           # Leaderboards / Achievements / World / Friend / Rank / Gamertag
+A298;A184           # Score
+A299-301;
+A302;A249           # Loading
+A303-316;           # Xbox Live, wersja próbna, porady
+A317;A182           # Exit Game
+A318-319;
+A320;A272           # Controller Mapping
+A321-331;           # opisy przycisków w mapowaniu pada
+A332;A261           # Grimace
+A333;A260           # Look Mode
+A334;A257           # Roll
+A335-366;           # mapowanie pada, galeria, urządzenia pamięci Xbox
+A368-401;           # komunikaty kart pamięci PS2 (w PC nieprzetłumaczone)
+A408-409;           # \f1:3 \f1:4
+A418-422;           # cacacaca (debug)
+A425;
+
+# --- Podpowiedzi Murfy'ego (HD 427-499 <- PC 346-412)
+A427;A346
+A428;A347
+A429;A348
+A430;A349
+A431;A350
+A432;A351
+A433;A352
+A434;A353
+A435-438;           # piranie, but, czerwone lumy - brak w PC
+A439;A401
+A440;A357
+A441;A358
+A442;
+A443;A359
+A444;
+A445-447;
+A448;A364
+A449;A365
+A450;A366
+A451;
+A452;A368
+A453;A369
+A454;A389
+A455;A399
+A456;
+A457;A373
+A458-460;
+A461;A377
+A462-465;
+A466;B70            # Please press START to begin
+A467;A383
+A468;A384
+A469;A385
+A470;A386
+A471;A387
+A472;A388
+A473;A389
+A474;A390
+A475;A391
+A476;A392
+A477;A393
+A478;A394
+A479;A395
+A480;A396
+A481;A397
+A482;A398
+A483;A399
+A484;A400
+A485;A401
+A489;A402
+A490;A403
+A491;A404
+A492;A405
+A493;A406
+A494;A407
+A495;A408
+A496;A409
+A497;A410
+A498;A411
+A499;A412
+
+# --- Tablica B (menu pauzy)
+B315-316;           # CONTROLS, VIBRATION FUNCTION
+B317;B270           # QUIT THE GAME ?
+B318;B271           # YES
+B319;B272           # NO
+B320-321;           # ON / OFF
+
+# --- Bestiariusz: nazwy z PC przesunięte względem HD (HD dodało Snowman i Master Kaag)
+A33;                # Snowman (tylko HD)
+A35;A29             # Muddibog = Bagniak
+A57;                # Master Kaag (tylko HD)
+A59;A51             # Grims = Posępniaki
