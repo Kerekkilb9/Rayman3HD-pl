@@ -113,6 +113,6 @@ w wersji PC nie było).
 
 - **MysteriousAeon** – Rayman 3 HD Recompiled i system modów,
 - **PINHATT** – tłumaczenie PT-BR, które pokazało drogę,
-- Ubisoft – Rayman 3 i oryginalne polskie tłumaczenie wersji PC (nie jest częścią tego repozytorium).
+- Ubisoft – Rayman 3 i oryginalne polskie tłumaczenie wersji PC.
 
 Rayman jest znakiem towarowym Ubisoft Entertainment. Projekt nie jest związany z Ubisoftem.
