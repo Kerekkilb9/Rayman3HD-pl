@@ -1,10 +1,26 @@
 # Rayman 3 HD Recompiled – polska wersja
 
+<!-- ODZNAKA -->![Tłumaczenie 30.0%](https://img.shields.io/badge/T%C5%82umaczenie-30.0%25-orange?style=for-the-badge)<!-- /ODZNAKA -->
+
 Nieoficjalne spolszczenie do [Rayman 3 HD Recompiled](https://github.com/MysteriousAeon/rayman3-hd-recompiled)
 w formie moda (Settings → Mods). Łączy oficjalne polskie tłumaczenie z wersji PC (2003) z nowymi tłumaczeniami
 tekstów, które pojawiły się dopiero w wersji HD, i dodaje polskie litery do czcionki gry.
 
 *Unofficial Polish translation mod for Rayman 3 HD Recompiled..*
+
+<!-- POSTEP -->
+## Postęp
+
+Procent liczony od liczby znaków angielskiego oryginału (dłuższe teksty ważą więcej); w nawiasie – liczba tekstów. Aktualizowane przez `zapisz_tlumaczenia.py`.
+
+| Kategoria | Postęp | Znaki | Teksty |
+|---|---|---|---|
+| Teksty z polskiej wersji PC | ![Teksty z polskiej wersji PC 100.0%](https://img.shields.io/badge/Teksty%20z%20polskiej%20wersji%20PC-100.0%25-brightgreen?style=flat-square) `████████████████████` | 100.0% (12 670/12 670) | 289/289 (100.0%) |
+| Teksty dodane w HD | ![Teksty dodane w HD 70.6%](https://img.shields.io/badge/Teksty%20dodane%20w%20HD-70.6%25-yellow?style=flat-square) `██████████████░░░░░░` | 70.6% (3 685/5 223) | 100/135 (74.1%) |
+| Dialogi w grze | ![Dialogi w grze 0.0%](https://img.shields.io/badge/Dialogi%20w%20grze-0.0%25-red?style=flat-square) `░░░░░░░░░░░░░░░░░░░░` | 0.0% (0/33 668) | 0/670 (0.0%) |
+| Napisy do filmików | ![Napisy do filmików 0.0%](https://img.shields.io/badge/Napisy%20do%20filmik%C3%B3w-0.0%25-red?style=flat-square) `░░░░░░░░░░░░░░░░░░░░` | 0.0% (0/2 970) | 0/69 (0.0%) |
+| **Razem** | ![Razem 30.0%](https://img.shields.io/badge/Razem-30.0%25-orange?style=flat-square) `██████░░░░░░░░░░░░░░` | **30.0%** (16 355/54 531) | 389/1163 (33.4%) |
+<!-- /POSTEP -->
 
 ## Co jest przetłumaczone
 
@@ -45,7 +61,8 @@ wersji PC (ścieżki zostaną zapamiętane w `sciezki.cmd`). Powstanie **`rayman
 | `dopasuj_pl.py` | dopasowuje polskie teksty z `fix.lvl` wersji PC do slotów angielskich w HD (wyrównanie sekwencji + `poprawki_dopasowania.txt`) |
 | `przygotuj_do_tlumaczenia.py` | tworzy arkusze robocze `do_przetlumaczenia.csv` i `tlumaczenia_z_PC.csv` |
 | `zbuduj_mod_pl.py` | składa polskie litery w atlasie czcionki, tworzy `mod.json` i pakuje moda narzędziem portu (`r3hd_modkit pack`), które sprawdza wszystko względem plików gry |
-| `zapisz_tlumaczenia.py` | zapisuje nowe tłumaczenia do `tlumaczenie_wlasne.csv` |
+| `zapisz_tlumaczenia.py` | zapisuje nowe tłumaczenia do `tlumaczenie_wlasne.csv` i aktualizuje sekcję „Postęp” |
+| `postep.py` | liczy procent przetłumaczonych tekstów (od znaków i od liczby tekstów) i wpisuje go do README |
 | `tlumaczenie_wlasne.csv` | nowe tłumaczenia tekstów z HD (klucz, polski tekst, hash slotu) |
 | `poprawki_dopasowania.txt` | ręczne poprawki dopasowania PC → HD |
 | `notepadpp/` | kolorowanie składni arkuszy dla Notepad++ (Język → Zdefiniuj własny język → Importuj) |

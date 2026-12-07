@@ -39,6 +39,13 @@ def main():
         wr = csv.DictWriter(f, fieldnames=KOLUMNY, delimiter=';', quoting=csv.QUOTE_ALL)
         wr.writeheader(); wr.writerows(out)
     print(f'Zapisano {len(out)} tłumaczeń do {REPO}' + (f' (w tym {poprawki} poprawek tekstów z PC)' if poprawki else ''))
+    try:                                # postęp w README (postep.py)
+        import postep
+        postep.main()
+    except SystemExit:
+        pass
+    except Exception as e:
+        print('Nie udało się zaktualizować postępu w README:', e)
 
 
 if __name__ == '__main__':
