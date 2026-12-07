@@ -8,6 +8,14 @@ tekstów, które pojawiły się dopiero w wersji HD, i dodaje polskie litery do 
 
 *Unofficial Polish translation mod for Rayman 3 HD Recompiled..*
 
+> [!NOTE]
+> **Użycie AI w projekcie.** Skrypty i narzędzia w tym repozytorium powstały z pomocą asystenta AI
+> (Claude, Anthropic). Nowe tłumaczenia (`tlumaczenie_wlasne.csv`) są mojego autorstwa.
+>
+> **Dla współtwórców:** zmiany przygotowane z pomocą AI są mile widziane w narzędziach, skryptach
+> i dokumentacji. Nie przyjmuję natomiast tłumaczeń wygenerowanych przez AI – teksty w kolumnie `polski`
+> muszą być pisane samodzielnie.
+
 <!-- POSTEP -->
 ## Postęp
 
@@ -168,6 +176,7 @@ w wersji PC nie było).
 
 - **MysteriousAeon** – Rayman 3 HD Recompiled i system modów,
 - **PINHATT** – tłumaczenie PT-BR, które pokazało drogę,
+- **Claude** (asystent AI firmy Anthropic) – pomoc przy narzędziach: dopasowanie tekstów PC → HD, składanie polskich liter w czcionce gry, builder moda i liczenie postępu,
 - Ubisoft – Rayman 3 i oryginalne polskie tłumaczenie wersji PC.
 
 Rayman jest znakiem towarowym Ubisoft Entertainment. Projekt nie jest związany z Ubisoftem.
