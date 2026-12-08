@@ -16,7 +16,7 @@ tekstów, które pojawiły się dopiero w wersji HD, i dodaje polskie litery do 
 >
 > **Dla współtwórców:** zmiany przygotowane z pomocą AI są mile widziane w narzędziach, skryptach
 > i dokumentacji. Nie przyjmuję natomiast tłumaczeń wygenerowanych przez AI – teksty w kolumnie `polski`
-> muszą być pisane samodzielnie.
+> muszą być pisane samodzielnie, a zmiany w obecnych tłumaczeniach mają być uzasadnione.
 
 <!-- POSTEP -->
 ## Postęp
