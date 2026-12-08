@@ -21,7 +21,7 @@ tekstów, które pojawiły się dopiero w wersji HD, i dodaje polskie litery do 
 <!-- POSTEP -->
 ## Postęp
 
-Procent liczony od liczby znaków angielskiego oryginału (dłuższe teksty ważą więcej). Aktualizowane przez `zapisz_tlumaczenia.py`.
+Procent liczony od liczby znaków angielskiego oryginału (dłuższe teksty ważą więcej). Aktualizowane przez `zapisz_tlumaczenia.py`. Mod nie jest gotowy ale na etapie pełnej grywalności.
 
 | Kategoria | Postęp | Teksty |
 |---|---|---|
