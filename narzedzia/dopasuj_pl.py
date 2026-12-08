@@ -5,7 +5,7 @@ do slotów angielskich w Rayman 3 HD (Xbox 360, fix.lvl) i zapisuje arkusz CSV
 w formacie zgodnym z narzędziami tłumaczenia PT-BR (tipo;chave;bytes_orig;...).
 
 Użycie:
-    python dopasuj_pl.py --pc "C:\\Games\\prok\\Rayman 3 PC" --hd "C:\\Games\\prok\\Rayman 3 X360" -o tlumaczenie_pl.csv
+    py narzedzia\\dopasuj_pl.py --pc "C:\\Games\\prok\\Rayman 3 PC" --hd "C:\\Games\\prok\\Rayman 3 X360" -o tlumaczenie_pl.csv
 
 Jak to działa:
   * Oba fix.lvl mają tablicę lokalizacji: 5 języków, każdy = lista wskaźników na stringi
@@ -21,6 +21,7 @@ Jak to działa:
     polskiego odpowiednika, więc w arkuszu zostają puste (uwagi: "dialog_HD").
 """
 import argparse, csv, hashlib, math, os, re, struct, sys, unicodedata
+import projekt
 
 # ---------------------------------------------------------------- pliki OpenSpace
 class Lvl:
@@ -223,9 +224,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--pc', required=True, help='folder Rayman 3 PC (polski)')
     ap.add_argument('--hd', required=True, help='folder Rayman 3 X360 (rozpakowany pakiet)')
-    ap.add_argument('-o', '--out', default='tlumaczenie_pl.csv')
-    ap.add_argument('--raport', default=None, help='opcjonalny plik z podglądem dopasowania (txt)')
-    ap.add_argument('--poprawki', default=None, help='plik z ręcznymi poprawkami dopasowania (np. poprawki_dopasowania.txt)')
+    ap.add_argument('-o', '--out', default=projekt.AUTO)
+    ap.add_argument('--raport', default=projekt.RAPORT, help='plik z podglądem dopasowania (txt)')
+    ap.add_argument('--poprawki', default=projekt.POPRAWKI, help='plik z ręcznymi poprawkami dopasowania')
     a = ap.parse_args()
 
     def find(base, *names):
@@ -285,11 +286,11 @@ def main():
                 preview.append(f'{tab} PC{i:4}  -> (brak w HD)      | {P[i]["txt"]!r:.90}')
 
     popr = {}
-    if a.poprawki:
+    if a.poprawki and os.path.exists(a.poprawki):
         popr = wczytaj_poprawki(a.poprawki)
         for k, ref in popr.items():
             pairs[k] = (ref[0], ref[1], 'reczna') if ref else None
-        print(f'Zastosowano {len(popr)} poprawek ręcznych z {a.poprawki}')
+        print(f'Zastosowano {len(popr)} poprawek ręcznych z {projekt.wzgledna(a.poprawki)}')
 
     for tab, limit in [('A', ds), ('B', len(hB))]:
         H = HDT[tab]
@@ -334,6 +335,7 @@ def main():
 
     cols = ['tipo', 'chave', 'bytes_orig', 'ingles', 'pl', 'pl_pad', 'hash_orig', 'pewnosc', 'ocena', 'hd', 'pc', 'uwagi']
     out = sorted(rows.values(), key=lambda r: int(r['chave']))
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.DictWriter(f, fieldnames=cols, delimiter=';', quoting=csv.QUOTE_ALL)
         w.writeheader(); w.writerows(out)
@@ -342,7 +344,7 @@ def main():
 
     from collections import Counter
     c = Counter(r['pewnosc'] or r['uwagi'].split(' ')[0] or 'puste' for r in out)
-    print(f'Zapisano {len(out)} slotów do {a.out}:', dict(c))
+    print(f'Zapisano {len(out)} slotów do {projekt.wzgledna(a.out)}:', dict(c))
     print('Z niezgodnymi kodami sterującymi:', sum('kody_sterujace' in r['uwagi'] for r in out))
 
 if __name__ == '__main__':

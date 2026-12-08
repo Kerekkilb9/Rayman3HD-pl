@@ -11,8 +11,9 @@ Poprawki tekstów pochodzących z PC (tlumaczenia_z_PC.csv) też są zapisywane 
 bo bez nich zmiana by przepadła - pamiętaj tylko, że zawierają tekst oparty na tłumaczeniu z PC.
 """
 import csv, os, sys
+import projekt
 
-REPO = 'tlumaczenie_wlasne.csv'
+REPO = projekt.WLASNE
 KOLUMNY = ['klucz', 'typ', 'miejsce', 'kategoria', 'polski', 'hash']
 
 
@@ -21,24 +22,25 @@ def czytaj(p):
 
 
 def main():
-    if not os.path.exists('do_przetlumaczenia.csv'):
-        sys.exit('Brak do_przetlumaczenia.csv - najpierw uruchom zbuduj.cmd (albo przygotuj_do_tlumaczenia.py).')
-    auto = {r['chave']: (r.get('pl_pad') or r['pl']) for r in czytaj('tlumaczenie_pl.csv')}
+    if not os.path.exists(projekt.BRAKUJACE):
+        sys.exit('Brak robocze/do_przetlumaczenia.csv - najpierw uruchom zbuduj.cmd (albo przygotuj_do_tlumaczenia.py).')
+    auto = {r['chave']: (r.get('pl_pad') or r['pl']) for r in czytaj(projekt.AUTO)}
     out = []
-    for r in czytaj('do_przetlumaczenia.csv'):
+    for r in czytaj(projekt.BRAKUJACE):
         if r['polski'].strip():
             out.append({k: r[k] for k in KOLUMNY})
     poprawki = 0
-    for r in czytaj('tlumaczenia_z_PC.csv'):
+    for r in czytaj(projekt.Z_PC):
         if r['polski'].strip() and r['polski'] != auto.get(r['klucz']):
             w = {k: r[k] for k in KOLUMNY}
             w['kategoria'] = 'poprawka_PC'
             out.append(w)
             poprawki += 1
+    os.makedirs(projekt.TLUMACZENIE, exist_ok=True)
     with open(REPO, 'w', newline='', encoding='utf-8-sig') as f:
         wr = csv.DictWriter(f, fieldnames=KOLUMNY, delimiter=';', quoting=csv.QUOTE_ALL)
         wr.writeheader(); wr.writerows(out)
-    print(f'Zapisano {len(out)} tłumaczeń do {REPO}' + (f' (w tym {poprawki} poprawek tekstów z PC)' if poprawki else ''))
+    print(f'Zapisano {len(out)} tłumaczeń do {projekt.wzgledna(REPO)}' + (f' (w tym {poprawki} poprawek tekstów z PC)' if poprawki else ''))
     try:                                # postęp w README (postep.py)
         import postep
         postep.main()

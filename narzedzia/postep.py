@@ -11,8 +11,9 @@ Uruchamiany automatycznie przez zapisz_tlumaczenia.py; można też ręcznie:  py
 """
 import csv, os, re, sys
 from urllib.parse import quote
+import projekt
 
-README = 'README.md'
+README = projekt.README
 ZNACZNIK = 'DO ZROBIENIA'
 KATEGORIE = [            # (nazwa w README, funkcja: wiersz -> czy należy)
     ('Teksty z polskiej wersji PC', lambda r, plik: plik == 'pc'),
@@ -23,10 +24,8 @@ KATEGORIE = [            # (nazwa w README, funkcja: wiersz -> czy należy)
 
 
 def znajdz(nazwa):
-    for p in (nazwa, os.path.join('robocze', nazwa)):
-        if os.path.exists(p):
-            return p
-    return None
+    p = os.path.join(projekt.ROBOCZE, nazwa)
+    return p if os.path.exists(p) else None
 
 
 def czytaj():
@@ -34,7 +33,7 @@ def czytaj():
     for nazwa, plik in (('tlumaczenia_z_PC.csv', 'pc'), ('do_przetlumaczenia.csv', 'hd')):
         p = znajdz(nazwa)
         if not p:
-            sys.exit(f'Brak {nazwa} - najpierw uruchom zbuduj.cmd.')
+            sys.exit(f'Brak robocze/{nazwa} - najpierw uruchom zbuduj.cmd.')
         for r in csv.DictReader(open(p, encoding='utf-8-sig'), delimiter=';'):
             out.append((r, plik))
     return out
@@ -49,7 +48,7 @@ def dlugosc(r):
     return len(re.sub(r'\\(?:jc|l|z\d+:|c\d+:\d+:\d+:|hm\d+:|f\d:\s*[a-z0-9]?)', '', r['angielski']))
 
 
-FOLDER = 'postep'              # obrazki SVG z paskami (commitowane razem z README)
+FOLDER = projekt.POSTEP            # obrazki SVG z paskami (commitowane razem z README)
 
 
 def kolor(pr):
@@ -89,9 +88,8 @@ def svg_odznaka(etykieta, pr):
 
 def zapisz_svg(nazwa, tresc):
     os.makedirs(FOLDER, exist_ok=True)
-    p = f'{FOLDER}/{nazwa}.svg'
-    open(p, 'w', encoding='utf-8', newline='\n').write(tresc)
-    return p
+    open(os.path.join(FOLDER, f'{nazwa}.svg'), 'w', encoding='utf-8', newline='\n').write(tresc)
+    return f'postep/{nazwa}.svg'          # ścieżka względem README (link w Markdownie)
 
 
 def pasek(pr, szer=20):
@@ -122,7 +120,7 @@ PLIKI = {'Teksty z polskiej wersji PC': 'pc', 'Teksty dodane w HD': 'hd', 'Dialo
 def sekcja(wyniki, razem):
     l = ['<!-- POSTEP -->', '## Postęp', '',
          'Procent liczony od liczby znaków angielskiego oryginału (dłuższe teksty ważą więcej). '
-         'Aktualizowane przez `zapisz_tlumaczenia.py`.', '',
+         'Aktualizowane przez `narzedzia/zapisz_tlumaczenia.py`.', '',
          '| Kategoria | Postęp | Teksty |', '|---|---|---|']
     for nazwa, ng, n, zg, z in wyniki + [razem]:
         pz = proc(zg, z)
@@ -163,7 +161,7 @@ def main():
     for nazwa, ng, n, zg, z in wyniki + [razem]:
         print(f'  {nazwa:30} {proc(zg, z):5.1f}%  {pasek(proc(zg, z))}  ({ng}/{n} tekstów)')
     if aktualizuj_readme(wyniki, razem):
-        print(f'Zaktualizowano sekcję „Postęp” w {README}')
+        print('Zaktualizowano sekcję „Postęp” w README.md')
 
 
 if __name__ == '__main__':

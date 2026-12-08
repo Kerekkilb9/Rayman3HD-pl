@@ -12,7 +12,7 @@ tekstów, które pojawiły się dopiero w wersji HD, i dodaje polskie litery do 
 
 > [!NOTE]
 > **Użycie AI w projekcie.** Skrypty i narzędzia w tym repozytorium powstały z pomocą asystenta AI
-> (Claude, Anthropic). Nowe tłumaczenia (`tlumaczenie_wlasne.csv`) są mojego autorstwa.
+> (Claude, Anthropic). Nowe tłumaczenia (`tlumaczenie/tlumaczenie_wlasne.csv`) są mojego autorstwa.
 >
 > **Dla współtwórców:** zmiany przygotowane z pomocą AI są mile widziane w narzędziach, skryptach
 > i dokumentacji. Nie przyjmuję natomiast tłumaczeń wygenerowanych przez AI – teksty w kolumnie `polski`
@@ -21,7 +21,7 @@ tekstów, które pojawiły się dopiero w wersji HD, i dodaje polskie litery do 
 <!-- POSTEP -->
 ## Postęp
 
-Procent liczony od liczby znaków angielskiego oryginału (dłuższe teksty ważą więcej). Aktualizowane przez `zapisz_tlumaczenia.py`. Mod nie jest gotowy ale na etapie pełnej grywalności.
+Procent liczony od liczby znaków angielskiego oryginału (dłuższe teksty ważą więcej). Aktualizowane przez `narzedzia/zapisz_tlumaczenia.py`.
 
 | Kategoria | Postęp | Teksty |
 |---|---|---|
@@ -31,6 +31,8 @@ Procent liczony od liczby znaków angielskiego oryginału (dłuższe teksty waż
 | Napisy do filmików | ![0.0%](postep/filmy.svg) | 0&nbsp;/&nbsp;69 |
 | **Razem** | ![30.0%](postep/razem.svg) | **389&nbsp;/&nbsp;1163** |
 <!-- /POSTEP -->
+
+Mod nie jest gotowy ale na etapie pełnej grywalności.
 
 ## Co jest przetłumaczone
 
@@ -60,28 +62,31 @@ Do zbudowania moda potrzebujesz:
 3. **Pythona 3** (np. `winget install Python.Python.3.12`) – bez dodatkowych bibliotek.
 
 Uruchom **`zbuduj.cmd`** i podaj folder Rayman 3 HD Recompiled (ten z `app` i `data`) oraz folder polskiej
-wersji PC (ścieżki zostaną zapamiętane w `sciezki.cmd`). Powstanie **`rayman3-pl.zip`** – w grze:
+wersji PC (ścieżki zostaną zapamiętane w `sciezki.cmd`). Powstanie **`wynik/rayman3-pl.zip`** – w grze:
 **Rayman Settings → Mods → Install .zip**, a potem **Game language = English** (mod podmienia angielskie teksty).
 
 ## Jak to działa
 
 | plik | co robi |
 |---|---|
-| `zbuduj.cmd` | uruchamia po kolei trzy poniższe skrypty |
-| `dopasuj_pl.py` | dopasowuje polskie teksty z `fix.lvl` wersji PC do slotów angielskich w HD (wyrównanie sekwencji + `poprawki_dopasowania.txt`) |
-| `przygotuj_do_tlumaczenia.py` | tworzy arkusze robocze `do_przetlumaczenia.csv` i `tlumaczenia_z_PC.csv` |
-| `zbuduj_mod_pl.py` | składa polskie litery w atlasie czcionki, tworzy `mod.json` i pakuje moda narzędziem portu (`r3hd_modkit pack`), które sprawdza wszystko względem plików gry |
-| `zapisz_tlumaczenia.py` | zapisuje nowe tłumaczenia do `tlumaczenie_wlasne.csv` i aktualizuje sekcję „Postęp” |
-| `postep.py` | liczy procent przetłumaczonych tekstów (od znaków i od liczby tekstów) i wpisuje go do README |
-| `tlumaczenie_wlasne.csv` | nowe tłumaczenia tekstów z HD (klucz, polski tekst, hash slotu) |
-| `poprawki_dopasowania.txt` | ręczne poprawki dopasowania PC → HD |
+| `zbuduj.cmd` | uruchamia po kolei trzy pierwsze skrypty z `narzedzia/` |
+| `narzedzia/dopasuj_pl.py` | dopasowuje polskie teksty z `fix.lvl` wersji PC do slotów angielskich w HD (wyrównanie sekwencji + `tlumaczenie/poprawki_dopasowania.txt`) |
+| `narzedzia/przygotuj_do_tlumaczenia.py` | tworzy arkusze robocze `robocze/do_przetlumaczenia.csv` i `robocze/tlumaczenia_z_PC.csv` |
+| `narzedzia/zbuduj_mod_pl.py` | składa polskie litery w atlasie czcionki, tworzy `mod.json` i pakuje moda narzędziem portu (`r3hd_modkit pack`), które sprawdza wszystko względem plików gry; wynik trafia do `wynik/` |
+| `narzedzia/zapisz_tlumaczenia.py` | zapisuje nowe tłumaczenia do `tlumaczenie/tlumaczenie_wlasne.csv` i aktualizuje sekcję „Postęp” |
+| `narzedzia/postep.py` | liczy procent przetłumaczonych tekstów (od znaków i od liczby tekstów) i wpisuje go do README |
+| `narzedzia/projekt.py` | wspólne ścieżki do plików projektu |
+| `tlumaczenie/tlumaczenie_wlasne.csv` | nowe tłumaczenia tekstów z HD (klucz, polski tekst, hash slotu) |
+| `tlumaczenie/poprawki_dopasowania.txt` | ręczne poprawki dopasowania PC → HD |
+| `robocze/` | arkusze generowane z plików gry (do tłumaczenia i podglądy) |
+| `wynik/` | zbudowany mod (`mod_pl/`, `rayman3-pl.zip`), nie trafia do repozytorium |
 | `notepadpp/` | kolorowanie składni arkuszy dla Notepad++ (Język → Zdefiniuj własny język → Importuj) |
 
 ## Tłumaczenie
 
 Szczegółowa instrukcja: **[JAK_PRACOWAC.md](JAK_PRACOWAC.md)** – które pliki edytować, kiedy uruchamiać który skrypt, edycja CSV, komunikaty buildera.
 
-1. Uruchom `zbuduj.cmd` – powstanie `do_przetlumaczenia.csv` (teksty bez odpowiednika w wersji PC: dialogi,
+1. Uruchom `zbuduj.cmd` – powstanie `robocze/do_przetlumaczenia.csv` (teksty bez odpowiednika w wersji PC: dialogi,
    napisy do filmików, teksty dodane w HD).
 2. Uzupełniaj kolumnę **`polski`** (Notepad++, LibreOffice Calc; separator `;`, kodowanie UTF-8):
    - kody sterujące przepisuj jak w angielskim: `\l` nowa linia (bez spacji po nim), `\jc` wyśrodkowanie,
@@ -90,7 +95,7 @@ Szczegółowa instrukcja: **[JAK_PRACOWAC.md](JAK_PRACOWAC.md)** – które plik
    - nie używaj `; < > { }`; litery Ą czcionka nie ma (zamienia się w A);
    - `DO ZROBIENIA` w tekście = builder go pominie (zostanie angielski).
 3. Zbuduj (`zbuduj.cmd`) i sprawdź w grze.
-4. Przed commitem uruchom **`py zapisz_tlumaczenia.py`** – dopiero to przenosi tłumaczenia do `tlumaczenie_wlasne.csv`.
+4. Przed commitem uruchom **`py narzedzia\zapisz_tlumaczenia.py`** – dopiero to przenosi tłumaczenia do `tlumaczenie/tlumaczenie_wlasne.csv`.
 
 ## Słowniczek
 
@@ -180,8 +185,8 @@ w wersji PC nie było).
 
 | co | licencja |
 |---|---|
-| skrypty i narzędzia (`*.py`, `zbuduj.cmd`, `poprawki_dopasowania.txt`, `notepadpp/`, `postep/`) | [GPL-3.0](LICENSE) |
-| nowe tłumaczenia (`tlumaczenie_wlasne.csv`) | [CC BY 4.0](LICENSE-tlumaczenia.md) |
+| skrypty i narzędzia (`narzedzia/`, `zbuduj.cmd`, `tlumaczenie/poprawki_dopasowania.txt`, `notepadpp/`, `postep/`) | [GPL-3.0](LICENSE) |
+| nowe tłumaczenia (`tlumaczenie/tlumaczenie_wlasne.csv`) | [CC BY 4.0](LICENSE-tlumaczenia.md) |
 
 Licencje nie obejmują tekstów i plików pochodzących z gier (teksty z polskiej wersji PC i z wersji HD, czcionka
 gry, pliki w `robocze/` i `wersje/`) – prawa do nich należą do ich właścicieli.

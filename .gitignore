@@ -5,6 +5,7 @@ do_przetlumaczenia.csv
 tlumaczenia_z_PC.csv
 *_kopia.csv
 wlasne_tlumaczenia_stare.csv
+wynik/
 mod_pl/
 *.zip
 podglad_liter.png

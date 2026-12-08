@@ -12,15 +12,16 @@ Co robi (wszystko lokalnie, z Twoich własnych plików - w skrypcie nie ma żadn
   4. Pakuje moda narzędziem portu (r3hd_modkit.py pack) - ono sprawdza wszystko względem plików gry.
 
 Użycie (z folderu narzedzia):
-    py zbuduj_mod_pl.py --port "C:\\Recomp Library\\rayman3-hd-recompiled"
+    py narzedzia\\zbuduj_mod_pl.py --port "C:\\Recomp Library\\rayman3-hd-recompiled"
 
-Wynik: folder mod_pl\\ i plik rayman3-pl.zip -> w grze: Settings > Mods > Install .zip.
+Wynik: folder wynik\\mod_pl\\ i plik wynik\\rayman3-pl.zip -> w grze: Settings > Mods > Install .zip.
 Gra musi mieć ustawiony Game language = English (mod podmienia angielskie teksty).
 
-Uwaga: mod_pl\\textures\\typoray3_pl.png pochodzi z Twoich plików gry - nie publikuj go.
+Uwaga: wynik\\mod_pl\\textures\\typoray3_pl.png pochodzi z Twoich plików gry - nie publikuj go.
 Do dzielenia się modem udostępniaj skrypty, nie gotowy .zip.
 """
 import argparse, csv, json, math, os, struct, subprocess, sys, zlib
+import projekt
 
 # Nie zostawiaj plików .pyc (__pycache__) w folderze portu: wersja portable traktuje je jako obce pliki programu
 # i odmawia startu (PORTABLE_DAMAGED: Unlisted program files).
@@ -343,13 +344,13 @@ def check_text(s, defined):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--port', required=True, help='folder Rayman 3 HD Recompiled (z app\\, data\\)')
-    ap.add_argument('--csv', default='tlumaczenie_pl.csv')
-    ap.add_argument('--out', default='mod_pl', help='folder moda')
-    ap.add_argument('--wlasne', nargs='*', default=['tlumaczenia_z_PC.csv', 'do_przetlumaczenia.csv'],
+    ap.add_argument('--csv', default=projekt.AUTO)
+    ap.add_argument('--out', default=projekt.MOD, help='folder moda')
+    ap.add_argument('--wlasne', nargs='*', default=[projekt.Z_PC, projekt.BRAKUJACE],
                     help='arkusze z Twoimi tłumaczeniami (przygotuj_do_tlumaczenia.py); mają pierwszeństwo')
-    ap.add_argument('--zip', default='rayman3-pl.zip')
-    ap.add_argument('--wersja', default=(open('wersja.txt', encoding='utf-8').read().strip()
-                                         if os.path.exists('wersja.txt') else '0.1.0'),
+    ap.add_argument('--zip', default=projekt.ZIP)
+    ap.add_argument('--wersja', default=(open(projekt.WERSJA, encoding='utf-8').read().strip()
+                                         if os.path.exists(projekt.WERSJA) else '0.1.0'),
                     help='wersja moda (domyślnie z pliku wersja.txt)')
     ap.add_argument('--autor', default='Karol Kielkowski')
     ap.add_argument('--bez-pakowania', action='store_true', help='tylko folder moda, bez r3hd_modkit pack')
@@ -426,7 +427,7 @@ def main():
             if w['klucz'] not in wlasne or w['polski'].strip():
                 wlasne[w['klucz']] = w
             n_pl += bool(w['polski'].strip())
-        print(f'Twoje tłumaczenia: {plik} ({n_pl} wypełnionych)')
+        print(f'Twoje tłumaczenia: {projekt.wzgledna(plik)} ({n_pl} wypełnionych)')
     for r in rows:
         if r['chave'] in wlasne:
             src = wlasne[r['chave']]['polski'].replace('\r', '').replace('\n', '\\l')
@@ -523,13 +524,14 @@ def main():
     # podgląd nie może trafić do moda? .png jest dozwolony, ale nie jest potrzebny - przenieś obok
     pv = os.path.join(a.out, 'podglad_liter.png')
     if os.path.exists(pv):
-        os.replace(pv, 'podglad_liter.png')
+        os.makedirs(projekt.ROBOCZE, exist_ok=True)
+        os.replace(pv, projekt.PODGLAD_LITER)
     print('Pakowanie i walidacja względem plików gry (r3hd_modkit pack)...')
     r = subprocess.run([py, os.path.join(tools, 'r3hd_modkit.py'), '--home', port, 'pack',
                         os.path.abspath(a.out), os.path.abspath(a.zip)], capture_output=True, text=True)
     print(r.stdout.strip()); print(r.stderr.strip())
     if r.returncode == 0:
-        print(f'\nGotowe: {a.zip}\nW grze: Settings > Mods > Install .zip, Game language = English.')
+        print(f'\nGotowe: {projekt.wzgledna(a.zip)}\nW grze: Settings > Mods > Install .zip, Game language = English.')
     else:
         sys.exit('Pakowanie nie powiodło się - komunikat powyżej mówi, co poprawić.')
 

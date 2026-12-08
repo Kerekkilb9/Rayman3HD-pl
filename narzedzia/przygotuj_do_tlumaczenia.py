@@ -16,6 +16,7 @@ Użycie (z folderu narzedzia):
     py przygotuj_do_tlumaczenia.py --port "C:\\Recomp Library\\rayman3-hd-recompiled"
 """
 import argparse, csv, os, re, sys
+import projekt
 
 sys.dont_write_bytecode = True
 os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
@@ -40,10 +41,10 @@ def identyfikator(t):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--port', required=True)
-    ap.add_argument('--auto', default='tlumaczenie_pl.csv', help='wynik dopasuj_pl.py')
-    ap.add_argument('--brakujace', default='do_przetlumaczenia.csv',
+    ap.add_argument('--auto', default=projekt.AUTO, help='wynik dopasuj_pl.py')
+    ap.add_argument('--brakujace', default=projekt.BRAKUJACE,
                     help='teksty BEZ odpowiednika w polskiej wersji PC (do przetłumaczenia)')
-    ap.add_argument('--z-pc', default='tlumaczenia_z_PC.csv',
+    ap.add_argument('--z-pc', default=projekt.Z_PC,
                     help='teksty, które mają polski odpowiednik z PC (do ewentualnych poprawek)')
     a = ap.parse_args()
 
@@ -63,10 +64,10 @@ def main():
         return inside(lo, hi) or (i < len(locs) and locs[i] < hi) or not refs.get(lo)
 
     # istniejące wpisy użytkownika (także ze starego, wspólnego pliku wlasne_tlumaczenia.csv)
-    STARY = 'wlasne_tlumaczenia.csv'
+    STARY = os.path.join(projekt.KATALOG, 'wlasne_tlumaczenia.csv')
     stare = {}
     # najpierw plik repozytorium (tlumaczenie_wlasne.csv), potem arkusze robocze (nowsze, mają pierwszeństwo)
-    for p in ('tlumaczenie_wlasne.csv', STARY, a.z_pc, a.brakujace):
+    for p in (projekt.WLASNE, STARY, a.z_pc, a.brakujace):
         if os.path.exists(p):
             for r in csv.DictReader(open(p, encoding='utf-8-sig'), delimiter=';'):
                 if r.get('polski', '').strip():
@@ -130,12 +131,13 @@ def main():
             zachowane += 1
 
     for path, rows in ((a.brakujace, brak), (a.z_pc, z_pc)):
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         with open(path, 'w', newline='', encoding='utf-8-sig') as f:
             wr = csv.DictWriter(f, fieldnames=KOLUMNY, delimiter=';', quoting=csv.QUOTE_ALL)
             wr.writeheader(); wr.writerows(rows)
     if os.path.exists(STARY):
-        os.replace(STARY, 'wlasne_tlumaczenia_stare.csv')
-        print(f'Stary wspólny plik {STARY} przeniesiony do wlasne_tlumaczenia_stare.csv (jego wpisy są już w nowych plikach)')
+        os.replace(STARY, os.path.join(projekt.ROBOCZE, 'wlasne_tlumaczenia_stare.csv'))
+        print(f'Stary wspólny plik {STARY} przeniesiony do robocze/wlasne_tlumaczenia_stare.csv (jego wpisy są już w nowych plikach)')
 
     from collections import Counter
     print(f'Zachowanych Twoich wpisów: {zachowane}')
