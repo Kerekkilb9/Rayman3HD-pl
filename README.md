@@ -79,6 +79,8 @@ wersji PC (ścieżki zostaną zapamiętane w `sciezki.cmd`). Powstanie **`rayman
 
 ## Tłumaczenie
 
+Szczegółowa instrukcja: **[JAK_PRACOWAC.md](JAK_PRACOWAC.md)** – które pliki edytować, kiedy uruchamiać który skrypt, edycja CSV, komunikaty buildera.
+
 1. Uruchom `zbuduj.cmd` – powstanie `do_przetlumaczenia.csv` (teksty bez odpowiednika w wersji PC: dialogi,
    napisy do filmików, teksty dodane w HD).
 2. Uzupełniaj kolumnę **`polski`** (Notepad++, LibreOffice Calc; separator `;`, kodowanie UTF-8):
