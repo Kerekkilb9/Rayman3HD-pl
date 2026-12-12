@@ -1,7 +1,7 @@
 # Rayman 3 HD Recompiled – polska wersja
 
 <!-- ODZNAKA -->
-![Tłumaczenie 32.0%](postep/odznaka.svg)
+![Tłumaczenie 40.1%](postep/odznaka.svg)
 <!-- /ODZNAKA -->
 
 Nieoficjalne spolszczenie do [Rayman 3 HD Recompiled](https://github.com/MysteriousAeon/rayman3-hd-recompiled)
@@ -26,10 +26,10 @@ Procent liczony od liczby znaków angielskiego oryginału (dłuższe teksty waż
 | Kategoria | Postęp | Teksty |
 |---|---|---|
 | Teksty z polskiej wersji PC | ![100.0%](postep/pc.svg) | 289&nbsp;/&nbsp;289 |
-| Teksty dodane w HD | ![90.0%](postep/hd.svg) | 113&nbsp;/&nbsp;136 |
-| Dialogi w grze | ![0.0%](postep/dialogi.svg) | 0&nbsp;/&nbsp;670 |
+| Teksty dodane w HD | ![91.1%](postep/hd.svg) | 114&nbsp;/&nbsp;136 |
+| Dialogi w grze | ![13.0%](postep/dialogi.svg) | 62&nbsp;/&nbsp;670 |
 | Napisy do filmików | ![0.0%](postep/filmy.svg) | 0&nbsp;/&nbsp;69 |
-| **Razem** | ![32.0%](postep/razem.svg) | **402&nbsp;/&nbsp;1164** |
+| **Razem** | ![40.1%](postep/razem.svg) | **465&nbsp;/&nbsp;1164** |
 <!-- /POSTEP -->
 
 Mod nie jest gotowy ale na etapie pełnej grywalności.
@@ -75,6 +75,8 @@ wersji PC (ścieżki zostaną zapamiętane w `sciezki.cmd`). Powstanie **`wynik/
 | `narzedzia/zbuduj_mod_pl.py` | składa polskie litery w atlasie czcionki, tworzy `mod.json` i pakuje moda narzędziem portu (`r3hd_modkit pack`), które sprawdza wszystko względem plików gry; wynik trafia do `wynik/` |
 | `narzedzia/zapisz_tlumaczenia.py` | zapisuje nowe tłumaczenia do `tlumaczenie/tlumaczenie_wlasne.csv` i aktualizuje sekcję „Postęp” |
 | `narzedzia/postep.py` | liczy procent przetłumaczonych tekstów (od znaków i od liczby tekstów) i wpisuje go do README |
+| `narzedzia/edytor.py` | edytor tłumaczeń w przeglądarce (lokalnie, z odsłuchem dialogów) |
+| `narzedzia/wyciagnij_dialogi.py` | wyciąga polskie nagrania dialogów z wersji PC do odsłuchu (tylko lokalnie, `prywatne/`) |
 | `narzedzia/projekt.py` | wspólne ścieżki do plików projektu |
 | `tlumaczenie/tlumaczenie_wlasne.csv` | nowe tłumaczenia tekstów z HD (klucz, polski tekst, hash slotu) |
 | `tlumaczenie/poprawki_dopasowania.txt` | ręczne poprawki dopasowania PC → HD |

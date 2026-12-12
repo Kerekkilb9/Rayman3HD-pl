@@ -1,0 +1,402 @@
+#!/usr/bin/env python3
+"""
+wyciagnij_dialogi.py - wyciąga polskie nagrania dialogów z polskiej wersji Rayman 3 PC i robi stronę do odsłuchu,
+żeby łatwiej przepisywać kwestie do robocze/do_przetlumaczenia.csv.
+
+Co robi:
+  1. czyta banki dźwięku Hxaudio (Gamedatabin/World/Sound/*.hxc) i znajduje wszystkie kwestie dialogowe (VD_...),
+     np. VD_KN10_Ptz4_03_01 = poziom KN10, postać Ptz, dialog 4, kwestia 3, wariant 01;
+  2. wycina polskie nagranie każdej kwestii z Data.hst / Data.hos (polska wersja ma polski dubbing
+     w miejscu angielskiego) do prywatne/dialogi_pl/surowe/ - to pliki RIFF w kodeku Ubisoft ADPCM;
+  3. jeśli jest vgmstream-cli, zamienia je na zwykłe WAV (prywatne/dialogi_pl/wav/), które odtworzy przeglądarka;
+  4. zapisuje prywatne/dialogi_pl/odsluch.html: nagrania pogrupowane według poziomów i obok lista angielskich
+     dialogów z HD (z wyszukiwarką), żeby znaleźć numer A i wpisać polski tekst.
+
+Nagrania pochodzą z gry - folder prywatne/ jest w .gitignore i nie trafia do repozytorium.
+
+vgmstream (darmowy, https://vgmstream.org): pobierz wersję dla Windows (vgmstream-win64.zip) i rozpakuj do
+prywatne\\vgmstream\\ (tak, żeby był plik prywatne\\vgmstream\\vgmstream-cli.exe) albo podaj ścieżkę --vgmstream.
+
+    py narzedzia\\wyciagnij_dialogi.py
+    py narzedzia\\wyciagnij_dialogi.py --pc "C:\\Games\\prok\\Rayman 3 PC" --vgmstream "C:\\narzedzia\\vgmstream-cli.exe"
+"""
+import argparse, concurrent.futures, csv, glob, html, json, os, re, shutil, struct, subprocess, sys
+import projekt
+
+sys.dont_write_bytecode = True
+WYJSCIE = os.path.join(projekt.KATALOG, 'prywatne', 'dialogi_pl')
+
+
+# ------------------------------------------------------------------ Hxaudio (.hxc, little-endian)
+def czytaj_indeks(d):
+    """Indeks banku: lista obiektów (klasa, id, offset, rozmiar, linki, języki)."""
+    io = struct.unpack_from('<I', d, 0)[0]
+    if d[io:io + 4] != b'INDX':
+        raise ValueError('brak indeksu INDX')
+    _, n = struct.unpack_from('<II', d, io + 4)
+    p = io + 12
+    obiekty = []
+    for _ in range(n):
+        dl = struct.unpack_from('<I', d, p)[0]; p += 4
+        klasa = d[p:p + dl].decode('ascii'); p += dl
+        oid = d[p:p + 8]; p += 8
+        off, size, _unk, nl = struct.unpack_from('<IIII', d, p); p += 16
+        p += 8 * nl
+        nj = struct.unpack_from('<I', d, p)[0]; p += 4
+        jezyki = {}
+        for _ in range(nj):
+            kod = d[p:p + 4][::-1].decode('ascii', 'replace').strip()
+            jezyki[kod] = d[p + 8:p + 16]
+            p += 16
+        obiekty.append({'klasa': klasa, 'id': oid, 'off': off, 'size': size, 'jezyki': jezyki})
+    return obiekty
+
+
+def chunki_riff(b, start):
+    """Chunki RIFF/WAVE zaczynającego się w b[start]: {nazwa: dane}."""
+    out = {}
+    p = start + 12
+    koniec = min(len(b), start + 8 + struct.unpack_from('<I', b, start + 4)[0])
+    while p + 8 <= koniec:
+        nazwa = b[p:p + 4]
+        dl = struct.unpack_from('<I', b, p + 4)[0]
+        out.setdefault(nazwa, b[p + 8:p + 8 + dl])
+        p += 8 + dl + (dl & 1)
+    return out
+
+
+def znajdz_kwestie(folder_dzwieku, jezyk):
+    """Wszystkie kwestie dialogowe (nazwa VD_...) z danym językiem: nazwa -> opis nagrania."""
+    obiekty, kwestie = {}, {}
+    banki = sorted(glob.glob(os.path.join(folder_dzwieku, '*.hxc')) + glob.glob(os.path.join(folder_dzwieku, '*.HXC')))
+    dane = {}
+    for plik in banki:
+        d = open(plik, 'rb').read()
+        dane[plik] = d
+        for o in czytaj_indeks(d):
+            obiekty.setdefault(o['id'], (plik, o))
+    for plik in banki:
+        d = dane[plik]
+        for o in (x for _, x in obiekty.values() if _ == plik):
+            if o['klasa'] != 'CPCWavResData' or jezyk not in o['jezyki']:
+                continue
+            m = re.search(rb'(VD_[A-Za-z0-9_]+)', d[o['off']:o['off'] + o['size']])
+            if not m or m.group(1).decode() in kwestie:
+                continue
+            nazwa = m.group(1).decode()
+            cel = obiekty.get(o['jezyki'][jezyk])
+            if not cel:
+                print(f'  {nazwa}: brak nagrania w języku {jezyk}')
+                continue
+            cd, co = dane[cel[0]], cel[1]
+            ob = cd[co['off']:co['off'] + co['size']]
+            r = ob.find(b'RIFF')
+            if r < 0:
+                print(f'  {nazwa}: nieznany format nagrania')
+                continue
+            ch = chunki_riff(ob, r)
+            zew = re.search(rb'DATA\.H[A-Z]{2}', ob[:r])
+            if b'datx' in ch and zew:
+                rozmiar, offset = struct.unpack_from('<II', ch[b'datx'], 0)
+                zrodlo = (zew.group(0).decode(), offset, rozmiar)
+            elif b'data' in ch:
+                zrodlo = (None, ch[b'data'])
+            else:
+                print(f'  {nazwa}: brak danych nagrania')
+                continue
+            uuid = '%08x-%08x' % struct.unpack('<II', o['jezyki'][jezyk])    # tak vgmstream podaje id nagrania
+            kwestie[nazwa] = {'nazwa': nazwa, 'bank': os.path.basename(plik), 'fmt': ch[b'fmt '], 'zrodlo': zrodlo,
+                              'uuid': uuid}
+    return kwestie
+
+
+def plik_danych(folder_dzwieku, nazwa):
+    for f in os.listdir(folder_dzwieku):
+        if f.lower() == nazwa.lower():
+            return os.path.join(folder_dzwieku, f)
+    raise FileNotFoundError(nazwa)
+
+
+def zapisz_surowe(folder_dzwieku, kw, cel):
+    """Nagranie jako RIFF/WAVE z oryginalnym nagłówkiem fmt (kodek Ubisoft ADPCM albo PCM)."""
+    if kw['zrodlo'][0]:
+        nazwa, offset, rozmiar = kw['zrodlo']
+        with open(plik_danych(folder_dzwieku, nazwa), 'rb') as f:
+            f.seek(offset)
+            dane = f.read(rozmiar)
+    else:
+        dane = kw['zrodlo'][1]
+    fmt = kw['fmt']
+    tresc = b'WAVE' + b'fmt ' + struct.pack('<I', len(fmt)) + fmt + b'data' + struct.pack('<I', len(dane)) + dane
+    os.makedirs(os.path.dirname(cel), exist_ok=True)
+    with open(cel, 'wb') as f:
+        f.write(b'RIFF' + struct.pack('<I', len(tresc)) + tresc)
+    tag, kanaly, czest = struct.unpack_from('<HHI', fmt, 0)
+    if tag == 1:
+        probki = len(dane) // (2 * kanaly)
+    else:                                   # Ubisoft ADPCM: liczba próbek w nagłówku danych
+        probki = struct.unpack_from('<I', dane, 4)[0] if len(dane) >= 8 else 0
+    return round(probki / czest, 1) if czest else 0
+
+
+def znajdz_vgmstream(podany):
+    for p in ([podany] if podany else []) + [
+            os.path.join(projekt.KATALOG, 'prywatne', 'vgmstream', 'vgmstream-cli.exe'),
+            os.path.join(projekt.KATALOG, 'prywatne', 'vgmstream', 'vgmstream-cli'),
+            shutil.which('vgmstream-cli'), shutil.which('vgmstream-cli.exe')]:
+        if p and os.path.isfile(p):
+            return p
+    return None
+
+
+def json_obiekty(tekst):
+    """Wszystkie obiekty JSON z wyjścia vgmstream -I (jeden na podutwór)."""
+    dec, out, i = json.JSONDecoder(), [], 0
+    while True:
+        i = tekst.find('{', i)
+        if i < 0:
+            return out
+        try:
+            o, j = dec.raw_decode(tekst, i)
+            out.append(o)
+            i = j
+        except ValueError:
+            i += 1
+
+
+def nazwa_podutworu(o):
+    si = o.get('streamInfo') or {}
+    for k in ('name', 'streamName'):
+        if isinstance(si, dict) and si.get(k):
+            return str(si[k])
+        if o.get(k):
+            return str(o[k])
+    return ''
+
+
+def indeks_podutworu(o, domyslny):
+    si = o.get('streamInfo') or {}
+    return int(si.get('index') or domyslny) if isinstance(si, dict) else domyslny
+
+
+def podutwory(vgm, bank, diag):
+    """Lista (numer, nazwa) wszystkich podutworów banku według vgmstream."""
+    r = subprocess.run([vgm, '-m', '-I', '-s', '1', '-S', '0', bank], capture_output=True, text=True,
+                       encoding='utf-8', errors='replace')
+    obj = json_obiekty(r.stdout)
+    if len(obj) <= 1:                   # -S z -m nieobsługiwane: pytamy o każdy podutwór osobno
+        total = 0
+        if obj:
+            si = obj[0].get('streamInfo') or {}
+            total = int(si.get('total') or 0) if isinstance(si, dict) else 0
+        obj = []
+        for n in range(1, total + 1):
+            r2 = subprocess.run([vgm, '-m', '-I', '-s', str(n), bank], capture_output=True, text=True,
+                                encoding='utf-8', errors='replace')
+            obj += json_obiekty(r2.stdout)[:1]
+    out = [(indeks_podutworu(o, i + 1), nazwa_podutworu(o)) for i, o in enumerate(obj)]
+    diag.append(f'== {os.path.basename(bank)}: {len(out)} podutworów, kod wyjścia {r.returncode}')
+    if not out:
+        diag.append('stdout: ' + r.stdout[:1500])
+        diag.append('stderr: ' + r.stderr[:1500])
+    else:
+        diag.extend(f'  {i}: {n}' for i, n in out[:12])
+    return out
+
+
+def wybierz(podutw, nazwa, jezyk, uuid=None):
+    """Numer podutworu z nagraniem: najpierw po id nagrania w wybranym języku (vgmstream: hx/N/<id>/DATA.HST/nazwa),
+    potem po nazwie i kodzie języka."""
+    if uuid:
+        po_id = [i for i, n in podutw if '/' + uuid + '/' in n.lower()]
+        if len(po_id) == 1:
+            return po_id[0]
+    kand = [(i, n) for i, n in podutw if re.search(r'(^|[^A-Za-z0-9_])' + re.escape(nazwa) + r'($|[^A-Za-z0-9_])', n)]
+    if not kand:
+        return None
+    jez = [(i, n) for i, n in kand if re.search(r'(^|[^a-z])' + jezyk + r'($|[^a-z])', n.replace(nazwa, ''), re.I)]
+    if len(jez) == 1:
+        return jez[0][0]
+    if len(kand) == 1:
+        return kand[0][0]
+    return None
+
+
+def konwertuj_bank(vgm, bank, kwestie_banku, wav, jezyk, diag):
+    podutw = podutwory(vgm, bank, diag)
+    wynik = {}
+    for k in kwestie_banku:
+        n = wybierz(podutw, k['nazwa'], jezyk, k.get('uuid'))
+        if n is None:
+            diag.append(f'  nie znaleziono podutworu dla {k["nazwa"]}')
+            continue
+        cel = os.path.join(wav, k['poziom'], k['nazwa'] + '.wav')
+        os.makedirs(os.path.dirname(cel), exist_ok=True)
+        if not (os.path.exists(cel) and os.path.getsize(cel) > 44):     # pusty/uszkodzony plik robimy od nowa
+            r = subprocess.run([vgm, '-i', '-s', str(n), '-o', cel, bank], capture_output=True, text=True,
+                               encoding='utf-8', errors='replace')
+            if r.returncode != 0 or not os.path.exists(cel) or os.path.getsize(cel) <= 44:
+                diag.append(f'  błąd {k["nazwa"]} (podutwór {n}): {(r.stderr or r.stdout).strip()[-300:]}')
+                continue
+        wynik[k['nazwa']] = f"wav/{k['poziom']}/{k['nazwa']}.wav"
+    return wynik
+
+
+# ------------------------------------------------------------------ strona do odsłuchu
+def dialogi_hd():
+    if not os.path.exists(projekt.BRAKUJACE):
+        return []
+    out = []
+    for r in csv.DictReader(open(projekt.BRAKUJACE, encoding='utf-8-sig'), delimiter=';'):
+        if r['kategoria'] in ('dialog', 'tylko_HD') and r['typ'] == 'text':
+            out.append({'a': r['miejsce'], 'en': r['angielski'], 'pl': r['polski'], 'k': r['kategoria']})
+    return out
+
+
+STRONA = r'''<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Rayman 3 - polskie dialogi do odsłuchu</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;color:#222;background:#fafafa}
+header{padding:10px 16px;background:#2d3e50;color:#fff}
+header small{opacity:.8}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:calc(100vh - 58px)}
+section{overflow:auto;padding:8px 16px}
+h2{font-size:16px;margin:18px 0 6px;position:sticky;top:-8px;background:#fafafa;padding:4px 0}
+.k{display:grid;grid-template-columns:22px 210px 46px 1fr;gap:6px;align-items:center;padding:3px 0;border-bottom:1px solid #eee}
+.k.z{opacity:.45}
+.k code{font-size:12px}
+audio{height:28px;width:100%}
+.brak{font-size:12px;color:#a33}
+#szukaj{width:100%;font-size:15px;padding:6px;box-sizing:border-box;position:sticky;top:-8px}
+.d{padding:5px 0;border-bottom:1px solid #eee;font-size:14px}
+.d b{display:inline-block;width:52px;color:#2d3e50}
+.d .pl{color:#2a7a2a;margin-left:52px;display:block}
+.d.zrob .pl{color:#a33}
+.filtr{font-size:13px;margin:6px 0}
+</style></head><body>
+<header><b>Polskie dialogi z Rayman 3 PC</b> <small>__LICZBA__ nagrań · lewa strona: polskie nagrania (zaznacz pole, gdy przepiszesz kwestię), prawa: dialogi HD - wpisz słowo z tłumaczonego zdania po angielsku albo numer A</small></header>
+<main>
+<section id="lewa"><div class="filtr">Poziom: <select id="poziom"><option value="">wszystkie</option></select>
+<label><input type="checkbox" id="ukryj"> ukryj przepisane</label></div><div id="kwestie"></div></section>
+<section id="prawa"><input id="szukaj" placeholder="Szukaj w angielskich dialogach (np. manual, A756)…"><div id="lista"></div></section>
+</main>
+<script>
+const KW=__KWESTIE__, DL=__DIALOGI__;
+let zrobione={};try{zrobione=JSON.parse(localStorage.getItem('r3pl_zrobione')||'{}')}catch(e){}
+function zapisz(){try{localStorage.setItem('r3pl_zrobione',JSON.stringify(zrobione))}catch(e){}}
+const poziomy=[...new Set(KW.map(k=>k.poziom))];
+const sel=document.getElementById('poziom');poziomy.forEach(p=>{const o=document.createElement('option');o.textContent=p;sel.appendChild(o)});
+function rysujKwestie(){
+ const box=document.getElementById('kwestie');box.innerHTML='';const p=sel.value,uk=document.getElementById('ukryj').checked;let ost='';
+ for(const k of KW){ if(p&&k.poziom!==p)continue; if(uk&&zrobione[k.nazwa])continue;
+  if(k.poziom!==ost){const h=document.createElement('h2');h.textContent=k.poziom;box.appendChild(h);ost=k.poziom}
+  const r=document.createElement('div');r.className='k'+(zrobione[k.nazwa]?' z':'');
+  const c=document.createElement('input');c.type='checkbox';c.checked=!!zrobione[k.nazwa];
+  c.onchange=()=>{if(c.checked)zrobione[k.nazwa]=1;else delete zrobione[k.nazwa];zapisz();r.className='k'+(c.checked?' z':'')};
+  const n=document.createElement('code');n.textContent=k.nazwa.slice(3);n.title=k.bank;
+  const t=document.createElement('span');t.textContent=k.sek+' s';
+  let a;if(k.wav){a=document.createElement('audio');a.controls=true;a.preload='none';a.src=k.wav}else{a=document.createElement('span');a.className='brak';a.textContent='brak WAV (uruchom z vgmstream)'}
+  r.append(c,n,t,a);box.appendChild(r)}
+}
+function rysujDialogi(){
+ const q=document.getElementById('szukaj').value.trim().toLowerCase(),box=document.getElementById('lista');box.innerHTML='';
+ for(const d of DL){ if(q&&!(d.a.toLowerCase()===q||d.en.toLowerCase().includes(q)||d.pl.toLowerCase().includes(q)))continue;
+  const e=document.createElement('div');e.className='d'+(d.pl&&!/DO ZROBIENIA/i.test(d.pl)?'':' zrob');
+  const b=document.createElement('b');b.textContent=d.a;e.append(b,document.createTextNode(d.en.replace(/\\l/g,' / ')));
+  const p=document.createElement('span');p.className='pl';p.textContent=d.pl||'—';e.appendChild(p);box.appendChild(e)}
+}
+sel.onchange=rysujKwestie;document.getElementById('ukryj').onchange=rysujKwestie;document.getElementById('szukaj').oninput=rysujDialogi;
+rysujKwestie();rysujDialogi();
+</script></body></html>
+'''
+
+
+def strona(kwestie, cel):
+    js = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
+    s = (STRONA.replace('__LICZBA__', str(len(kwestie))).replace('__KWESTIE__', js(kwestie))
+         .replace('__DIALOGI__', js(dialogi_hd())))
+    open(cel, 'w', encoding='utf-8').write(s)
+
+
+# ------------------------------------------------------------------ main
+def sciezka_pc_z_pliku():
+    p = os.path.join(projekt.KATALOG, 'sciezki.cmd')
+    if os.path.exists(p):
+        m = re.search(r'set "PC=(.*)"', open(p, encoding='utf-8', errors='replace').read())
+        if m:
+            return m.group(1).strip()
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--pc', default=sciezka_pc_z_pliku(), help='folder polskiej wersji Rayman 3 PC (domyślnie z sciezki.cmd)')
+    ap.add_argument('--vgmstream', default=None, help='ścieżka do vgmstream-cli(.exe)')
+    ap.add_argument('--jezyk', default='en', help='slot językowy z polskim dubbingiem (domyślnie en)')
+    a = ap.parse_args()
+    if not a.pc:
+        sys.exit('Podaj --pc "folder Rayman 3 PC" (albo uruchom najpierw zbuduj.cmd, który zapamiętuje ścieżkę).')
+    dzwiek = None
+    for root, dirs, files in os.walk(a.pc):
+        if os.path.basename(root).lower() == 'sound' and any(f.lower().endswith('.hxc') for f in files):
+            dzwiek = root
+            break
+    if not dzwiek:
+        sys.exit(f'Nie znaleziono folderu Sound z plikami .hxc w {a.pc}')
+
+    print('Czytanie banków dźwięku...')
+    kwestie = znajdz_kwestie(dzwiek, a.jezyk)
+    print(f'Kwestii dialogowych: {len(kwestie)}')
+
+    surowe = os.path.join(WYJSCIE, 'surowe')
+    wav = os.path.join(WYJSCIE, 'wav')
+    lista = []
+    def poziom_kwestii(n):              # VD_KN10_... -> KN10, VD_GENE_... -> GENE (kwestie ogólne), reszta -> INNE
+        t = n.split('_')[1]
+        return t if re.fullmatch(r'[A-Z]{2}\d\d|GENE', t) else 'INNE'
+
+    for nazwa in sorted(kwestie, key=lambda n: (poziom_kwestii(n) in ('GENE', 'INNE'), poziom_kwestii(n), n)):
+        kw = kwestie[nazwa]
+        poziom = poziom_kwestii(nazwa)
+        sciezka = os.path.join(surowe, poziom, nazwa + '.wav')
+        sek = zapisz_surowe(dzwiek, kw, sciezka)
+        lista.append({'nazwa': nazwa, 'poziom': poziom, 'bank': kw['bank'], 'sek': sek, 'surowy': sciezka,
+                      'uuid': kw['uuid']})
+    print(f'Zapisano nagrania (Ubisoft ADPCM) do {projekt.wzgledna(surowe)}')
+
+    vgm = znajdz_vgmstream(a.vgmstream)
+    if vgm:
+        print(f'Konwersja do WAV przez vgmstream ({vgm}) - może potrwać kilka minut...')
+        banki = {}
+        for k in lista:
+            banki.setdefault(k['bank'], []).append(k)
+        diagi = {b: [] for b in banki}
+        gotowe = {}
+        with concurrent.futures.ThreadPoolExecutor(4) as ex:
+            prace = [ex.submit(konwertuj_bank, vgm, os.path.join(dzwiek, b), ks, wav, a.jezyk, diagi[b])
+                     for b, ks in banki.items()]
+            for f in concurrent.futures.as_completed(prace):
+                gotowe.update(f.result())
+        for k in lista:
+            if k['nazwa'] in gotowe:
+                k['wav'] = gotowe[k['nazwa']]
+        plik_diag = os.path.join(WYJSCIE, 'vgmstream_diag.txt')
+        with open(plik_diag, 'w', encoding='utf-8') as f:
+            for b in sorted(diagi):
+                f.write('\n'.join(diagi[b]) + '\n')
+        print(f'Przekonwertowano: {len(gotowe)} / {len(lista)}  (szczegóły: {projekt.wzgledna(plik_diag)})')
+    else:
+        print('Nie znaleziono vgmstream-cli - strona powstanie bez odtwarzacza. Pobierz vgmstream-win64.zip z\n'
+              'https://vgmstream.org i rozpakuj do prywatne\\vgmstream\\, potem uruchom skrypt ponownie.')
+
+    for k in lista:
+        k.pop('surowy'); k.pop('uuid', None)
+    with open(os.path.join(WYJSCIE, 'kwestie.json'), 'w', encoding='utf-8') as f:   # dla narzedzia/edytor.py
+        json.dump(lista, f, ensure_ascii=False)
+    cel = os.path.join(WYJSCIE, 'odsluch.html')
+    strona(lista, cel)
+    print(f'Strona do odsłuchu: {projekt.wzgledna(cel)}')
+
+
+if __name__ == '__main__':
+    main()
