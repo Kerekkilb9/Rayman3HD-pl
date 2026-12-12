@@ -525,7 +525,8 @@ def main():
     pv = os.path.join(a.out, 'podglad_liter.png')
     if os.path.exists(pv):
         os.makedirs(projekt.ROBOCZE, exist_ok=True)
-        os.replace(pv, projekt.PODGLAD_LITER)
+        import shutil
+        shutil.move(pv, projekt.PODGLAD_LITER)   # move, nie replace: --out może być na innym dysku
     print('Pakowanie i walidacja względem plików gry (r3hd_modkit pack)...')
     r = subprocess.run([py, os.path.join(tools, 'r3hd_modkit.py'), '--home', port, 'pack',
                         os.path.abspath(a.out), os.path.abspath(a.zip)], capture_output=True, text=True)
