@@ -46,7 +46,7 @@ W trakcie prac: napisy do dialogów w grze, napisy do filmików. Polskiego dźwi
 
 ## Wymagania
 
- **Rayman 3 HD Recompiled** 1.5.0 (portable albo przez Recomp Launcher), z zaimportowanym pakietem gry.
+ **Rayman 3 HD Recompiled** 1.5.0 lub nowszy (portable albo przez Recomp Launcher), z zaimportowanym pakietem gry.
 
 Grę uruchamiaj przez launcher albo `Play.cmd`, nigdy przez `bin\r3hd.exe`.
 
@@ -57,7 +57,7 @@ nieużywanych znaków Latin-1 (np. ą w ÿ, ł w î), złożone z elementów tej
 
 Do zbudowania moda potrzebujesz:
 
-1. **Rayman 3 HD Recompiled** 1.5.0 z zaimportowanym pakietem gry,
+1. **Rayman 3 HD Recompiled** 1.5.0 lub nowszy z zaimportowanym pakietem gry,
 2. **polskiej wersji Rayman 3 PC** (oficjalne wydanie z polskimi tekstami) – folder z `Gamedatabin`,
 3. **Pythona 3** (np. `winget install Python.Python.3.12`) – bez dodatkowych bibliotek.
 
