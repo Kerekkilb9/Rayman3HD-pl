@@ -65,11 +65,17 @@ header small{opacity:.8}
 main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);height:calc(100vh - 44px)}
 section{overflow:auto;padding:8px 16px}
 h2{font-size:15px;margin:14px 0 4px}
-.k{display:grid;grid-template-columns:22px 190px 42px 1fr;gap:6px;align-items:center;padding:2px 0;border-bottom:1px solid #eee}
-.k.z{opacity:.45} .k code{font-size:12px} audio{height:26px;width:100%}
+.k{display:grid;grid-template-columns:22px 30px 190px 42px;gap:6px;align-items:center;padding:2px 0;border-bottom:1px solid #eee}
+.k button{width:28px;height:22px;padding:0;cursor:pointer}.k button.gra{background:#2d3e50;color:#fff}
+.k.z{opacity:.45} .k code{font-size:12px}
 .pasek{position:sticky;top:-8px;background:#fafafa;padding:6px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:1}
+.strony{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:13px;margin:6px 0}
+.strony button{min-width:30px;height:26px;cursor:pointer;border:1px solid #bbb;background:#fff;border-radius:4px}
+.strony button.akt{background:#2d3e50;color:#fff;border-color:#2d3e50}.strony button:disabled{opacity:.4;cursor:default}
 #szukaj{flex:1;min-width:200px;font-size:15px;padding:5px}
 .d{padding:6px 0;border-bottom:1px solid #e4e4e4}
+.d .pl{font-size:14px;padding:5px;margin-top:3px;border:1px dashed #ccc;border-radius:4px;cursor:text;min-height:18px;white-space:pre-wrap}
+.d .pl.pusty{color:#999} .d .pl:hover{border-color:#2d3e50;background:#fff}
 .d .en{font-size:14px} .d b{color:#2d3e50;margin-right:8px}
 textarea{width:100%;box-sizing:border-box;font:14px/1.4 system-ui,sans-serif;padding:4px;margin-top:3px;resize:vertical;min-height:32px;border:1px solid #bbb;border-radius:4px}
 textarea.zm{border-color:#c90;background:#fffbe6}
@@ -84,7 +90,12 @@ textarea.zm{border-color:#c90;background:#fffbe6}
 <label><input type="checkbox" id="puste"> tylko nieprzetłumaczone</label></div><div id="lista"></div></section>
 </main>
 <script>
-let KW=[],W=[];let zrobione={};try{zrobione=JSON.parse(localStorage.getItem('r3pl_zrobione')||'{}')}catch(e){}
+let KW=[],W=[];const gracz=new Audio();let grajacy=null;
+function graj(k,btn){if(grajacy===btn&&!gracz.paused){gracz.pause();return}
+ if(grajacy)grajacy.className='';gracz.src=k.wav;gracz.play();grajacy=btn;btn.className='gra';btn.textContent='■'}
+gracz.onpause=gracz.onended=()=>{if(grajacy){grajacy.className='';grajacy.textContent='▶'}};
+gracz.onplay=()=>{if(grajacy)grajacy.textContent='■'};
+let zrobione={};try{zrobione=JSON.parse(localStorage.getItem('r3pl_zrobione')||'{}')}catch(e){}
 function zap(){try{localStorage.setItem('r3pl_zrobione',JSON.stringify(zrobione))}catch(e){}}
 const $=id=>document.getElementById(id);
 function rysujKwestie(){const box=$('kwestie');box.innerHTML='';const p=$('poziom').value,uk=$('ukryj').checked;let ost='';
@@ -96,8 +107,8 @@ function rysujKwestie(){const box=$('kwestie');box.innerHTML='';const p=$('pozio
   c.onchange=()=>{if(c.checked)zrobione[k.nazwa]=1;else delete zrobione[k.nazwa];zap();r.className='k'+(c.checked?' z':'')};
   const n=document.createElement('code');n.textContent=k.nazwa.slice(3);
   const t=document.createElement('span');t.textContent=k.sek+' s';
-  let a;if(k.wav){a=document.createElement('audio');a.controls=true;a.preload='none';a.src=k.wav}else{a=document.createElement('span');a.textContent='brak WAV'}
-  r.append(c,n,t,a);box.appendChild(r)}}
+  let a;if(k.wav){a=document.createElement('button');a.textContent='▶';a.title='odtwórz / zatrzymaj';a.onclick=()=>graj(k,a)}else{a=document.createElement('span');a.textContent='–';a.title='brak WAV'}
+  r.append(c,a,n,t);box.appendChild(r)}}
 function uwagi(w,tx){const s=[];const pl=tx;
  if(w.limit&&pl.length>+w.limit)s.push(['zle','za długi: '+pl.length+' / '+w.limit]);
  else s.push(['',pl.length+(w.limit?' / '+w.limit:'')+' znaków']);
@@ -115,23 +126,43 @@ async function zapisz(w,ta,info){if(ta.value===w.pl)return;const nowy=ta.value;
  else{const s=document.createElement('span');s.className='zle';s.textContent='BŁĄD ZAPISU: '+(j.blad||r.status);info.appendChild(s)}}
 function gotowy(w){return w.pl.trim()&&!/DO ZROBIENIA/i.test(w.pl)}
 function licz(){const g=W.filter(gotowy).length;$('stan').textContent=g+' / '+W.length+' tekstów w arkuszu ma polski tekst · zapis od razu do robocze/do_przetlumaczenia.csv'}
-function rysujListe(){const q=$('szukaj').value.trim().toLowerCase(),kat=$('kat').value,pu=$('puste').checked,box=$('lista');box.innerHTML='';let n=0;
- for(const w of W){if(kat&&!(kat==='film'?w.kat.startsWith('film'):w.kat===kat))continue;if(pu&&gotowy(w))continue;
-  if(q&&!(w.a.toLowerCase()===q||w.en.toLowerCase().includes(q)||w.pl.toLowerCase().includes(q)))continue;
-  if(++n>300){const m=document.createElement('p');m.textContent='… pokazano 300 pierwszych - zawęź wyszukiwanie';box.appendChild(m);break}
+const NA_STRONE=150;let strona=1;try{strona=+localStorage.getItem('r3pl_strona')||1}catch(e){}
+function przefiltruj(){const q=$('szukaj').value.trim().toLowerCase(),kat=$('kat').value,pu=$('puste').checked;
+ return W.filter(w=>!(kat&&!(kat==='film'?w.kat.startsWith('film'):w.kat===kat))&&!(pu&&gotowy(w))&&
+  !(q&&!(w.a.toLowerCase()===q||w.en.toLowerCase().includes(q)||w.pl.toLowerCase().includes(q))))}
+function pager(n,ile){const p=document.createElement('div');p.className='strony';
+ const btn=(t,nr,akt,dis)=>{const b=document.createElement('button');b.textContent=t;if(akt)b.className='akt';b.disabled=!!dis;
+  b.onclick=()=>{strona=nr;try{localStorage.setItem('r3pl_strona',strona)}catch(e){}rysujListe();$('lista').parentElement.scrollTop=0};p.appendChild(b)};
+ btn('‹',strona-1,0,strona<=1);for(let i=1;i<=ile;i++)btn(String(i),i,i===strona);btn('›',strona+1,0,strona>=ile);
+ const s=document.createElement('span');s.textContent=' strona '+strona+' z '+ile+' · teksty '+((strona-1)*NA_STRONE+1)+'–'+Math.min(strona*NA_STRONE,n)+' z '+n;p.appendChild(s);return p}
+function rysujListe(){const box=$('lista');box.innerHTML='';const lista=przefiltruj(),ile=Math.max(1,Math.ceil(lista.length/NA_STRONE));
+ if(strona>ile)strona=ile;if(strona<1)strona=1;box.appendChild(pager(lista.length,ile));
+ for(const w of lista.slice((strona-1)*NA_STRONE,strona*NA_STRONE)){
   const d=document.createElement('div');d.className='d';
   const e=document.createElement('div');e.className='en';const b=document.createElement('b');b.textContent=w.a;e.append(b,document.createTextNode(w.en));
-  const ta=document.createElement('textarea');ta.value=w.pl;ta.spellcheck=true;ta.lang='pl';
+  const pl=document.createElement('div');pokazPl(pl,w);
   const info=document.createElement('div');info.className='inf';rysujInfo(info,w,w.pl);
-  ta.oninput=()=>{ta.className=ta.value!==w.pl?'zm':'';rysujInfo(info,w,ta.value)};
-  ta.onblur=()=>zapisz(w,ta,info);ta.onkeydown=ev=>{if(ev.key==='Enter'&&ev.ctrlKey){ev.preventDefault();zapisz(w,ta,info)}};
-  d.append(e,ta,info);box.appendChild(d)}}
+  pl.onclick=()=>edytuj(w,d,pl,info);d.append(e,pl,info);box.appendChild(d)}
+ box.appendChild(pager(lista.length,ile))}
+function pokazPl(el,w){el.className='pl'+(w.pl?'':' pusty');el.textContent=w.pl||'kliknij, aby wpisać tłumaczenie'}
+// jedno pole edycji naraz: kliknięty tekst zamienia się w pole, po wyjściu z pola zapis i powrót do zwykłego tekstu
+function edytuj(w,d,pl,info){const ta=document.createElement('textarea');ta.value=w.pl;ta.spellcheck=true;ta.lang='pl';
+ ta.rows=Math.max(2,Math.ceil((w.en.length+20)/90));pl.replaceWith(ta);ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
+ let tInfo,dalej=0;
+ ta.oninput=()=>{const zm=ta.value!==w.pl?'zm':'';if(ta.className!==zm)ta.className=zm;
+  clearTimeout(tInfo);tInfo=setTimeout(()=>rysujInfo(info,w,ta.value),250)};
+ ta.onkeydown=ev=>{if((ev.key==='Enter'&&ev.ctrlKey)||(ev.key==='Tab'&&!ev.shiftKey)){ev.preventDefault();dalej=1;ta.blur()}
+  else if(ev.key==='Escape'){ta.value=w.pl;ta.blur()}};
+ ta.onblur=async()=>{clearTimeout(tInfo);rysujInfo(info,w,ta.value);await zapisz(w,ta,info);pokazPl(pl,w);ta.replaceWith(pl);
+  if(dalej){const nast=d.nextElementSibling&&d.nextElementSibling.querySelector('.pl');if(nast)nast.click()}}}
 window.onbeforeunload=e=>{if(document.querySelector('textarea.zm')){e.preventDefault();return''}};
+
 fetch('/api/dane').then(r=>r.json()).then(j=>{KW=j.kwestie;W=j.wiersze;
  [...new Set(KW.map(k=>k.poziom))].forEach(p=>{const o=document.createElement('option');o.textContent=p;$('poziom').appendChild(o)});
  rysujKwestie();rysujListe();licz()});
 $('poziom').onchange=rysujKwestie;$('ukryj').onchange=rysujKwestie;
-let t;$('szukaj').oninput=()=>{clearTimeout(t);t=setTimeout(rysujListe,200)};$('kat').onchange=rysujListe;$('puste').onchange=rysujListe;
+const odNowa=()=>{strona=1;rysujListe()};
+let t;$('szukaj').oninput=()=>{clearTimeout(t);t=setTimeout(odNowa,200)};$('kat').onchange=odNowa;$('puste').onchange=odNowa;
 </script></body></html>'''
 
 
