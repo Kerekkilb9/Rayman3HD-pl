@@ -48,8 +48,9 @@ def dane():
     _, wiersze = czytaj_arkusz()
     kw = json.load(open(KWESTIE, encoding='utf-8')) if os.path.exists(KWESTIE) else []
     for k in kw:
-        if 'wav' in k:
-            k['wav'] = '/' + k['wav']
+        for pole in ('wav', 'wav_en'):
+            if pole in k:
+                k[pole] = '/' + k[pole]
     return {'kwestie': kw, 'wiersze': [
         {'klucz': w['klucz'], 'a': w['miejsce'] if w['typ'] == 'text' else w['kategoria'].replace('film_', 'film ')
          + ' ' + w['miejsce'], 'kat': w['kategoria'], 'en': w['angielski'], 'pl': w['polski'],
@@ -65,8 +66,8 @@ header small{opacity:.8}
 main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);height:calc(100vh - 44px)}
 section{overflow:auto;padding:8px 16px}
 h2{font-size:15px;margin:14px 0 4px}
-.k{display:grid;grid-template-columns:22px 30px 190px 42px;gap:6px;align-items:center;padding:2px 0;border-bottom:1px solid #eee}
-.k button{width:28px;height:22px;padding:0;cursor:pointer}.k button.gra{background:#2d3e50;color:#fff}
+.k{display:grid;grid-template-columns:22px 50px 50px 190px 42px;gap:6px;align-items:center;padding:2px 0;border-bottom:1px solid #eee}
+.k button{width:48px;height:22px;padding:0;cursor:pointer;font-size:12px}.k button.gra{background:#2d3e50;color:#fff}
 .k.z{opacity:.45} .k code{font-size:12px}
 .pasek{position:sticky;top:-8px;background:#fafafa;padding:6px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:1}
 .strony{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:13px;margin:6px 0}
@@ -91,10 +92,12 @@ textarea.zm{border-color:#c90;background:#fffbe6}
 </main>
 <script>
 let KW=[],W=[];const gracz=new Audio();let grajacy=null;
-function graj(k,btn){if(grajacy===btn&&!gracz.paused){gracz.pause();return}
- if(grajacy)grajacy.className='';gracz.src=k.wav;gracz.play();grajacy=btn;btn.className='gra';btn.textContent='■'}
-gracz.onpause=gracz.onended=()=>{if(grajacy){grajacy.className='';grajacy.textContent='▶'}};
-gracz.onplay=()=>{if(grajacy)grajacy.textContent='■'};
+function graj(src,btn){if(grajacy===btn&&!gracz.paused){gracz.pause();return}
+ if(grajacy){grajacy.className='';grajacy.textContent=grajacy.dataset.et}gracz.src=src;gracz.play();grajacy=btn;btn.className='gra';btn.textContent='■ '+btn.dataset.j}
+gracz.onpause=gracz.onended=()=>{if(grajacy){grajacy.className='';grajacy.textContent=grajacy.dataset.et}};
+function przycisk(src,j){if(!src){const s=document.createElement('span');s.textContent='–';s.title='brak nagrania '+j;return s}
+ const b=document.createElement('button');b.dataset.j=j;b.dataset.et='▶ '+j;b.textContent=b.dataset.et;
+ b.title=(j==='PL'?'polskie nagranie (PC)':'angielskie nagranie (HD)')+' - odtwórz / zatrzymaj';b.onclick=()=>graj(src,b);return b}
 let zrobione={};try{zrobione=JSON.parse(localStorage.getItem('r3pl_zrobione')||'{}')}catch(e){}
 function zap(){try{localStorage.setItem('r3pl_zrobione',JSON.stringify(zrobione))}catch(e){}}
 const $=id=>document.getElementById(id);
@@ -106,9 +109,8 @@ function rysujKwestie(){const box=$('kwestie');box.innerHTML='';const p=$('pozio
   const c=document.createElement('input');c.type='checkbox';c.checked=!!zrobione[k.nazwa];c.title='przepisane';
   c.onchange=()=>{if(c.checked)zrobione[k.nazwa]=1;else delete zrobione[k.nazwa];zap();r.className='k'+(c.checked?' z':'')};
   const n=document.createElement('code');n.textContent=k.nazwa.slice(3);
-  const t=document.createElement('span');t.textContent=k.sek+' s';
-  let a;if(k.wav){a=document.createElement('button');a.textContent='▶';a.title='odtwórz / zatrzymaj';a.onclick=()=>graj(k,a)}else{a=document.createElement('span');a.textContent='–';a.title='brak WAV'}
-  r.append(c,a,n,t);box.appendChild(r)}}
+  const t=document.createElement('span');t.textContent=k.sek?k.sek+' s':'';
+  r.append(c,przycisk(k.wav,'PL'),przycisk(k.wav_en,'EN'),n,t);box.appendChild(r)}}
 function uwagi(w,tx){const s=[];const pl=tx;
  if(w.limit&&pl.length>+w.limit)s.push(['zle','za długi: '+pl.length+' / '+w.limit]);
  else s.push(['',pl.length+(w.limit?' / '+w.limit:'')+' znaków']);
@@ -185,9 +187,9 @@ class Obsluga(http.server.BaseHTTPRequestHandler):
         if sciezka == '/api/dane':
             return self.wyslij(200, json.dumps(dane(), ensure_ascii=False).encode('utf-8'),
                                'application/json; charset=utf-8')
-        m = re.fullmatch(r'/wav/([A-Za-z0-9_]+)/([A-Za-z0-9_]+\.wav)', sciezka)
+        m = re.fullmatch(r'/(wav|wav_en)/([A-Za-z0-9_]+)/([A-Za-z0-9_]+\.wav)', sciezka)
         if m:
-            p = os.path.join(WAV, m.group(1), m.group(2))
+            p = os.path.join(os.path.dirname(WAV), m.group(1), m.group(2), m.group(3))
             if os.path.isfile(p):
                 return self.wyslij(200, open(p, 'rb').read(), 'audio/wav')
         self.wyslij(404, b'brak', 'text/plain')

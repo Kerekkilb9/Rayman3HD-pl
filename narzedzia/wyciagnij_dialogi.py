@@ -28,24 +28,25 @@ WYJSCIE = os.path.join(projekt.KATALOG, 'prywatne', 'dialogi_pl')
 
 
 # ------------------------------------------------------------------ Hxaudio (.hxc, little-endian)
-def czytaj_indeks(d):
-    """Indeks banku: lista obiektów (klasa, id, offset, rozmiar, linki, języki)."""
-    io = struct.unpack_from('<I', d, 0)[0]
-    if d[io:io + 4] != b'INDX':
+def czytaj_indeks(d, e='<'):
+    """Indeks banku: lista obiektów (klasa, id, offset, rozmiar, linki, języki).
+    e='<' dla PC (.hxc), '>' dla Xbox 360 (.hxx, wersja HD)."""
+    io = struct.unpack_from(e + 'I', d, 0)[0]
+    if d[io:io + 4] not in (b'INDX', b'XDNI'):
         raise ValueError('brak indeksu INDX')
-    _, n = struct.unpack_from('<II', d, io + 4)
+    _, n = struct.unpack_from(e + 'II', d, io + 4)
     p = io + 12
     obiekty = []
     for _ in range(n):
-        dl = struct.unpack_from('<I', d, p)[0]; p += 4
+        dl = struct.unpack_from(e + 'I', d, p)[0]; p += 4
         klasa = d[p:p + dl].decode('ascii'); p += dl
         oid = d[p:p + 8]; p += 8
-        off, size, _unk, nl = struct.unpack_from('<IIII', d, p); p += 16
+        off, size, _unk, nl = struct.unpack_from(e + 'IIII', d, p); p += 16
         p += 8 * nl
-        nj = struct.unpack_from('<I', d, p)[0]; p += 4
+        nj = struct.unpack_from(e + 'I', d, p)[0]; p += 4
         jezyki = {}
         for _ in range(nj):
-            kod = d[p:p + 4][::-1].decode('ascii', 'replace').strip()
+            kod = (d[p:p + 4][::-1] if e == '<' else d[p:p + 4]).decode('ascii', 'replace').strip()
             jezyki[kod] = d[p + 8:p + 16]
             p += 16
         obiekty.append({'klasa': klasa, 'id': oid, 'off': off, 'size': size, 'jezyki': jezyki})
@@ -107,6 +108,25 @@ def znajdz_kwestie(folder_dzwieku, jezyk):
             uuid = '%08x-%08x' % struct.unpack('<II', o['jezyki'][jezyk])    # tak vgmstream podaje id nagrania
             kwestie[nazwa] = {'nazwa': nazwa, 'bank': os.path.basename(plik), 'fmt': ch[b'fmt '], 'zrodlo': zrodlo,
                               'uuid': uuid}
+    return kwestie
+
+
+def znajdz_kwestie_hd(folder_hd, jezyk='en'):
+    """Kwestie dialogowe z banków wersji HD (.hxx): nazwa -> bank i id nagrania angielskiego dla vgmstream."""
+    kwestie = {}
+    for plik in sorted(glob.glob(os.path.join(folder_hd, '*.hxx')) + glob.glob(os.path.join(folder_hd, '*.HXX'))):
+        d = open(plik, 'rb').read()
+        try:
+            obiekty = czytaj_indeks(d, '>')
+        except (ValueError, struct.error):
+            continue
+        for o in obiekty:
+            if not o['klasa'].endswith('WavResData') or jezyk not in o['jezyki']:
+                continue
+            m = re.search(rb'(VD_[A-Za-z0-9_]+)', d[o['off']:o['off'] + o['size']])
+            if m and m.group(1).decode() not in kwestie:
+                kwestie[m.group(1).decode()] = {'bank': os.path.basename(plik),
+                                               'uuid': '%08x-%08x' % struct.unpack('>II', o['jezyki'][jezyk])}
     return kwestie
 
 
@@ -222,7 +242,7 @@ def wybierz(podutw, nazwa, jezyk, uuid=None):
     return None
 
 
-def konwertuj_bank(vgm, bank, kwestie_banku, wav, jezyk, diag):
+def konwertuj_bank(vgm, bank, kwestie_banku, wav, jezyk, diag, prefiks='wav'):
     podutw = podutwory(vgm, bank, diag)
     wynik = {}
     for k in kwestie_banku:
@@ -238,7 +258,7 @@ def konwertuj_bank(vgm, bank, kwestie_banku, wav, jezyk, diag):
             if r.returncode != 0 or not os.path.exists(cel) or os.path.getsize(cel) <= 44:
                 diag.append(f'  błąd {k["nazwa"]} (podutwór {n}): {(r.stderr or r.stdout).strip()[-300:]}')
                 continue
-        wynik[k['nazwa']] = f"wav/{k['poziom']}/{k['nazwa']}.wav"
+        wynik[k['nazwa']] = f"{prefiks}/{k['poziom']}/{k['nazwa']}.wav"
     return wynik
 
 
@@ -319,10 +339,10 @@ def strona(kwestie, cel):
 
 
 # ------------------------------------------------------------------ main
-def sciezka_pc_z_pliku():
+def sciezka_z_pliku(zmienna='PC'):
     p = os.path.join(projekt.KATALOG, 'sciezki.cmd')
     if os.path.exists(p):
-        m = re.search(r'set "PC=(.*)"', open(p, encoding='utf-8', errors='replace').read())
+        m = re.search(r'set "' + zmienna + r'=(.*)"', open(p, encoding='utf-8', errors='replace').read())
         if m:
             return m.group(1).strip()
     return None
@@ -330,7 +350,9 @@ def sciezka_pc_z_pliku():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--pc', default=sciezka_pc_z_pliku(), help='folder polskiej wersji Rayman 3 PC (domyślnie z sciezki.cmd)')
+    ap.add_argument('--pc', default=sciezka_z_pliku('PC'), help='folder polskiej wersji Rayman 3 PC (domyślnie z sciezki.cmd)')
+    ap.add_argument('--port', default=sciezka_z_pliku('PORT'),
+                    help='folder Rayman 3 HD Recompiled - z niego angielskie nagrania (domyślnie z sciezki.cmd)')
     ap.add_argument('--vgmstream', default=None, help='ścieżka do vgmstream-cli(.exe)')
     ap.add_argument('--jezyk', default='en', help='slot językowy z polskim dubbingiem (domyślnie en)')
     a = ap.parse_args()
@@ -385,12 +407,52 @@ def main():
             for b in sorted(diagi):
                 f.write('\n'.join(diagi[b]) + '\n')
         print(f'Przekonwertowano: {len(gotowe)} / {len(lista)}  (szczegóły: {projekt.wzgledna(plik_diag)})')
+
+        # angielskie nagrania tych samych kwestii z wersji HD (te same nazwy VD_...)
+        folder_hd = None
+        if a.port:
+            for root, dirs, files in os.walk(os.path.join(a.port, 'data')):
+                if os.path.basename(root).lower() == 'sound' and any(f.lower().endswith('.hxx') for f in files):
+                    folder_hd = root
+                    break
+        if folder_hd:
+            print('Angielskie nagrania z wersji HD...')
+            hd = znajdz_kwestie_hd(folder_hd)
+            po_nazwie = {k['nazwa']: k for k in lista}
+            for nazwa, v in hd.items():         # kwestie, których nie ma w wersji PC, też dostają wiersz
+                if nazwa not in po_nazwie:
+                    k = {'nazwa': nazwa, 'poziom': poziom_kwestii(nazwa), 'bank': '', 'sek': 0}
+                    lista.append(k); po_nazwie[nazwa] = k
+            banki_hd = {}
+            for nazwa, v in hd.items():
+                k = po_nazwie[nazwa]
+                banki_hd.setdefault(v['bank'], []).append({'nazwa': nazwa, 'poziom': k['poziom'], 'uuid': v['uuid']})
+            diagi_hd = {b: [] for b in banki_hd}
+            gotowe_en = {}
+            with concurrent.futures.ThreadPoolExecutor(4) as ex:
+                prace = [ex.submit(konwertuj_bank, vgm, os.path.join(folder_hd, b), ks,
+                                   os.path.join(WYJSCIE, 'wav_en'), 'en', diagi_hd[b], 'wav_en')
+                         for b, ks in banki_hd.items()]
+                for f in concurrent.futures.as_completed(prace):
+                    gotowe_en.update(f.result())
+            for k in lista:
+                if k['nazwa'] in gotowe_en:
+                    k['wav_en'] = gotowe_en[k['nazwa']]
+            with open(plik_diag, 'a', encoding='utf-8') as f:
+                f.write('\n#### HD (angielski)\n')
+                for b in sorted(diagi_hd):
+                    f.write('\n'.join(diagi_hd[b]) + '\n')
+            lista.sort(key=lambda k: (k['poziom'] in ('GENE', 'INNE'), k['poziom'], k['nazwa']))
+            print(f'Angielskich nagrań: {len(gotowe_en)} / {len(hd)}')
+        else:
+            print('Nie znaleziono banków dźwięku wersji HD (podaj --port "folder Rayman 3 HD Recompiled") - '
+                  'bez angielskich nagrań.')
     else:
         print('Nie znaleziono vgmstream-cli - strona powstanie bez odtwarzacza. Pobierz vgmstream-win64.zip z\n'
               'https://vgmstream.org i rozpakuj do prywatne\\vgmstream\\, potem uruchom skrypt ponownie.')
 
     for k in lista:
-        k.pop('surowy'); k.pop('uuid', None)
+        k.pop('surowy', None); k.pop('uuid', None)
     with open(os.path.join(WYJSCIE, 'kwestie.json'), 'w', encoding='utf-8') as f:   # dla narzedzia/edytor.py
         json.dump(lista, f, ensure_ascii=False)
     cel = os.path.join(WYJSCIE, 'odsluch.html')
