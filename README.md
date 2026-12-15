@@ -1,7 +1,7 @@
 # Rayman 3 HD Recompiled – polska wersja
 
 <!-- ODZNAKA -->
-![Tłumaczenie 92.9%](postep/odznaka.svg)
+![Tłumaczenie 93.8%](postep/odznaka.svg)
 <!-- /ODZNAKA -->
 
 Nieoficjalne spolszczenie do [Rayman 3 HD Recompiled](https://github.com/MysteriousAeon/rayman3-hd-recompiled)
@@ -27,9 +27,9 @@ Procent liczony od liczby znaków angielskiego oryginału (dłuższe teksty waż
 |---|---|---|
 | Teksty z polskiej wersji PC | ![100.0%](postep/pc.svg) | 289&nbsp;/&nbsp;289 |
 | Teksty dodane w HD | ![100.0%](postep/hd.svg) | 135&nbsp;/&nbsp;135 |
-| Dialogi w grze | ![88.5%](postep/dialogi.svg) | 581&nbsp;/&nbsp;670 |
+| Dialogi w grze | ![90.0%](postep/dialogi.svg) | 592&nbsp;/&nbsp;670 |
 | Napisy do filmików | ![100.0%](postep/filmy.svg) | 69&nbsp;/&nbsp;69 |
-| **Razem** | ![92.9%](postep/razem.svg) | **1074&nbsp;/&nbsp;1163** |
+| **Razem** | ![93.8%](postep/razem.svg) | **1085&nbsp;/&nbsp;1163** |
 <!-- /POSTEP -->
 
 Mod nie jest gotowy ale na etapie pełnej grywalności.
