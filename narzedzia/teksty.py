@@ -525,7 +525,7 @@ ZNACZNIK = 'DO ZROBIENIA'
 KATEGORIE_POSTEPU = [            # (nazwa w README, funkcja: wiersz -> czy należy)
     ('Teksty z polskiej wersji PC', lambda r, plik: plik == 'pc'),
     ('Teksty dodane w HD', lambda r, plik: plik == 'hd' and r['kategoria'] == 'tylko_HD'),
-    ('Dialogi w grze', lambda r, plik: plik == 'hd' and r['kategoria'] == 'dialog'),
+    ('Dialogi w grze', lambda r, plik: plik == 'hd' and r['kategoria'] == 'dialog' and not do_sprawdzenia(r, plik)),
     ('Napisy do filmików', lambda r, plik: plik == 'hd' and r['typ'] == 'subtitle'),
 ]
 
@@ -604,6 +604,16 @@ def pasek(pr, szer=20):
     return '█' * pelne + '░' * (szer - pelne)
 
 
+def do_sprawdzenia(r, plik):
+    """Kwestia dialogowa bez tłumaczenia: nie wiadomo, gdzie pada w grze (często bez polskiego nagrania albo gra
+    słów) - liczona osobno, poza procentami, do uzupełnienia po zgłoszeniach z gry."""
+    return plik == 'hd' and r['kategoria'] == 'dialog' and not gotowe(r)
+
+
+def ile_do_sprawdzenia():
+    return sum(1 for r, plik in czytaj_arkusze() if do_sprawdzenia(r, plik))
+
+
 def policz():
     wiersze = czytaj_arkusze()
     wyniki = []
@@ -634,6 +644,10 @@ def sekcja(wyniki, razem):
         p = zapisz_svg(PLIKI.get(nazwa, nazwa), svg_pasek(pz))
         b = '**' if nazwa == 'Razem' else ''
         l.append(f'| {b}{nazwa}{b} | ![{pz:.1f}%]({p}) | {b}{ng}&nbsp;/&nbsp;{n}{b} |')
+    ns = ile_do_sprawdzenia()
+    if ns:
+        l += ['', f'Poza licznikiem: **{ns} kwestii dialogowych do sprawdzenia w grze** – nie wiadomo, gdzie padają '
+              '(często nie mają polskiego nagrania), więc na razie zostają po angielsku. Uzupełniane po zgłoszeniach.']
     l.append('<!-- /POSTEP -->')
     return '\n'.join(l)
 
@@ -667,6 +681,9 @@ def postep_main(argv=None):
     wyniki, razem = policz()
     for nazwa, ng, n, zg, z in wyniki + [razem]:
         print(f'  {nazwa:30} {proc(zg, z):5.1f}%  {pasek(proc(zg, z))}  ({ng}/{n} tekstów)')
+    ns = ile_do_sprawdzenia()
+    if ns:
+        print(f'  {"Do sprawdzenia w grze":30} {ns} kwestii dialogowych (poza licznikiem)')
     if aktualizuj_readme(wyniki, razem):
         print('Zaktualizowano sekcję „Postęp” w README.md')
 

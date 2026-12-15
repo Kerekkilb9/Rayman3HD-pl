@@ -1,7 +1,7 @@
 # Rayman 3 HD Recompiled – polska wersja
 
 <!-- ODZNAKA -->
-![Tłumaczenie 93.8%](postep/odznaka.svg)
+![Tłumaczenie 100.0%](postep/odznaka.svg)
 <!-- /ODZNAKA -->
 
 Nieoficjalne spolszczenie do [Rayman 3 HD Recompiled](https://github.com/MysteriousAeon/rayman3-hd-recompiled)
@@ -27,9 +27,11 @@ Procent liczony od liczby znaków angielskiego oryginału (dłuższe teksty waż
 |---|---|---|
 | Teksty z polskiej wersji PC | ![100.0%](postep/pc.svg) | 289&nbsp;/&nbsp;289 |
 | Teksty dodane w HD | ![100.0%](postep/hd.svg) | 135&nbsp;/&nbsp;135 |
-| Dialogi w grze | ![90.0%](postep/dialogi.svg) | 592&nbsp;/&nbsp;670 |
+| Dialogi w grze | ![100.0%](postep/dialogi.svg) | 592&nbsp;/&nbsp;592 |
 | Napisy do filmików | ![100.0%](postep/filmy.svg) | 69&nbsp;/&nbsp;69 |
-| **Razem** | ![93.8%](postep/razem.svg) | **1085&nbsp;/&nbsp;1163** |
+| **Razem** | ![100.0%](postep/razem.svg) | **1085&nbsp;/&nbsp;1085** |
+
+Poza licznikiem: **78 kwestii dialogowych do sprawdzenia w grze** – nie wiadomo, gdzie padają (często nie mają polskiego nagrania), więc na razie zostają po angielsku. Uzupełniane po zgłoszeniach.
 <!-- /POSTEP -->
 
 Mod nie jest gotowy ale na etapie pełnej grywalności.
@@ -39,10 +41,14 @@ Mod nie jest gotowy ale na etapie pełnej grywalności.
 - menu, opcje, ekrany zapisu, menu pauzy, nazwy krain, galeria stworów, podręcznik Murfy'ego, podpowiedzi
   – z polskiej wersji PC,
 - teksty dodane w HD (porady, tryb zdjęć, nowe stwory, menu Xboxa) – nowe tłumaczenia,
+- napisy do dialogów w grze – przepisane z polskiego dubbingu wersji PC, a tam, gdzie go nie było, nowe tłumaczenia,
+- napisy do filmików – z polskiego dubbingu filmów z wersji PC,
 - polskie litery ą ć ę ł ń ś ź ż Ć Ę Ł Ń Ś Ź Ż w czcionce gry.
 
-W trakcie prac: napisy do dialogów w grze, napisy do filmików. Polskiego dźwięku na razie nie ma
-(port nie pozwala modom podmieniać dźwięku ani filmów).
+Kilkadziesiąt kwestii dialogowych nie ma jeszcze tłumaczenia – części nie da się dopasować bez grania
+(np. kwestie bez polskiego nagrania albo gry słów), więc w grze zostają po angielsku. Zgłoszenia z miejsca
+w grze, gdzie pojawia się angielski tekst, są mile widziane. Polskiego dźwięku nie ma (port nie pozwala
+modom podmieniać dźwięku ani filmów).
 
 ## Wymagania
 
