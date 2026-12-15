@@ -63,7 +63,7 @@ Kroki 2–3 powtarzasz tak często, jak chcesz; kroki 4–5 – gdy chcesz zapis
 | `narzedzia\dopasuj_pl.py` | sam – tylko po zmianie `poprawki_dopasowania.txt`, żeby obejrzeć `robocze/podglad_dopasowania.txt` | dopasowuje teksty z PC do HD |
 | `narzedzia\przygotuj_do_tlumaczenia.py` | sam – raczej nigdy (robi to `zbuduj.cmd`) | odtwarza arkusze robocze, **zachowując wszystko, co wpisałeś** |
 | `py narzedzia\edytor.py` | gdy tłumaczysz | edytor w przeglądarce: pole na polski tekst pod angielskim, licznik znaków i ostrzeżenia, zapis od razu do `robocze/do_przetlumaczenia.csv`; po lewej odsłuch polskich dialogów. Nie edytuj w tym czasie arkusza w Notepad++. Zamykasz Ctrl+C |
-| `py narzedzia\wyciagnij_dialogi.py` | raz (i po zmianie wersji PC) | wyciąga polskie nagrania dialogów z wersji PC do `prywatne/dialogi_pl/` (potrzebny vgmstream w `prywatne/vgmstream/`) |
+| `py narzedzia\wyciagnij_dialogi.py` | raz (i po zmianie wersji PC) | wyciąga polskie nagrania dialogów z wersji PC do `prywatne/dialogi_pl/` (polskie: vgmstream w `prywatne/vgmstream/`; angielskie z HD: FFmpeg w `prywatne/ffmpeg/` albo w PATH) |
 | `narzedzia\zbuduj_mod_pl.py` | sam – gdy zmieniłeś tylko tłumaczenia i chcesz szybciej | samo budowanie moda |
 
 Samo budowanie bez pozostałych kroków:

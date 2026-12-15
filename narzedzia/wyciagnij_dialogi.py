@@ -20,7 +20,7 @@ prywatne\\vgmstream\\ (tak, żeby był plik prywatne\\vgmstream\\vgmstream-cli.e
     py narzedzia\\wyciagnij_dialogi.py
     py narzedzia\\wyciagnij_dialogi.py --pc "C:\\Games\\prok\\Rayman 3 PC" --vgmstream "C:\\narzedzia\\vgmstream-cli.exe"
 """
-import argparse, concurrent.futures, csv, glob, html, json, os, re, shutil, struct, subprocess, sys
+import argparse, concurrent.futures, csv, glob, html, json, os, re, shutil, struct, subprocess, sys, wave
 import projekt
 
 sys.dont_write_bytecode = True
@@ -120,14 +120,63 @@ def znajdz_kwestie_hd(folder_hd, jezyk='en'):
             obiekty = czytaj_indeks(d, '>')
         except (ValueError, struct.error):
             continue
+        po_id = {o['id']: o for o in obiekty}
         for o in obiekty:
             if not o['klasa'].endswith('WavResData') or jezyk not in o['jezyki']:
                 continue
             m = re.search(rb'(VD_[A-Za-z0-9_]+)', d[o['off']:o['off'] + o['size']])
             if m and m.group(1).decode() not in kwestie:
+                wid = o['jezyki'][jezyk]
                 kwestie[m.group(1).decode()] = {'bank': os.path.basename(plik),
-                                               'uuid': '%08x-%08x' % struct.unpack('>II', o['jezyki'][jezyk])}
+                                               'uuid': '%08x-%08x' % struct.unpack('>II', wid),
+                                               'strumien': strumien_xma(d, po_id.get(wid))}
     return kwestie
+
+
+def strumien_xma(d, o):
+    """Położenie nagrania XMA w STREAM.H0x: (plik, offset, rozmiar) albo None (nagranie w innym miejscu)."""
+    if not o or 'Stream' not in o['klasa']:
+        return None
+    ob = d[o['off']:o['off'] + o['size']]
+    dl = struct.unpack_from('>I', ob, 0)[0]
+    offset, rozmiar = struct.unpack_from('>II', ob, 4 + dl + 8)
+    m = re.search(rb'STREAM\.H\d\d', ob)
+    return (m.group(0).decode(), offset, rozmiar) if m else None
+
+
+def znajdz_ffmpeg(podany):
+    for p in ([podany] if podany else []) + [
+            os.path.join(projekt.KATALOG, 'prywatne', 'ffmpeg', 'ffmpeg.exe'),
+            os.path.join(projekt.KATALOG, 'prywatne', 'ffmpeg', 'bin', 'ffmpeg.exe'),
+            shutil.which('ffmpeg'), shutil.which('ffmpeg.exe')]:
+        if p and os.path.isfile(p) and (os.name == 'nt' or not p.lower().endswith('.exe')):
+            return p
+    return None
+
+
+def dekoduj_xma(ffmpeg, folder_hd, strumien, cel):
+    """Nagranie XMA z wersji HD -> WAV przez FFmpeg (opakowane w nagłówek XMA2; mono, 22050 Hz)."""
+    nazwa, offset, rozmiar = strumien
+    with open(plik_danych(folder_hd, nazwa), 'rb') as f:
+        f.seek(offset)
+        dane = f.read(rozmiar)
+    ramki = sum(dane[i] >> 2 for i in range(0, len(dane), 2048))      # nagłówek pakietu XMA: liczba ramek
+    probki = ramki * 512
+    if os.path.exists(cel) and os.path.getsize(cel) > 44:
+        try:                                # gotowy plik zostaje, chyba że jest ucięty (np. stary z vgmstream)
+            with wave.open(cel) as w:
+                if w.getnframes() >= 0.9 * probki:
+                    return True, ''
+        except (wave.Error, EOFError):
+            pass
+    ext = struct.pack('<HIIIIIIIBBH', 1, 4, probki, 0x10000, 0, probki, 0, 0, 0, 4, 1)
+    fmt = struct.pack('<HHIIHHH', 0x166, 1, 22050, 44100, 2048, 16, len(ext)) + ext
+    tresc = b'WAVE' + b'fmt ' + struct.pack('<I', len(fmt)) + fmt + b'data' + struct.pack('<I', len(dane)) + dane
+    os.makedirs(os.path.dirname(cel), exist_ok=True)
+    r = subprocess.run([ffmpeg, '-hide_banner', '-loglevel', 'error', '-y', '-f', 'wav', '-i', 'pipe:0',
+                        '-ac', '1', cel], input=b'RIFF' + struct.pack('<I', len(tresc)) + tresc, capture_output=True)
+    ok = r.returncode == 0 and os.path.exists(cel) and os.path.getsize(cel) > 44
+    return ok, r.stderr.decode('utf-8', 'replace')[-300:]
 
 
 def plik_danych(folder_dzwieku, nazwa):
@@ -164,7 +213,7 @@ def znajdz_vgmstream(podany):
             os.path.join(projekt.KATALOG, 'prywatne', 'vgmstream', 'vgmstream-cli.exe'),
             os.path.join(projekt.KATALOG, 'prywatne', 'vgmstream', 'vgmstream-cli'),
             shutil.which('vgmstream-cli'), shutil.which('vgmstream-cli.exe')]:
-        if p and os.path.isfile(p):
+        if p and os.path.isfile(p) and (os.name == 'nt' or not p.lower().endswith('.exe')):
             return p
     return None
 
@@ -354,6 +403,7 @@ def main():
     ap.add_argument('--port', default=sciezka_z_pliku('PORT'),
                     help='folder Rayman 3 HD Recompiled - z niego angielskie nagrania (domyślnie z sciezki.cmd)')
     ap.add_argument('--vgmstream', default=None, help='ścieżka do vgmstream-cli(.exe)')
+    ap.add_argument('--ffmpeg', default=None, help='ścieżka do ffmpeg(.exe) - do angielskich nagrań z HD (XMA)')
     ap.add_argument('--jezyk', default='en', help='slot językowy z polskim dubbingiem (domyślnie en)')
     a = ap.parse_args()
     if not a.pc:
@@ -387,69 +437,81 @@ def main():
     print(f'Zapisano nagrania (Ubisoft ADPCM) do {projekt.wzgledna(surowe)}')
 
     vgm = znajdz_vgmstream(a.vgmstream)
+    ffmpeg = znajdz_ffmpeg(a.ffmpeg)
+    plik_diag = os.path.join(WYJSCIE, 'vgmstream_diag.txt')
+    diag_txt = []
+    wav = os.path.join(WYJSCIE, 'wav')
     if vgm:
-        print(f'Konwersja do WAV przez vgmstream ({vgm}) - może potrwać kilka minut...')
+        print(f'Polskie nagrania -> WAV przez vgmstream ({vgm})...')
         banki = {}
         for k in lista:
             banki.setdefault(k['bank'], []).append(k)
         diagi = {b: [] for b in banki}
-        gotowe = {}
         with concurrent.futures.ThreadPoolExecutor(4) as ex:
             prace = [ex.submit(konwertuj_bank, vgm, os.path.join(dzwiek, b), ks, wav, a.jezyk, diagi[b])
                      for b, ks in banki.items()]
             for f in concurrent.futures.as_completed(prace):
-                gotowe.update(f.result())
-        for k in lista:
-            if k['nazwa'] in gotowe:
-                k['wav'] = gotowe[k['nazwa']]
-        plik_diag = os.path.join(WYJSCIE, 'vgmstream_diag.txt')
-        with open(plik_diag, 'w', encoding='utf-8') as f:
-            for b in sorted(diagi):
-                f.write('\n'.join(diagi[b]) + '\n')
-        print(f'Przekonwertowano: {len(gotowe)} / {len(lista)}  (szczegóły: {projekt.wzgledna(plik_diag)})')
+                f.result()
+        for b in sorted(diagi):
+            diag_txt += diagi[b]
+    for k in lista:                         # gotowe pliki (także z poprzednich uruchomień)
+        p = os.path.join(wav, k['poziom'], k['nazwa'] + '.wav')
+        if os.path.exists(p) and os.path.getsize(p) > 44:
+            k['wav'] = f"wav/{k['poziom']}/{k['nazwa']}.wav"
+    print(f'Polskich nagrań WAV: {sum(1 for k in lista if "wav" in k)} / {len(lista)}')
+    if not vgm and not any('wav' in k for k in lista):
+        print('Nie znaleziono vgmstream-cli - pobierz vgmstream-win64.zip z https://vgmstream.org\n'
+              'i rozpakuj do prywatne\\vgmstream\\, potem uruchom skrypt ponownie.')
 
-        # angielskie nagrania tych samych kwestii z wersji HD (te same nazwy VD_...)
-        folder_hd = None
-        if a.port:
-            for root, dirs, files in os.walk(os.path.join(a.port, 'data')):
-                if os.path.basename(root).lower() == 'sound' and any(f.lower().endswith('.hxx') for f in files):
-                    folder_hd = root
-                    break
-        if folder_hd:
-            print('Angielskie nagrania z wersji HD...')
-            hd = znajdz_kwestie_hd(folder_hd)
-            po_nazwie = {k['nazwa']: k for k in lista}
-            for nazwa, v in hd.items():         # kwestie, których nie ma w wersji PC, też dostają wiersz
-                if nazwa not in po_nazwie:
-                    k = {'nazwa': nazwa, 'poziom': poziom_kwestii(nazwa), 'bank': '', 'sek': 0}
-                    lista.append(k); po_nazwie[nazwa] = k
-            banki_hd = {}
-            for nazwa, v in hd.items():
-                k = po_nazwie[nazwa]
-                banki_hd.setdefault(v['bank'], []).append({'nazwa': nazwa, 'poziom': k['poziom'], 'uuid': v['uuid']})
-            diagi_hd = {b: [] for b in banki_hd}
-            gotowe_en = {}
+    # angielskie nagrania tych samych kwestii z wersji HD (te same nazwy VD_...)
+    folder_hd = None
+    if a.port:
+        for root, dirs, files in os.walk(os.path.join(a.port, 'data')):
+            if os.path.basename(root).lower() == 'sound' and any(f.lower().endswith('.hxx') for f in files):
+                folder_hd = root
+                break
+    if folder_hd:
+        hd = znajdz_kwestie_hd(folder_hd)
+        po_nazwie = {k['nazwa']: k for k in lista}
+        for nazwa in hd:                    # kwestie, których nie ma w wersji PC, też dostają wiersz
+            if nazwa not in po_nazwie:
+                k = {'nazwa': nazwa, 'poziom': poziom_kwestii(nazwa), 'bank': '', 'sek': 0}
+                lista.append(k); po_nazwie[nazwa] = k
+        wav_en = os.path.join(WYJSCIE, 'wav_en')
+        if ffmpeg:
+            # vgmstream dekoduje te nagrania XMA tylko do połowy - FFmpeg odczytuje je w całości
+            print(f'Angielskie nagrania z wersji HD -> WAV przez FFmpeg ({ffmpeg})...')
             with concurrent.futures.ThreadPoolExecutor(4) as ex:
-                prace = [ex.submit(konwertuj_bank, vgm, os.path.join(folder_hd, b), ks,
-                                   os.path.join(WYJSCIE, 'wav_en'), 'en', diagi_hd[b], 'wav_en')
-                         for b, ks in banki_hd.items()]
+                prace = {ex.submit(dekoduj_xma, ffmpeg, folder_hd, v['strumien'],
+                                   os.path.join(wav_en, po_nazwie[n]['poziom'], n + '.wav')): n
+                         for n, v in hd.items() if v['strumien']}
                 for f in concurrent.futures.as_completed(prace):
-                    gotowe_en.update(f.result())
-            for k in lista:
-                if k['nazwa'] in gotowe_en:
-                    k['wav_en'] = gotowe_en[k['nazwa']]
-            with open(plik_diag, 'a', encoding='utf-8') as f:
-                f.write('\n#### HD (angielski)\n')
-                for b in sorted(diagi_hd):
-                    f.write('\n'.join(diagi_hd[b]) + '\n')
-            lista.sort(key=lambda k: (k['poziom'] in ('GENE', 'INNE'), k['poziom'], k['nazwa']))
-            print(f'Angielskich nagrań: {len(gotowe_en)} / {len(hd)}')
-        else:
-            print('Nie znaleziono banków dźwięku wersji HD (podaj --port "folder Rayman 3 HD Recompiled") - '
-                  'bez angielskich nagrań.')
+                    ok, msg = f.result()
+                    if not ok:
+                        diag_txt.append(f'  ffmpeg {prace[f]}: {msg}')
+            brak = [n for n, v in hd.items() if not v['strumien']]
+            if brak:
+                diag_txt.append('  bez strumienia XMA (pominięte): ' + ', '.join(brak))
+        elif vgm:
+            print('Uwaga: brak FFmpeg - angielskie nagrania przez vgmstream będą ucięte w połowie.\n'
+                  'Pobierz FFmpeg dla Windows i rozpakuj do prywatne\\ffmpeg\\ (albo podaj --ffmpeg).')
+            banki_hd = {}
+            for n, v in hd.items():
+                banki_hd.setdefault(v['bank'], []).append({'nazwa': n, 'poziom': po_nazwie[n]['poziom'],
+                                                           'uuid': v['uuid']})
+            for b, ks in banki_hd.items():
+                konwertuj_bank(vgm, os.path.join(folder_hd, b), ks, wav_en, 'en', diag_txt, 'wav_en')
+        for k in lista:
+            p = os.path.join(wav_en, k['poziom'], k['nazwa'] + '.wav')
+            if os.path.exists(p) and os.path.getsize(p) > 44:
+                k['wav_en'] = f"wav_en/{k['poziom']}/{k['nazwa']}.wav"
+        lista.sort(key=lambda k: (k['poziom'] in ('GENE', 'INNE'), k['poziom'], k['nazwa']))
+        print(f'Angielskich nagrań WAV: {sum(1 for k in lista if "wav_en" in k)} / {len(hd)}')
     else:
-        print('Nie znaleziono vgmstream-cli - strona powstanie bez odtwarzacza. Pobierz vgmstream-win64.zip z\n'
-              'https://vgmstream.org i rozpakuj do prywatne\\vgmstream\\, potem uruchom skrypt ponownie.')
+        print('Nie znaleziono banków dźwięku wersji HD (podaj --port "folder Rayman 3 HD Recompiled") - '
+              'bez angielskich nagrań.')
+    with open(plik_diag, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(diag_txt) + '\n')
 
     for k in lista:
         k.pop('surowy', None); k.pop('uuid', None)
