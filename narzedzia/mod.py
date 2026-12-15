@@ -1,32 +1,37 @@
 #!/usr/bin/env python3
 """
-zbuduj_mod_pl.py - buduje polski mod tekstowy do Rayman 3 HD Recompiled.
-
-Co robi (wszystko lokalnie, z Twoich własnych plików - w skrypcie nie ma żadnych danych gry):
-  1. Eksportuje atlas czcionki gry (texts\\typoray3) narzędziem portu (r3hd_mods.py texture-export).
-  2. Składa polskie litery (ą ć ę ł ń ś ź ż, Ć Ę Ł Ń Ś Ź Ż) z elementów tej samej czcionki:
-     litery bazowej + kreski z á/Á, kropki z i/Ä, ogonka (odbita cedylla z ç/Ç), kreski ł rysowanej
-     w grubości pnia litery. Rysuje je w komórkach nieużywanych znaków Latin-1 (patrz DAWCY).
-  3. Z arkusza tlumaczenie_pl.csv (dopasuj_pl.py) robi nadpisania "text", podmieniając polskie
-     litery na znaki-dawców, i dodaje nadpisanie "texture" atlasu.
-  4. Pakuje moda narzędziem portu (r3hd_modkit.py pack) - ono sprawdza wszystko względem plików gry.
-
-Użycie (z folderu narzedzia):
-    py narzedzia\\zbuduj_mod_pl.py --port "C:\\Recomp Library\\rayman3-hd-recompiled"
-
-Wynik: folder wynik\\mod_pl\\ i plik wynik\\rayman3-pl.zip -> w grze: Settings > Mods > Install .zip.
-Gra musi mieć ustawiony Game language = English (mod podmienia angielskie teksty).
-
-Uwaga: wynik\\mod_pl\\textures\\typoray3_pl.png pochodzi z Twoich plików gry - nie publikuj go.
-Do dzielenia się modem udostępniaj skrypty, nie gotowy .zip.
+mod.py - buduje polski mod tekstowy do Rayman 3 HD Recompiled (atlas czcionki z polskimi literami,
+mod.json, pakowanie i walidacja narzędziem portu). Uruchamiaj przez:  py narzedzia\\r3pl.py zbuduj
 """
 import argparse, csv, json, math, os, struct, subprocess, sys, zlib
-import projekt
+
+# Nie zostawiaj plików .pyc (__pycache__) w folderze portu: wersja portable traktuje je jako obce pliki programu
+sys.dont_write_bytecode = True
+os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
+import r3pl as projekt
+
+# buduje polski mod tekstowy do Rayman 3 HD Recompiled.
+#
+# Co robi (wszystko lokalnie, z Twoich własnych plików - w skrypcie nie ma żadnych danych gry):
+#   1. Eksportuje atlas czcionki gry (texts\typoray3) narzędziem portu (r3hd_mods.py texture-export).
+#   2. Składa polskie litery (ą ć ę ł ń ś ź ż, Ć Ę Ł Ń Ś Ź Ż) z elementów tej samej czcionki:
+#      litery bazowej + kreski z á/Á, kropki z i/Ä, ogonka (odbita cedylla z ç/Ç), kreski ł rysowanej
+#      w grubości pnia litery. Rysuje je w komórkach nieużywanych znaków Latin-1 (patrz DAWCY).
+#   3. Z arkusza tlumaczenie_pl.csv (r3pl.py dopasuj) robi nadpisania "text", podmieniając polskie
+#      litery na znaki-dawców, i dodaje nadpisanie "texture" atlasu.
+#   4. Pakuje moda narzędziem portu (r3hd_modkit.py pack) - ono sprawdza wszystko względem plików gry.
+#
+# Użycie (z folderu narzedzia):
+#     py narzedzia\r3pl.py mod --port "C:\Recomp Library\rayman3-hd-recompiled"
+#
+# Wynik: folder wynik\mod_pl\ i plik wynik\rayman3-pl.zip -> w grze: Settings > Mods > Install .zip.
+# Gra musi mieć ustawiony Game language = English (mod podmienia angielskie teksty).
+#
+# Uwaga: wynik\mod_pl\textures\typoray3_pl.png pochodzi z Twoich plików gry - nie publikuj go.
+# Do dzielenia się modem udostępniaj skrypty, nie gotowy .zip.
 
 # Nie zostawiaj plików .pyc (__pycache__) w folderze portu: wersja portable traktuje je jako obce pliki programu
 # i odmawia startu (PORTABLE_DAMAGED: Unlisted program files).
-sys.dont_write_bytecode = True
-os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
 
 # ---------------------------------------------------------------- czcionka gry
 FONT_OFF = 0x2AF2          # FontRay w GAMEDATAbin/fix.lvl (wydanie x360-xbla-5841123F-v1)
@@ -341,13 +346,13 @@ def check_text(s, defined):
     return bad
 
 
-def main():
+def mod_main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--port', required=True, help='folder Rayman 3 HD Recompiled (z app\\, data\\)')
     ap.add_argument('--csv', default=projekt.AUTO)
     ap.add_argument('--out', default=projekt.MOD, help='folder moda')
     ap.add_argument('--wlasne', nargs='*', default=[projekt.Z_PC, projekt.BRAKUJACE],
-                    help='arkusze z Twoimi tłumaczeniami (przygotuj_do_tlumaczenia.py); mają pierwszeństwo')
+                    help='arkusze z Twoimi tłumaczeniami (r3pl.py arkusze); mają pierwszeństwo')
     ap.add_argument('--zip', default=projekt.ZIP)
     ap.add_argument('--wersja', default=(open(projekt.WERSJA, encoding='utf-8').read().strip()
                                          if os.path.exists(projekt.WERSJA) else '0.1.0'),
@@ -358,7 +363,7 @@ def main():
                     help='nie skracaj nieużywanych komunikatów kart pamięci PS2 (mniej miejsca na polski tekst)')
     ap.add_argument('--atlas', default=None, help='(test) gotowy PNG atlasu zamiast eksportu z gry')
     ap.add_argument('--fix', default=None, help='(test) ścieżka do fix.lvl zamiast danych portu')
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
 
     port = os.path.abspath(a.port)
     py = os.path.join(port, 'app', 'python', 'python.exe')
@@ -416,7 +421,7 @@ def main():
     za_dlugie = []
     do_zrobienia = []           # teksty oznaczone "DO ZROBIENIA" - zostają po angielsku
     problems, skipped, n = [], [], 0
-    # Twój arkusz (przygotuj_do_tlumaczenia.py) ma pierwszeństwo: dla klucza, który w nim jest, liczy się tylko
+    # Twój arkusz (r3pl.py arkusze) ma pierwszeństwo: dla klucza, który w nim jest, liczy się tylko
     # kolumna "polski" (pusta = zostaje angielski).
     wlasne = {}
     for plik in a.wlasne or []:
@@ -537,5 +542,5 @@ def main():
         sys.exit('Pakowanie nie powiodło się - komunikat powyżej mówi, co poprawić.')
 
 
-if __name__ == '__main__':
-    main()
+if __name__ == '__main__':      # py narzedzia\mod.py działa tak samo jak r3pl.py mod
+    mod_main()

@@ -7,7 +7,7 @@ Komendy wpisuj w PowerShell otwartym w tym folderze.
 Rayman3HD-pl/
   zbuduj.cmd      jedyne, co uruchamiasz dwuklikiem
   wersja.txt      numer wersji moda
-  narzedzia/      skrypty Pythona
+  narzedzia/      skrypty Pythona (r3pl.py - jedno polecenie do wszystkiego)
   tlumaczenie/    Twoja praca (trafia do repozytorium)
   robocze/        arkusze generowane z plików gry
   wynik/          zbudowany mod
@@ -24,21 +24,21 @@ Rayman3HD-pl/
 | `tlumaczenie/poprawki_dopasowania.txt` | rzadko | ręczne poprawki, gdy tekst z PC trafił do złego miejsca w HD |
 | `wersja.txt` | przy nowej wersji | numer wersji moda, np. `0.3.0` |
 | `README.md` | gdy chcesz zmienić opis | strona główna repozytorium (sekcje „Postęp” i odznakę zmienia skrypt – ich nie ruszaj) |
-| `robocze/tlumaczenie_pl.csv`, `robocze/podglad_dopasowania.txt` | **nie** | wynik `dopasuj_pl.py` – nadpisywane przy każdym budowaniu |
-| `tlumaczenie/tlumaczenie_wlasne.csv` | **nie** | wynik `zapisz_tlumaczenia.py` – to, co trafia do repozytorium |
-| `postep/*.svg` | **nie** | paski postępu – wynik `narzedzia/postep.py` |
+| `robocze/tlumaczenie_pl.csv`, `robocze/podglad_dopasowania.txt` | **nie** | wynik dopasowania (`r3pl.py zbuduj`) – nadpisywane przy każdym budowaniu |
+| `tlumaczenie/tlumaczenie_wlasne.csv` | **nie** | wynik `r3pl.py zapisz` – to, co trafia do repozytorium |
+| `postep/*.svg` | **nie** | paski postępu – wynik `r3pl.py zapisz` |
 | `wynik/mod_pl/`, `wynik/rayman3-pl.zip`, `robocze/podglad_liter.png` | **nie** | wynik budowania |
 | `sciezki.cmd` | nie (chyba że zmieniasz ścieżki) | zapamiętane ścieżki do gry; usuń go, by `zbuduj.cmd` zapytał od nowa |
 
 ## Typowy cykl pracy
 
-1. **Tłumacz** – otwórz `robocze/do_przetlumaczenia.csv` (Notepad++ albo LibreOffice, patrz niżej), uzupełniaj
-   kolumnę `polski`, zapisz.
+1. **Tłumacz** – `py narzedzia\r3pl.py edytor` (edytor w przeglądarce z odsłuchem dialogów) albo
+   `robocze/do_przetlumaczenia.csv` w Notepad++ / LibreOffice (patrz niżej) – uzupełniasz kolumnę `polski`.
 2. **Zbuduj** – dwuklik na `zbuduj.cmd`. Po kilku sekundach powstaje `wynik/rayman3-pl.zip`.
    Przeczytaj komunikaty na końcu (patrz „Komunikaty buildera”).
 3. **Przetestuj** – Rayman Settings → Mods → Install .zip → `wynik/rayman3-pl.zip` (zastępuje poprzednią wersję),
    Game language = English, uruchom grę przez launcher albo `Play.cmd`.
-4. **Zapisz do repozytorium** – `py narzedzia\zapisz_tlumaczenia.py` (przenosi tłumaczenia do `tlumaczenie/tlumaczenie_wlasne.csv`
+4. **Zapisz do repozytorium** – `py narzedzia\r3pl.py zapisz` (przenosi tłumaczenia do `tlumaczenie/tlumaczenie_wlasne.csv`
    i odświeża postęp w README).
 5. **Wyślij na GitHuba**:
    ```
@@ -53,23 +53,17 @@ Rayman3HD-pl/
 
 Kroki 2–3 powtarzasz tak często, jak chcesz; kroki 4–5 – gdy chcesz zapisać postęp na GitHubie.
 
-## Kiedy który skrypt
+## Polecenia
 
-| skrypt | kiedy | co robi |
+Wszystko robi jedno polecenie `py narzedzia\r3pl.py <polecenie>` (bez polecenia wypisuje pomoc):
+
+| polecenie | kiedy | co robi |
 |---|---|---|
-| `zbuduj.cmd` | po każdej zmianie tłumaczeń, którą chcesz przetestować; po pobraniu repozytorium | uruchamia po kolei `dopasuj_pl.py` → `przygotuj_do_tlumaczenia.py` → `zbuduj_mod_pl.py` (z `narzedzia/`) |
-| `py narzedzia\zapisz_tlumaczenia.py` | przed każdym commitem | zapisuje tłumaczenia do `tlumaczenie/tlumaczenie_wlasne.csv`, uruchamia `postep.py` |
-| `py narzedzia\postep.py` | gdy chcesz tylko zobaczyć postęp | wypisuje procenty i odświeża README (robi to też `zapisz_tlumaczenia.py`) |
-| `narzedzia\dopasuj_pl.py` | sam – tylko po zmianie `poprawki_dopasowania.txt`, żeby obejrzeć `robocze/podglad_dopasowania.txt` | dopasowuje teksty z PC do HD |
-| `narzedzia\przygotuj_do_tlumaczenia.py` | sam – raczej nigdy (robi to `zbuduj.cmd`) | odtwarza arkusze robocze, **zachowując wszystko, co wpisałeś** |
-| `py narzedzia\edytor.py` | gdy tłumaczysz | edytor w przeglądarce: pole na polski tekst pod angielskim, licznik znaków i ostrzeżenia, zapis od razu do `robocze/do_przetlumaczenia.csv`; po lewej odsłuch polskich dialogów. Nie edytuj w tym czasie arkusza w Notepad++. Zamykasz Ctrl+C |
-| `py narzedzia\wyciagnij_dialogi.py` | raz (i po zmianie wersji PC) | wyciąga polskie nagrania dialogów z wersji PC do `prywatne/dialogi_pl/` (polskie: vgmstream w `prywatne/vgmstream/`; angielskie z HD: FFmpeg w `prywatne/ffmpeg/` albo w PATH) |
-| `narzedzia\zbuduj_mod_pl.py` | sam – gdy zmieniłeś tylko tłumaczenia i chcesz szybciej | samo budowanie moda |
-
-Samo budowanie bez pozostałych kroków:
-```
-py narzedzia\zbuduj_mod_pl.py --port "C:\Recomp Library\rayman3-hd-recompiled"
-```
+| `zbuduj` (albo dwuklik `zbuduj.cmd`) | po każdej zmianie tłumaczeń, którą chcesz przetestować; po pobraniu repozytorium | dopasowanie tekstów PC → HD, arkusze robocze (**zachowuje wszystko, co wpisałeś**) i budowa moda |
+| `edytor` | gdy tłumaczysz | edytor w przeglądarce: pole na polski tekst pod angielskim, licznik znaków i ostrzeżenia, zapis od razu do `robocze/do_przetlumaczenia.csv`; po lewej odsłuch nagrań PL i EN. Za pierwszym razem sam wyciąga nagrania do `prywatne/dialogi_pl/` (polskie: vgmstream w `prywatne/vgmstream/`; angielskie: FFmpeg w `prywatne/ffmpeg/` albo w PATH); `--od-nowa` wyciąga je jeszcze raz. Nie edytuj w tym czasie arkusza w Notepad++. Zamykasz Ctrl+C |
+| `zapisz` | przed każdym commitem | zapisuje tłumaczenia do `tlumaczenie/tlumaczenie_wlasne.csv`, wypisuje procenty i odświeża postęp w README |
+| `dopasuj` | rzadko – po zmianie `poprawki_dopasowania.txt`, żeby obejrzeć `robocze/podglad_dopasowania.txt` | samo dopasowanie PC → HD |
+| `mod` | rzadko – gdy zmieniłeś tylko tłumaczenia i chcesz szybciej | samo budowanie moda (`--port "folder portu"`) |
 
 Skrypty same znajdują pliki projektu, więc możesz je uruchamiać z dowolnego folderu. Jeśli `py` nie działa, użyj `python`.
 
@@ -136,4 +130,4 @@ notację naukową.
   potem `git push`.
 - **Złe ścieżki w `zbuduj.cmd`** – usuń `sciezki.cmd` i uruchom ponownie.
 - **Zniknęło tłumaczenie** – ostatnia zapisana wersja jest w `tlumaczenie/tlumaczenie_wlasne.csv` (i w historii Gita);
-  `przygotuj_do_tlumaczenia.py` wczytuje ją przy odtwarzaniu arkuszy.
+  `r3pl.py zbuduj` wczytuje ją przy odtwarzaniu arkuszy.

@@ -1,7 +1,7 @@
 # Rayman 3 HD Recompiled – polska wersja
 
 <!-- ODZNAKA -->
-![Tłumaczenie 69.6%](postep/odznaka.svg)
+![Tłumaczenie 87.4%](postep/odznaka.svg)
 <!-- /ODZNAKA -->
 
 Nieoficjalne spolszczenie do [Rayman 3 HD Recompiled](https://github.com/MysteriousAeon/rayman3-hd-recompiled)
@@ -21,15 +21,15 @@ tekstów, które pojawiły się dopiero w wersji HD, i dodaje polskie litery do 
 <!-- POSTEP -->
 ## Postęp
 
-Procent liczony od liczby znaków angielskiego oryginału (dłuższe teksty ważą więcej). Aktualizowane przez `narzedzia/zapisz_tlumaczenia.py`.
+Procent liczony od liczby znaków angielskiego oryginału (dłuższe teksty ważą więcej). Aktualizowane przez `py narzedzia\r3pl.py zapisz`.
 
 | Kategoria | Postęp | Teksty |
 |---|---|---|
 | Teksty z polskiej wersji PC | ![100.0%](postep/pc.svg) | 289&nbsp;/&nbsp;289 |
-| Teksty dodane w HD | ![100.0%](postep/hd.svg) | 136&nbsp;/&nbsp;136 |
-| Dialogi w grze | ![59.5%](postep/dialogi.svg) | 361&nbsp;/&nbsp;670 |
+| Teksty dodane w HD | ![100.0%](postep/hd.svg) | 135&nbsp;/&nbsp;135 |
+| Dialogi w grze | ![88.5%](postep/dialogi.svg) | 581&nbsp;/&nbsp;670 |
 | Napisy do filmików | ![0.0%](postep/filmy.svg) | 0&nbsp;/&nbsp;69 |
-| **Razem** | ![69.6%](postep/razem.svg) | **786&nbsp;/&nbsp;1164** |
+| **Razem** | ![87.4%](postep/razem.svg) | **1005&nbsp;/&nbsp;1163** |
 <!-- /POSTEP -->
 
 Mod nie jest gotowy ale na etapie pełnej grywalności.
@@ -76,15 +76,11 @@ wersji PC (ścieżki zostaną zapamiętane w `sciezki.cmd`). Powstanie **`wynik/
 
 | plik | co robi |
 |---|---|
-| `zbuduj.cmd` | uruchamia po kolei trzy pierwsze skrypty z `narzedzia/` |
-| `narzedzia/dopasuj_pl.py` | dopasowuje polskie teksty z `fix.lvl` wersji PC do slotów angielskich w HD (wyrównanie sekwencji + `tlumaczenie/poprawki_dopasowania.txt`) |
-| `narzedzia/przygotuj_do_tlumaczenia.py` | tworzy arkusze robocze `robocze/do_przetlumaczenia.csv` i `robocze/tlumaczenia_z_PC.csv` |
-| `narzedzia/zbuduj_mod_pl.py` | składa polskie litery w atlasie czcionki, tworzy `mod.json` i pakuje moda narzędziem portu (`r3hd_modkit pack`), które sprawdza wszystko względem plików gry; wynik trafia do `wynik/` |
-| `narzedzia/zapisz_tlumaczenia.py` | zapisuje nowe tłumaczenia do `tlumaczenie/tlumaczenie_wlasne.csv` i aktualizuje sekcję „Postęp” |
-| `narzedzia/postep.py` | liczy procent przetłumaczonych tekstów (od znaków i od liczby tekstów) i wpisuje go do README |
-| `narzedzia/edytor.py` | edytor tłumaczeń w przeglądarce (lokalnie, z odsłuchem dialogów) |
-| `narzedzia/wyciagnij_dialogi.py` | wyciąga polskie nagrania dialogów z wersji PC do odsłuchu (tylko lokalnie, `prywatne/`) |
-| `narzedzia/projekt.py` | wspólne ścieżki do plików projektu |
+| `zbuduj.cmd` | dwuklik: pyta o foldery gier (raz) i uruchamia `r3pl.py zbuduj` |
+| `narzedzia/r3pl.py` | jedno polecenie do wszystkiego: `zbuduj`, `edytor`, `zapisz` (pomoc: `py narzedzia\r3pl.py`) |
+| `narzedzia/teksty.py` | dopasowuje polskie teksty z `fix.lvl` wersji PC do slotów angielskich w HD (wyrównanie sekwencji + `tlumaczenie/poprawki_dopasowania.txt`), tworzy arkusze robocze, zapisuje tłumaczenia do `tlumaczenie/tlumaczenie_wlasne.csv` i liczy postęp do README |
+| `narzedzia/mod.py` | składa polskie litery w atlasie czcionki, tworzy `mod.json` i pakuje moda narzędziem portu (`r3hd_modkit pack`), które sprawdza wszystko względem plików gry; wynik trafia do `wynik/` |
+| `narzedzia/edytor.py` | edytor tłumaczeń w przeglądarce (lokalnie) z odsłuchem dialogów; nagrania PL (z wersji PC) i EN (z HD) wyciąga sam do `prywatne/` |
 | `tlumaczenie/tlumaczenie_wlasne.csv` | nowe tłumaczenia tekstów z HD (klucz, polski tekst, hash slotu) |
 | `tlumaczenie/poprawki_dopasowania.txt` | ręczne poprawki dopasowania PC → HD |
 | `robocze/` | arkusze generowane z plików gry (do tłumaczenia i podglądy) |
@@ -104,7 +100,7 @@ Szczegółowa instrukcja: **[JAK_PRACOWAC.md](JAK_PRACOWAC.md)** – które plik
    - nie używaj `; < > { }`; litery Ą czcionka nie ma (zamienia się w A);
    - `DO ZROBIENIA` w tekście = builder go pominie (zostanie angielski).
 3. Zbuduj (`zbuduj.cmd`) i sprawdź w grze.
-4. Przed commitem uruchom **`py narzedzia\zapisz_tlumaczenia.py`** – dopiero to przenosi tłumaczenia do `tlumaczenie/tlumaczenie_wlasne.csv`.
+4. Przed commitem uruchom **`py narzedzia\r3pl.py zapisz`** – dopiero to przenosi tłumaczenia do `tlumaczenie/tlumaczenie_wlasne.csv`.
 
 ## Słowniczek
 

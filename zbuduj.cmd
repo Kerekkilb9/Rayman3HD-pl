@@ -19,15 +19,7 @@ set "PC=%PC:"=%"
 set "PY=py -B"
 where py >nul 2>nul || set "PY=python -B"
 
-echo.
-echo [1/3] Dopasowanie tekstow z polskiej wersji PC do Rayman 3 HD...
-%PY% narzedzia\dopasuj_pl.py --pc "%PC%" --hd "%PORT%\data\content" || goto blad
-echo.
-echo [2/3] Arkusze do tlumaczenia (robocze\do_przetlumaczenia.csv, robocze\tlumaczenia_z_PC.csv)...
-%PY% narzedzia\przygotuj_do_tlumaczenia.py --port "%PORT%" || goto blad
-echo.
-echo [3/3] Budowanie moda...
-%PY% narzedzia\zbuduj_mod_pl.py --port "%PORT%" || goto blad
+%PY% narzedzia\r3pl.py zbuduj --port "%PORT%" --pc "%PC%" || goto blad
 echo.
 echo Gotowe: wynik\rayman3-pl.zip  -  Rayman Settings ^> Mods ^> Install .zip, Game language = English
 pause
