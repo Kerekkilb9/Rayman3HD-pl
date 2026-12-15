@@ -53,6 +53,13 @@ Grę uruchamiaj przez launcher albo `Play.cmd`, nigdy przez `bin\r3hd.exe`.
 Polskie litery: port pozwala dodać do czcionki tylko 9 znaków, więc polskie litery są rysowane w komórkach
 nieużywanych znaków Latin-1 (np. ą w ÿ, ł w î), złożone z elementów tej samej czcionki gry.
 
+## Znane problemy
+
+- **Ikony przycisków są zawsze z Xboxa**, nawet przy ustawieniu PlayStation w Settings. Port dorysowuje
+  ikony PS do atlasu czcionki gry, a mod podmienia cały ten atlas (inaczej nie da się dodać polskich liter).
+  Gdy mod zmienia atlas, port zostawia wersję moda i ikony PS nie są dodawane. Do rozwiązania po stronie portu.
+- **Brak wielkiej litery Ą** – w czcionce nie ma na nią wolnej komórki, w grze wyświetla się jako A.
+
 ## Budowanie moda ze źródeł
 
 Do zbudowania moda potrzebujesz:
