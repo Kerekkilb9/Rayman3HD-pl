@@ -34,7 +34,7 @@ Procent liczony od liczby znaków angielskiego oryginału (dłuższe teksty waż
 Poza licznikiem: **78 kwestii dialogowych do sprawdzenia w grze** – nie wiadomo, gdzie padają (często nie mają polskiego nagrania), więc na razie zostają po angielsku. Uzupełniane po zgłoszeniach.
 <!-- /POSTEP -->
 
-Mod nie jest gotowy ale na etapie pełnej grywalności.
+Mod jest praktycznie gotowy. Możliwe przeoczenia wynikają, z braku polskich kwestii.
 
 ## Co jest przetłumaczone
 
@@ -48,7 +48,7 @@ Mod nie jest gotowy ale na etapie pełnej grywalności.
 Kilkadziesiąt kwestii dialogowych nie ma jeszcze tłumaczenia – części nie da się dopasować bez grania
 (np. kwestie bez polskiego nagrania albo gry słów), więc w grze zostają po angielsku. Zgłoszenia z miejsca
 w grze, gdzie pojawia się angielski tekst, są mile widziane. Polskiego dźwięku nie ma (port nie pozwala
-modom podmieniać dźwięku ani filmów).
+modom podmieniać dźwięku ani filmów). Możliwe, że będzie.
 
 ## Wymagania
 
