@@ -75,7 +75,7 @@ Do zbudowania moda potrzebujesz:
 3. **Pythona 3** (np. `winget install Python.Python.3.12`) – bez dodatkowych bibliotek.
 
 Uruchom **`zbuduj.cmd`** i podaj folder Rayman 3 HD Recompiled (ten z `app` i `data`) oraz folder polskiej
-wersji PC (ścieżki zostaną zapamiętane w `sciezki.cmd`). Powstanie **`wynik/rayman3-pl.zip`** – w grze:
+wersji PC (ścieżki zostaną zapamiętane w `sciezki.cmd`). Powstanie **`wynik/rayman3-pl-<wersja>.zip`** – w grze:
 **Rayman Settings → Mods → Install .zip**, a potem **Game language = English** (mod podmienia angielskie teksty).
 
 ## Jak to działa
@@ -90,7 +90,7 @@ wersji PC (ścieżki zostaną zapamiętane w `sciezki.cmd`). Powstanie **`wynik/
 | `tlumaczenie/tlumaczenie_wlasne.csv` | nowe tłumaczenia tekstów z HD (klucz, polski tekst, hash slotu) |
 | `tlumaczenie/poprawki_dopasowania.txt` | ręczne poprawki dopasowania PC → HD |
 | `robocze/` | arkusze generowane z plików gry (do tłumaczenia i podglądy) |
-| `wynik/` | zbudowany mod (`mod_pl/`, `rayman3-pl.zip`), nie trafia do repozytorium |
+| `wynik/` | zbudowany mod (`mod_pl/`, `rayman3-pl-<wersja>.zip`), nie trafia do repozytorium |
 | `notepadpp/` | kolorowanie składni arkuszy dla Notepad++ (Język → Zdefiniuj własny język → Importuj) |
 
 ## Tłumaczenie

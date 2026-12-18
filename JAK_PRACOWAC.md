@@ -27,16 +27,16 @@ Rayman3HD-pl/
 | `robocze/tlumaczenie_pl.csv`, `robocze/podglad_dopasowania.txt` | **nie** | wynik dopasowania (`r3pl.py zbuduj`) – nadpisywane przy każdym budowaniu |
 | `tlumaczenie/tlumaczenie_wlasne.csv` | **nie** | wynik `r3pl.py zapisz` – to, co trafia do repozytorium |
 | `postep/*.svg` | **nie** | paski postępu – wynik `r3pl.py zapisz` |
-| `wynik/mod_pl/`, `wynik/rayman3-pl.zip`, `robocze/podglad_liter.png` | **nie** | wynik budowania |
+| `wynik/mod_pl/`, `wynik/rayman3-pl-<wersja>.zip`, `robocze/podglad_liter.png` | **nie** | wynik budowania |
 | `sciezki.cmd` | nie (chyba że zmieniasz ścieżki) | zapamiętane ścieżki do gry; usuń go, by `zbuduj.cmd` zapytał od nowa |
 
 ## Typowy cykl pracy
 
 1. **Tłumacz** – `py narzedzia\r3pl.py edytor` (edytor w przeglądarce z odsłuchem dialogów) albo
    `robocze/do_przetlumaczenia.csv` w Notepad++ / LibreOffice (patrz niżej) – uzupełniasz kolumnę `polski`.
-2. **Zbuduj** – dwuklik na `zbuduj.cmd`. Po kilku sekundach powstaje `wynik/rayman3-pl.zip`.
+2. **Zbuduj** – dwuklik na `zbuduj.cmd`. Po kilku sekundach powstaje `wynik/rayman3-pl-<wersja>.zip`.
    Przeczytaj komunikaty na końcu (patrz „Komunikaty buildera”).
-3. **Przetestuj** – Rayman Settings → Mods → Install .zip → `wynik/rayman3-pl.zip` (zastępuje poprzednią wersję),
+3. **Przetestuj** – Rayman Settings → Mods → Install .zip → `wynik/rayman3-pl-<wersja>.zip` (zastępuje poprzednią wersję),
    Game language = English, uruchom grę przez launcher albo `Play.cmd`.
 4. **Zapisz do repozytorium** – `py narzedzia\r3pl.py zapisz` (przenosi tłumaczenia do `tlumaczenie/tlumaczenie_wlasne.csv`
    i odświeża postęp w README).
@@ -100,13 +100,14 @@ notację naukową.
 - `limit_bajtow` – jeśli wypełniony, tekst musi się zmieścić w tylu bajtach (znak = 1 bajt, `\l` = 2);
 - `DO ZROBIENIA` w tekście – builder pominie ten wiersz (w grze zostanie angielski);
 - puste pole – zostaje angielski;
+- `[CISZA]` (cała komórka, tylko napisy do filmików) – napis znika z ekranu; dla kwestii, których w dubbingu nikt nie mówi;
 - nazwy własne – według słowniczka w README.
 
 ## Komunikaty buildera
 
 | komunikat | co znaczy | co zrobić |
 |---|---|---|
-| `R3HD_MODKIT PACK OK`, `Gotowe` | mod zbudowany | zainstaluj `wynik/rayman3-pl.zip` |
+| `R3HD_MODKIT PACK OK`, `Gotowe` | mod zbudowany | zainstaluj `wynik/rayman3-pl-<wersja>.zip` |
 | `ZA DŁUGI` | tekst nie mieści się w `limit_bajtow` – zostaje angielski | skróć tekst |
 | `znaki spoza czcionki (zamienione na ?)` | znak, którego czcionka nie ma | zamień go na inny |
 | `"DO ZROBIENIA" - zostają po angielsku` | lista niedokończonych wierszy | informacja |

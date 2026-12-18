@@ -20,7 +20,7 @@ Układ projektu (ścieżki poniżej liczone od położenia tego pliku, więc fol
     narzedzia/     skrypty: r3pl.py, teksty.py, mod.py, edytor.py
     tlumaczenie/   Twoja praca: tlumaczenie_wlasne.csv, poprawki_dopasowania.txt
     robocze/       arkusze generowane z plików gry (do_przetlumaczenia.csv, tlumaczenia_z_PC.csv, ...)
-    wynik/         zbudowany mod (mod_pl/, rayman3-pl.zip)
+    wynik/         zbudowany mod (mod_pl/, rayman3-pl-<wersja>.zip)
     postep/        paski postępu (SVG) do README
     prywatne/      nagrania dialogów i narzędzia (vgmstream, FFmpeg) - nie trafia do repozytorium
 """
@@ -53,7 +53,7 @@ Z_PC = _w('robocze', 'tlumaczenia_z_PC.csv')
 PODGLAD_LITER = _w('robocze', 'podglad_liter.png')
 
 MOD = _w('wynik', 'mod_pl')
-ZIP = _w('wynik', 'rayman3-pl.zip')
+ZIP = _w('wynik', 'rayman3-pl-{wersja}.zip')   # {wersja} = zawartość wersja.txt
 
 README = _w('README.md')
 WERSJA = _w('wersja.txt')

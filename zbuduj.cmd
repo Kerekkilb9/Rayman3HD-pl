@@ -21,7 +21,8 @@ where py >nul 2>nul || set "PY=python -B"
 
 %PY% narzedzia\r3pl.py zbuduj --port "%PORT%" --pc "%PC%" || goto blad
 echo.
-echo Gotowe: wynik\rayman3-pl.zip  -  Rayman Settings ^> Mods ^> Install .zip, Game language = English
+set /p WERSJA=<wersja.txt
+echo Gotowe: wynik\rayman3-pl-%WERSJA%.zip  -  Rayman Settings ^> Mods ^> Install .zip, Game language = English
 pause
 exit /b 0
 

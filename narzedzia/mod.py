@@ -24,7 +24,7 @@ import r3pl as projekt
 # Użycie (z folderu narzedzia):
 #     py narzedzia\r3pl.py mod --port "C:\Recomp Library\rayman3-hd-recompiled"
 #
-# Wynik: folder wynik\mod_pl\ i plik wynik\rayman3-pl.zip -> w grze: Settings > Mods > Install .zip.
+# Wynik: folder wynik\mod_pl\ i plik wynik\rayman3-pl-<wersja>.zip -> w grze: Settings > Mods > Install .zip.
 # Gra musi mieć ustawiony Game language = English (mod podmienia angielskie teksty).
 #
 # Uwaga: wynik\mod_pl\textures\typoray3_pl.png pochodzi z Twoich plików gry - nie publikuj go.
@@ -50,6 +50,7 @@ DAWCY = {
 }
 # tekst z tym znacznikiem nie trafia do moda (zostaje angielski), builder go tylko wypisuje
 ZNACZNIK = 'DO ZROBIENIA'
+CISZA = '[CISZA]'   # napis do filmiku, który ma zniknąć (w dubbingu nikt tu nie mówi)
 # znaki, których czcionka nie ma -> zamienniki
 ZAMIENNIKI = {'„': '"', '”': '"', '“': '"', '’': "'", '‘': "'", '–': '-', '—': '-', '…': '...',
               ';': ',', '<': '(', '>': ')', '{': '(', '}': ')', '\u00a0': ' ', 'Ą': 'A'}
@@ -353,7 +354,7 @@ def mod_main(argv=None):
     ap.add_argument('--out', default=projekt.MOD, help='folder moda')
     ap.add_argument('--wlasne', nargs='*', default=[projekt.Z_PC, projekt.BRAKUJACE],
                     help='arkusze z Twoimi tłumaczeniami (r3pl.py arkusze); mają pierwszeństwo')
-    ap.add_argument('--zip', default=projekt.ZIP)
+    ap.add_argument('--zip', default=projekt.ZIP, help='plik zip; {wersja} zostanie zastąpione wersją moda')
     ap.add_argument('--wersja', default=(open(projekt.WERSJA, encoding='utf-8').read().strip()
                                          if os.path.exists(projekt.WERSJA) else '0.1.0'),
                     help='wersja moda (domyślnie z pliku wersja.txt)')
@@ -364,6 +365,7 @@ def mod_main(argv=None):
     ap.add_argument('--atlas', default=None, help='(test) gotowy PNG atlasu zamiast eksportu z gry')
     ap.add_argument('--fix', default=None, help='(test) ścieżka do fix.lvl zamiast danych portu')
     a = ap.parse_args(argv)
+    a.zip = a.zip.replace('{wersja}', a.wersja)
 
     port = os.path.abspath(a.port)
     py = os.path.join(port, 'app', 'python', 'python.exe')
@@ -472,6 +474,11 @@ def mod_main(argv=None):
             continue
         if ZNACZNIK in src.upper():
             do_zrobienia.append(w['klucz'])
+            continue
+        if src.upper() == CISZA:
+            # port nie przyjmuje pustego napisu, więc dajemy spację: na ekranie nic się nie pokaże
+            overrides.append({'type': 'subtitle', 'id': w['klucz'], 'source_sha256': w['hash'], 'text': ' '})
+            nsub += 1
             continue
         txt = map_text(src)
         bad = check_text(txt, defined)
