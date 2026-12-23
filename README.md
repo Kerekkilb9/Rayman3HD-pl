@@ -54,6 +54,8 @@ modom podmieniać dźwięku ani filmów). Możliwe, że będzie.
 
  **Rayman 3 HD Recompiled** 1.5.0 lub nowszy (portable albo przez Recomp Launcher), z zaimportowanym pakietem gry.
 
+Ikony przycisków PlayStation działają z modem od wersji **1.8.0** portu. W starszych zawsze widać ikony Xboxa.
+
 Grę uruchamiaj przez launcher albo `Play.cmd`, nigdy przez `bin\r3hd.exe`.
 
 Polskie litery: port pozwala dodać do czcionki tylko 9 znaków, więc polskie litery są rysowane w komórkach
@@ -61,9 +63,6 @@ nieużywanych znaków Latin-1 (np. ą w ÿ, ł w î), złożone z elementów tej
 
 ## Znane problemy
 
-- **Ikony przycisków są zawsze z Xboxa**, nawet przy ustawieniu PlayStation w Settings. Port dorysowuje
-  ikony PS do atlasu czcionki gry, a mod podmienia cały ten atlas (inaczej nie da się dodać polskich liter).
-  Gdy mod zmienia atlas, port zostawia wersję moda i ikony PS nie są dodawane. Do rozwiązania po stronie portu.
 - **Brak wielkiej litery Ą** – w czcionce nie ma na nią wolnej komórki, w grze wyświetla się jako A.
 
 ## Budowanie moda ze źródeł
