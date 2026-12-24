@@ -43,7 +43,7 @@ Mod jest praktycznie gotowy. Możliwe przeoczenia wynikają, z braku polskich kw
 - teksty dodane w HD (porady, tryb zdjęć, nowe stwory, menu Xboxa) – nowe tłumaczenia,
 - napisy do dialogów w grze – przepisane z polskiego dubbingu wersji PC, a tam, gdzie go nie było, nowe tłumaczenia,
 - napisy do filmików – z polskiego dubbingu filmów z wersji PC,
-- polskie litery ą ć ę ł ń ś ź ż Ć Ę Ł Ń Ś Ź Ż w czcionce gry.
+- polskie litery ą ć ę ł ń ś ź ż Ą Ć Ę Ł Ń Ś Ź Ż w czcionce gry.
 
 Kilkadziesiąt kwestii dialogowych nie ma jeszcze tłumaczenia – części nie da się dopasować bez grania
 (np. kwestie bez polskiego nagrania albo gry słów), więc w grze zostają po angielsku. Zgłoszenia z miejsca
@@ -52,24 +52,19 @@ modom podmieniać dźwięku ani filmów). Możliwe, że będzie.
 
 ## Wymagania
 
- **Rayman 3 HD Recompiled** 1.5.0 lub nowszy (portable albo przez Recomp Launcher), z zaimportowanym pakietem gry.
-
-Ikony przycisków PlayStation działają z modem od wersji **1.8.0** portu. W starszych zawsze widać ikony Xboxa.
+ **Rayman 3 HD Recompiled** 1.8.0 lub nowszy (portable albo przez Recomp Launcher), z zaimportowanym pakietem gry.
 
 Grę uruchamiaj przez launcher albo `Play.cmd`, nigdy przez `bin\r3hd.exe`.
 
-Polskie litery: port pozwala dodać do czcionki tylko 9 znaków, więc polskie litery są rysowane w komórkach
-nieużywanych znaków Latin-1 (np. ą w ÿ, ł w î), złożone z elementów tej samej czcionki gry.
-
-## Znane problemy
-
-- **Brak wielkiej litery Ą** – w czcionce nie ma na nią wolnej komórki, w grze wyświetla się jako A.
+Polskie litery (wszystkie, także **Ą**) dodaje do czcionki narzędzie portu. Składa je z liter i znaków własnej
+czcionki gry, a mod zawiera tylko ich opis, bez obrazków z gry. Port potrafi to od wersji 1.8.0, na starszym mod się nie
+włączy.
 
 ## Budowanie moda ze źródeł
 
 Do zbudowania moda potrzebujesz:
 
-1. **Rayman 3 HD Recompiled** 1.5.0 lub nowszy z zaimportowanym pakietem gry,
+1. **Rayman 3 HD Recompiled** 1.8.0 lub nowszy z zaimportowanym pakietem gry,
 2. **polskiej wersji Rayman 3 PC** (oficjalne wydanie z polskimi tekstami) – folder z `Gamedatabin`,
 3. **Pythona 3** (np. `winget install Python.Python.3.12`) – bez dodatkowych bibliotek.
 
@@ -84,7 +79,7 @@ wersji PC (ścieżki zostaną zapamiętane w `sciezki.cmd`). Powstanie **`wynik/
 | `zbuduj.cmd` | dwuklik: pyta o foldery gier (raz) i uruchamia `r3pl.py zbuduj` |
 | `narzedzia/r3pl.py` | jedno polecenie do wszystkiego: `zbuduj`, `edytor`, `zapisz` (pomoc: `py narzedzia\r3pl.py`) |
 | `narzedzia/teksty.py` | dopasowuje polskie teksty z `fix.lvl` wersji PC do slotów angielskich w HD (wyrównanie sekwencji + `tlumaczenie/poprawki_dopasowania.txt`), tworzy arkusze robocze, zapisuje tłumaczenia do `tlumaczenie/tlumaczenie_wlasne.csv` i liczy postęp do README |
-| `narzedzia/mod.py` | składa polskie litery w atlasie czcionki, tworzy `mod.json` i pakuje moda narzędziem portu (`r3hd_modkit pack`), które sprawdza wszystko względem plików gry; wynik trafia do `wynik/` |
+| `narzedzia/mod.py` | bierze polskie litery z narzędzia portu (`r3hd_modkit glyphs`), tworzy `mod.json` i pakuje moda narzędziem portu (`r3hd_modkit pack`), które sprawdza wszystko względem plików gry; wynik trafia do `wynik/` |
 | `narzedzia/edytor.py` | edytor tłumaczeń w przeglądarce (lokalnie) z odsłuchem dialogów; nagrania PL (z wersji PC) i EN (z HD) wyciąga sam do `prywatne/` |
 | `tlumaczenie/tlumaczenie_wlasne.csv` | nowe tłumaczenia tekstów z HD (klucz, polski tekst, hash slotu) |
 | `tlumaczenie/poprawki_dopasowania.txt` | ręczne poprawki dopasowania PC → HD |
@@ -102,7 +97,7 @@ Szczegółowa instrukcja: **[JAK_PRACOWAC.md](JAK_PRACOWAC.md)** – które plik
    - kody sterujące przepisuj jak w angielskim: `\l` nowa linia (bez spacji po nim), `\jc` wyśrodkowanie,
      `\f1:c\f0:` ikona przycisku, `\z…:`, `\c…:`, `$…$`;
    - `limit_bajtow` – jeśli wypełniony, tekst musi się zmieścić w tylu bajtach;
-   - nie używaj `; < > { }`; litery Ą czcionka nie ma (zamienia się w A);
+   - nie używaj `; < > { }`;
    - `DO ZROBIENIA` w tekście = builder go pominie (zostanie angielski).
 3. Zbuduj (`zbuduj.cmd`) i sprawdź w grze.
 4. Przed commitem uruchom **`py narzedzia\r3pl.py zapisz`** – dopiero to przenosi tłumaczenia do `tlumaczenie/tlumaczenie_wlasne.csv`.

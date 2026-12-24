@@ -27,7 +27,7 @@ Rayman3HD-pl/
 | `robocze/tlumaczenie_pl.csv`, `robocze/podglad_dopasowania.txt` | **nie** | wynik dopasowania (`r3pl.py zbuduj`) – nadpisywane przy każdym budowaniu |
 | `tlumaczenie/tlumaczenie_wlasne.csv` | **nie** | wynik `r3pl.py zapisz` – to, co trafia do repozytorium |
 | `postep/*.svg` | **nie** | paski postępu – wynik `r3pl.py zapisz` |
-| `wynik/mod_pl/`, `wynik/rayman3-pl-<wersja>.zip`, `robocze/podglad_liter.png` | **nie** | wynik budowania |
+| `wynik/mod_pl/`, `wynik/rayman3-pl-<wersja>.zip` | **nie** | wynik budowania |
 | `sciezki.cmd` | nie (chyba że zmieniasz ścieżki) | zapamiętane ścieżki do gry; usuń go, by `zbuduj.cmd` zapytał od nowa |
 
 ## Typowy cykl pracy
@@ -90,7 +90,7 @@ notację naukową.
 
 ## Zasady pisania tłumaczeń
 
-- polskie litery wpisuj normalnie; litery **Ą** czcionka nie ma (zamienia się w A);
+- polskie litery wpisuj normalnie, także **Ą** (od wersji 1.1.0 moda jest w czcionce);
 - nie używaj `; < > { }`; cudzysłowy „ ” i myślniki – są zamieniane automatycznie;
 - kody sterujące przepisuj jak w angielskim:
   - `\l` – nowa linia (**bez spacji po nim**), łam mniej więcej tam, gdzie angielski,

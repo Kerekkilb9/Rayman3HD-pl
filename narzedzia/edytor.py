@@ -563,7 +563,6 @@ function uwagi(w,tx){const s=[];const pl=tx;
  if(w.limit&&pl.length>+w.limit)s.push(['zle','za długi: '+pl.length+' / '+w.limit]);
  else s.push(['',pl.length+(w.limit?' / '+w.limit:'')+' znaków']);
  if(/[;<>{}]/.test(pl))s.push(['zle','niedozwolony znak ; < > { }']);
- if(/Ą/.test(pl))s.push(['zle','Ą zamieni się w A']);
  if(/\\l /.test(pl))s.push(['zle','spacja po \\l']);
  const kod=x=>(x.match(/\\(f1:|jc|l|z|c|hm)/g)||[]).filter(k=>k!=='\\l').sort().join();
  if(pl&&kod(pl)!==kod(w.en))s.push(['zle','inne kody sterujące niż w angielskim']);

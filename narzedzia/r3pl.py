@@ -50,7 +50,6 @@ AUTO = _w('robocze', 'tlumaczenie_pl.csv')
 RAPORT = _w('robocze', 'podglad_dopasowania.txt')
 BRAKUJACE = _w('robocze', 'do_przetlumaczenia.csv')
 Z_PC = _w('robocze', 'tlumaczenia_z_PC.csv')
-PODGLAD_LITER = _w('robocze', 'podglad_liter.png')
 
 MOD = _w('wynik', 'mod_pl')
 ZIP = _w('wynik', 'rayman3-pl-{wersja}.zip')   # {wersja} = zawartość wersja.txt
