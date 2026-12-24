@@ -200,6 +200,7 @@ gry, pliki w `robocze/` i `wersje/`) – prawa do nich należą do ich właścic
 
 - **[MysteriousAeon](https://github.com/MysteriousAeon)** – [Rayman 3 HD Recompiled](https://github.com/MysteriousAeon/rayman3-hd-recompiled) i system modów,
 - **[PINHATT](https://github.com/crispinhatt)** – [tłumaczenie PT-BR](https://github.com/crispinhatt/Rayman3HD-Traducao-PTBR), które pokazało drogę,
-- [Ubisoft](https://www.ubisoft.com) – Rayman 3 i oryginalne polskie tłumaczenie wersji PC.
+- [Ubisoft](https://www.ubisoft.com) – Rayman 3,
+- Licomp Empik Multimedia (LEM) – polski wydawca wersji PC z 2003 roku, z której pochodzi oficjalne polskie tłumaczenie.
 
 Rayman jest znakiem towarowym Ubisoft Entertainment. Projekt nie jest związany z Ubisoftem.
