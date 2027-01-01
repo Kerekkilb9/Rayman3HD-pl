@@ -11,6 +11,7 @@ Rayman3HD-pl/
   tlumaczenie/    Twoja praca (trafia do repozytorium)
   robocze/        arkusze generowane z plików gry
   wynik/          zbudowany mod
+  dubbing/        instrukcja i skrypty uruchamiające do paczki z builderem dubbingu
   postep/         paski postępu do README
   notepadpp/      kolorowanie składni
 ```
@@ -63,6 +64,7 @@ Wszystko robi jedno polecenie `py narzedzia\r3pl.py <polecenie>` (bez polecenia 
 | `edytor` | gdy tłumaczysz | edytor w przeglądarce: pole na polski tekst pod angielskim, licznik znaków i ostrzeżenia, zapis od razu do `robocze/do_przetlumaczenia.csv`; po lewej odsłuch nagrań PL i EN. Za pierwszym razem sam wyciąga nagrania do `prywatne/dialogi_pl/` (polskie: vgmstream w `prywatne/vgmstream/`; angielskie: FFmpeg w `prywatne/ffmpeg/` albo w PATH); `--od-nowa` wyciąga je jeszcze raz. Nie edytuj w tym czasie arkusza w Notepad++. Zamykasz Ctrl+C |
 | `zapisz` | przed każdym commitem | zapisuje tłumaczenia do `tlumaczenie/tlumaczenie_wlasne.csv`, wypisuje procenty i odświeża postęp w README |
 | `dopasuj` | rzadko – po zmianie `poprawki_dopasowania.txt`, żeby obejrzeć `robocze/podglad_dopasowania.txt` | samo dopasowanie PC → HD |
+| `wydanie` | przy nowej wersji | oba pliki na release w `wynik/wydanie/`: same napisy i napisy z builderem dubbingu |
 | `mod` | rzadko – gdy zmieniłeś tylko tłumaczenia i chcesz szybciej | samo budowanie moda (`--port "folder portu"`) |
 
 Skrypty same znajdują pliki projektu, więc możesz je uruchamiać z dowolnego folderu. Jeśli `py` nie działa, użyj `python`.
@@ -117,7 +119,9 @@ notację naukową.
 ## Nowa wersja moda
 
 1. Zmień numer w `wersja.txt` (np. `0.3.0`), zbuduj, przetestuj, zapisz i wyślij (cykl wyżej).
-2. Oznacz wersję tagiem:
+2. Zrób oba pliki na release: `py narzedzia\r3pl.py wydanie`. Powstaną w `wynik/wydanie/`: same napisy i paczka z
+   builderem dubbingu. Nie ma w nich głosów ani filmów z gry.
+3. Oznacz wersję tagiem:
    ```
    git tag -a v0.3.0 -m "Wersja 0.3.0"
    git push origin v0.3.0

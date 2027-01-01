@@ -36,6 +36,21 @@ Poza licznikiem: **78 kwestii dialogowych do sprawdzenia w grze** – nie wiadom
 
 Mod jest praktycznie gotowy. Możliwe przeoczenia wynikają, z braku polskich kwestii.
 
+## Co pobrać
+
+| plik z [Releases](https://github.com/Kerekkilb9/Rayman3HD-pl/releases) | co daje | czego potrzebujesz |
+|---|---|---|
+| `rayman3-pl-<wersja>.zip` | polskie teksty i napisy, angielskie głosy | portu 1.8.0 lub nowszego |
+| `rayman3-pl-dubbing-builder-<wersja>.zip` | polskie teksty, **dialogi i filmy z polskim dubbingiem** | portu **2.0.0** lub nowszego i polskiej wersji Rayman 3 na PC |
+
+**Same napisy:** Rayman Settings → Mods → Install .zip, a potem Game language = English.
+
+**Z dubbingiem:** rozpakuj paczkę i uruchom `Zbuduj-dubbing.exe` (Linux: `Zbuduj-dubbing.sh`). Otworzy się okno, w którym
+wybierasz foldery i klikasz „Zbuduj i zainstaluj”. Program składa dialogi i filmy
+na Twoim komputerze z Twoich własnych plików i sam instaluje gotowy mod. Trwa to kilka minut, a Pythona nie trzeba
+instalować. Szczegóły są w pliku `CZYTAJ.txt`. W paczce nie ma żadnych głosów ani filmów z gry. Gotowego moda nie udostępniaj,
+bo on już je zawiera.
+
 ## Co jest przetłumaczone
 
 - menu, opcje, ekrany zapisu, menu pauzy, nazwy krain, galeria stworów, podręcznik Murfy'ego, podpowiedzi
@@ -47,8 +62,10 @@ Mod jest praktycznie gotowy. Możliwe przeoczenia wynikają, z braku polskich kw
 
 Kilkadziesiąt kwestii dialogowych nie ma jeszcze tłumaczenia – części nie da się dopasować bez grania
 (np. kwestie bez polskiego nagrania albo gry słów), więc w grze zostają po angielsku. Zgłoszenia z miejsca
-w grze, gdzie pojawia się angielski tekst, są mile widziane. Polskiego dźwięku nie ma (port nie pozwala
-modom podmieniać dźwięku ani filmów). Możliwe, że będzie.
+w grze, gdzie pojawia się angielski tekst, są mile widziane.
+
+Dubbing obejmuje 861 nagrań (dialogi i okrzyki) i 6 filmów. Ruch ust jest dopasowany do angielskich nagrań, więc nie
+zawsze się zgadza.
 
 ## Wymagania
 
@@ -81,6 +98,9 @@ wersji PC (ścieżki zostaną zapamiętane w `sciezki.cmd`). Powstanie **`wynik/
 | `narzedzia/teksty.py` | dopasowuje polskie teksty z `fix.lvl` wersji PC do slotów angielskich w HD (wyrównanie sekwencji + `tlumaczenie/poprawki_dopasowania.txt`), tworzy arkusze robocze, zapisuje tłumaczenia do `tlumaczenie/tlumaczenie_wlasne.csv` i liczy postęp do README |
 | `narzedzia/mod.py` | bierze polskie litery z narzędzia portu (`r3hd_modkit glyphs`), tworzy `mod.json` i pakuje moda narzędziem portu (`r3hd_modkit pack`), które sprawdza wszystko względem plików gry; wynik trafia do `wynik/` |
 | `narzedzia/edytor.py` | edytor tłumaczeń w przeglądarce (lokalnie) z odsłuchem dialogów; nagrania PL (z wersji PC) i EN (z HD) wyciąga sam do `prywatne/` |
+| `narzedzia/okno.py` | okno buildera dubbingu; `start.ps1` znajduje port i je otwiera (uruchamia go `Zbuduj-dubbing.exe` albo `uruchom.cmd`) |
+| `narzedzia/dubbing.py` | składa mod z dubbingiem i instaluje go w porcie; `dialogi.py` i `ubi_adpcm.py` odczytują nagrania z wersji PC, `filmy.py` i `bink_audio.py` wkładają polską ścieżkę do filmów z HD |
+| `dubbing/` | instrukcja, ikona i źródła programów uruchamiających do paczki z builderem; `Zbuduj-dubbing.exe` kompiluje polecenie `wydanie` |
 | `tlumaczenie/tlumaczenie_wlasne.csv` | nowe tłumaczenia tekstów z HD (klucz, polski tekst, hash slotu) |
 | `tlumaczenie/poprawki_dopasowania.txt` | ręczne poprawki dopasowania PC → HD |
 | `robocze/` | arkusze generowane z plików gry (do tłumaczenia i podglądy) |

@@ -1,0 +1,45 @@
+﻿Rayman 3 HD Recompiled - polska wersja z dubbingiem
+====================================================
+
+W tej paczce są polskie teksty i program, który składa polski dubbing i filmy
+na Twoim komputerze, z Twoich własnych plików. Samych głosów i filmów tu nie ma.
+
+Chcesz tylko napisy? Pobierz mniejszy plik rayman3-pl-WERSJA.zip.
+
+
+Co jest potrzebne
+-----------------
+- Rayman 3 HD Recompiled 2.0.0 lub nowszy, uruchomiony już raz z Twoją kopią gry.
+- Polska wersja Rayman 3 na PC (2003): folder z podfolderami Gamedatabin i videos.
+  Nie trzeba jej uruchamiać.
+- Około 1,3 GB wolnego miejsca. Po instalacji mod zajmuje około 520 MB.
+
+
+Windows
+-------
+1. Rozpakuj całą paczkę do zwykłego folderu (nie uruchamiaj jej ze środka .zip).
+2. Zamknij grę i uruchom Zbuduj-dubbing.exe. Otworzy się okno.
+   Windows może ostrzec, że nie zna tego programu: "Więcej informacji", a potem
+   "Uruchom mimo to". Zamiast niego można też użyć narzedzia\uruchom.cmd.
+3. Sprawdź folder Rayman 3 HD Recompiled i wybierz folder polskiej wersji PC.
+4. Kliknij "Zbuduj i zainstaluj". Po kilku minutach pojawi się "Gotowe".
+   Mod jest już zainstalowany i włączony.
+
+
+Linux
+-----
+Uruchom Zbuduj-dubbing.sh. Otworzy się to samo okno. Potrzebny jest do niego
+pakiet python3-tk. Bez okna, w konsoli:
+
+    ./Zbuduj-dubbing.sh --port ~/Gry/Rayman3HDRecompiled-Linux --pc "/ścieżka/do/Rayman 3"
+
+
+Warto wiedzieć
+--------------
+- Game language ma zostać na English: w tym miejscu jest teraz polski.
+- Ten mod zastępuje mod z samymi napisami. Żeby wrócić do samych napisów,
+  zainstaluj rayman3-pl-WERSJA.zip w Settings > Mods.
+- Ruch ust jest dopasowany do angielskich nagrań, więc nie zawsze się zgadza.
+- Kilka okrzyków nie ma polskiej wersji i zostaje po angielsku.
+- Gotowego moda nie udostępniaj: są w nim głosy i filmy z gry.
+  Udostępniać można tę paczkę.

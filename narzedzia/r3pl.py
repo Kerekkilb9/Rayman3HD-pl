@@ -8,6 +8,8 @@ r3pl.py - jedno polecenie do wszystkiego w projekcie polskiego tłumaczenia Raym
                                     (nagrania wyciąga sam przy pierwszym uruchomieniu; --od-nowa: jeszcze raz)
     py narzedzia\\r3pl.py zapisz     zapis Twoich tłumaczeń do repozytorium i postęp w README - przed commitem
 
+    py narzedzia\\r3pl.py wydanie    obie wersje na release w folderze wynik/wydanie: same napisy i napisy z builderem dubbingu
+
 Pojedyncze kroki (rzadko potrzebne):
     py narzedzia\\r3pl.py dopasuj    samo dopasowanie PC -> HD (np. po zmianie tlumaczenie/poprawki_dopasowania.txt)
     py narzedzia\\r3pl.py arkusze    same arkusze robocze
@@ -17,7 +19,8 @@ Pojedyncze kroki (rzadko potrzebne):
 Pomoc do polecenia:  py narzedzia\\r3pl.py <polecenie> --help
 
 Układ projektu (ścieżki poniżej liczone od położenia tego pliku, więc folder uruchomienia nie ma znaczenia):
-    narzedzia/     skrypty: r3pl.py, teksty.py, mod.py, edytor.py
+    narzedzia/     skrypty: r3pl.py, teksty.py, mod.py, edytor.py; dubbing: okno.py, dubbing.py, dialogi.py, filmy.py
+    dubbing/       pliki paczki z builderem dubbingu (instrukcja i skrypty uruchamiające)
     tlumaczenie/   Twoja praca: tlumaczenie_wlasne.csv, poprawki_dopasowania.txt
     robocze/       arkusze generowane z plików gry (do_przetlumaczenia.csv, tlumaczenia_z_PC.csv, ...)
     wynik/         zbudowany mod (mod_pl/, rayman3-pl-<wersja>.zip)
@@ -94,6 +97,68 @@ def zbuduj(argv):
     mod.mod_main(['--port', a.port])
 
 
+# Pliki paczki z builderem dubbingu: (w projekcie, w paczce)
+BUILDER = [(('dubbing', n), n) for n in ('Zbuduj-dubbing.sh', 'CZYTAJ.txt')] + [
+    (('narzedzia', n), f'narzedzia/{n}')
+    for n in ('start.ps1', 'uruchom.cmd', 'ikona.png', 'okno.py', 'dubbing.py', 'dialogi.py', 'filmy.py', 'ubi_adpcm.py', 'bink_audio.py')] + [(('LICENSE',), 'LICENSE')]
+
+
+def zbuduj_exe(wersja, cel):
+    """Zbuduj-dubbing.exe z dubbing/Zbuduj-dubbing.cs: ma ikonę i otwiera okno buildera. Kompilator C# jest w Windowsie."""
+    import glob
+    import shutil
+    import subprocess
+    import tempfile
+    csc = sorted(glob.glob(os.path.join(os.environ.get('WINDIR', r'C:\Windows'), 'Microsoft.NET', 'Framework*', 'v4*', 'csc.exe')))
+    kompilator = csc[-1] if csc else shutil.which('mcs')    # mcs: kompilator z Mono, gdy wydanie powstaje na Linuksie
+    if not kompilator:
+        sys.exit('Nie ma kompilatora C# (csc.exe z .NET Framework 4, na Linuksie mcs z Mono).')
+    with open(_w('dubbing', 'Zbuduj-dubbing.cs'), encoding='utf-8-sig') as f:
+        kod = f.read().replace('WERSJA', wersja)
+    with tempfile.TemporaryDirectory() as praca:
+        cs = os.path.join(praca, 'Zbuduj-dubbing.cs')
+        with open(cs, 'w', encoding='utf-8-sig') as f:
+            f.write(kod)
+        r = subprocess.run([kompilator, '-nologo', '-target:winexe', '-optimize+', '-out:' + cel, '-win32icon:' + _w('dubbing', 'ikona.ico'),
+                            '-r:System.Windows.Forms.dll', cs], capture_output=True, text=True, errors='replace')
+    if r.returncode:
+        sys.exit(f'Nie udało się zbudować Zbuduj-dubbing.exe:\n{r.stdout}{r.stderr}')
+
+
+def wydanie():
+    """Dwa pliki na release: mod z napisami i ten sam mod z builderem dubbingu. Bez głosów i filmów z gry."""
+    import shutil
+    import zipfile
+    wersja = open(WERSJA, encoding='utf-8').read().strip()
+    mod = ZIP.replace('{wersja}', wersja)
+    if not os.path.exists(mod):
+        sys.exit(f'Nie ma {wzgledna(mod)}. Uruchom najpierw zbuduj.cmd.')
+    zmienione = [p for p in (WERSJA, BRAKUJACE, Z_PC, POPRAWKI) if os.path.exists(p) and os.path.getmtime(p) > os.path.getmtime(mod)]
+    if zmienione:
+        sys.exit(f'{wzgledna(mod)} jest starszy niż {", ".join(map(wzgledna, zmienione))}. Uruchom najpierw zbuduj.cmd.')
+    folder = os.path.join(WYNIK, 'wydanie')
+    os.makedirs(folder, exist_ok=True)
+    shutil.copyfile(mod, os.path.join(folder, os.path.basename(mod)))
+    exe = _w('wynik', 'Zbuduj-dubbing.exe')
+    zbuduj_exe(wersja, exe)
+    paczka = os.path.join(folder, f'rayman3-pl-dubbing-builder-{wersja}.zip')
+    with zipfile.ZipFile(paczka, 'w', zipfile.ZIP_DEFLATED) as z:
+        for zrodlo, nazwa in [((exe,), 'Zbuduj-dubbing.exe')] + BUILDER + [((mod,), os.path.basename(mod))]:
+            with open(_w(*zrodlo), 'rb') as f:   # _w z pełną ścieżką daje tę ścieżkę
+                dane = f.read()
+            if nazwa.endswith('.sh'):
+                dane = dane.replace(b'\r\n', b'\n')
+            if nazwa == 'CZYTAJ.txt':
+                dane = dane.replace(b'WERSJA', wersja.encode())
+            i = zipfile.ZipInfo(f'rayman3-pl-dubbing-builder-{wersja}/{nazwa}', (1980, 1, 1, 0, 0, 0))
+            i.compress_type, i.create_system = zipfile.ZIP_DEFLATED, 3
+            i.external_attr = (0o100755 if nazwa.endswith('.sh') else 0o100644) << 16
+            z.writestr(i, dane)
+    print(f'Gotowe do wydania {wersja} (bez głosów i filmów z gry):')
+    for p in (os.path.join(folder, os.path.basename(mod)), paczka):
+        print(f'  {wzgledna(p)}  {os.path.getsize(p) / 1024:.0f} KB')
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if not argv or argv[0] in ('-h', '--help', 'pomoc'):
@@ -109,6 +174,8 @@ def main(argv=None):
         import teksty
         {'zapisz': teksty.zapisz_main, 'dopasuj': teksty.dopasuj_main,
          'arkusze': teksty.przygotuj_main}[polecenie](reszta)
+    elif polecenie == 'wydanie':
+        wydanie()
     elif polecenie == 'mod':
         import mod
         mod.mod_main(reszta)

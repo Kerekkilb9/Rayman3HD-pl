@@ -2,3 +2,8 @@
 *.png binary
 *.zip binary
 *.bin binary
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.cs text eol=crlf
+*.ico binary
